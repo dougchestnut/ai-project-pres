@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1024, max-scale=1.0" />
+    <title>Natural Language Search of Image Collections — UVA Library</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/presentation.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="impress-not-supported">
+
+    <!-- Impress.js Viewport Container -->
+    <div id="impress" data-width="1000" data-height="660" data-max-scale="1.0" data-min-scale="0.2" data-perspective="2000">
+
+        <!-- ==================== SLIDE 1: TITLE ==================== -->
+        <div id="title" class="step title-slide" data-x="0" data-y="0" data-z="0" data-scale="1">
+            <div class="institution-pill">
+                <i class="fa-solid fa-university" style="color: var(--accent-cyan);"></i>
+                University of Virginia Library Digital Collections
+            </div>
+            
+            <h1>Natural Language Search of Image Collections</h1>
+            <p class="hero-subtitle">Comparing Curated Metadata Keyword Search vs. Multimodal Vector Semantic Search</p>
+
+            <div style="margin-top: 40px; font-size: 0.9rem; color: var(--text-muted);">
+                Press <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">Space</kbd> or <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">→</kbd> to begin
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
+        <div id="problem-image-search" class="step" data-x="1400" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-rose);"></i>
+                Problem: Images Have Historically Been Hard to Search
+                <span class="badge">The Metadata Bottleneck</span>
+            </h2>
+
+            <div style="margin-top: 24px; text-align: center;">
+                <div style="background: rgba(244, 63, 94, 0.08); border: 2px dashed rgba(244, 63, 94, 0.4); border-radius: 20px; padding: 24px 36px; margin-bottom: 20px; display: inline-block; max-width: 820px; box-shadow: 0 10px 30px rgba(244, 63, 94, 0.1);">
+                    <i class="fa-solid fa-quote-left" style="font-size: 2rem; color: var(--accent-rose); opacity: 0.6; display: block; margin-bottom: 8px;"></i>
+                    <span style="font-size: 2.2rem; font-weight: 700; font-family: var(--font-heading); color: #ffffff; letter-spacing: -0.5px;">
+                        "search for pictures of a dog"
+                    </span>
+                    <i class="fa-solid fa-quote-right" style="font-size: 2rem; color: var(--accent-rose); opacity: 0.6; display: block; margin-top: 8px;"></i>
+                </div>
+            </div>
+
+            <div class="split-view" style="margin-top: 10px;">
+                <div class="info-box" style="border-top: 4px solid var(--accent-rose);">
+                    <h3 style="color: var(--accent-rose);"><i class="fa-solid fa-font"></i> The Text Tagging Requirement</h3>
+                    <ul>
+                        <li>Traditional search relies <strong>100% on manual text metadata</strong> (titles, subject headings, cataloger notes).</li>
+                        <li>If a human cataloger didn't explicitly type the word <code>"dog"</code>, the photo remains <strong>completely invisible</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 4px solid var(--accent-amber);">
+                    <h3 style="color: var(--accent-amber);"><i class="fa-solid fa-images"></i> Millions of Uncataloged Visuals</h3>
+                    <ul>
+                        <li>Library special collections hold millions of historical photos & sketches with <strong>minimal descriptive text</strong>.</li>
+                        <li>Natural language queries fail when users describe visual scenes that catalogers never transcribed.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: EVOLUTION OF IMAGE SEARCH ==================== -->
+        <div id="metadata-vs-meaning" class="step" data-x="2800" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-amber);"></i>
+                Curated Metadata vs. AI Labeling vs. Multimodal Vectors
+                <span class="badge">Evolution of Image Search</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 16px;">
+                <span class="tag violet"><i class="fa-solid fa-cube"></i> Amazon Nova Multimodal Embeddings</span>
+                <span class="tag amber"><i class="fa-solid fa-object-group"></i> Object Detection (In-Between Step)</span>
+                <span class="tag rose"><i class="fa-solid fa-font"></i> Legacy Catalog Metadata</span>
+            </div>
+
+            <p class="lead" style="margin-bottom: 18px;">How image search evolved: from human catalog text, to automated object detection tags, to direct multimodal vector semantics.</p>
+
+            <div class="triple-view">
+                <!-- Column 1: Legacy Text -->
+                <div class="info-box" style="border-top: 4px solid var(--accent-rose); padding: 20px;">
+                    <h3 style="color: var(--accent-rose); font-size: 1.15rem; margin-bottom: 10px;">
+                        <i class="fa-solid fa-user-pen"></i> 1. Curated Text
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">Manual Cataloging</p>
+                    <ul style="font-size: 0.83rem;">
+                        <li>Human catalogers manually type title, subject, and description text tags into database records.</li>
+                        <li>Search engine performs literal keyword string matches against text fields.</li>
+                        <li style="color: #fda4af;"><strong>Drawback:</strong> Blind to uncataloged photos; fails if catalogers omitted specific terms.</li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Object Detection (The In-Between) -->
+                <div class="info-box" style="border-top: 4px solid var(--accent-amber); padding: 20px; background: rgba(245, 158, 11, 0.03);">
+                    <h3 style="color: var(--accent-amber); font-size: 1.15rem; margin-bottom: 10px;">
+                        <i class="fa-solid fa-object-group"></i> 2. Auto-Labels → Text Vectors
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--accent-amber); margin-bottom: 10px; font-weight: 600;">The In-Between Approach</p>
+                    <ul style="font-size: 0.83rem;">
+                        <li>Vision AI models (e.g. YOLO, Rekognition) detect objects and generate text tags (e.g. <code>"dog"</code>, <code>"car"</code>).</li>
+                        <li>Takes text embeddings of those auto-generated label strings.</li>
+                        <li style="color: #fde68a;"><strong>Drawback:</strong> Bottlenecked by discrete text vocabulary; misses artistic style, composition, mood, & spatial nuance.</li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Direct Multimodal Vectors -->
+                <div class="info-box" style="border-top: 4px solid var(--accent-cyan); padding: 20px; background: rgba(0, 240, 255, 0.04);">
+                    <h3 style="color: var(--accent-cyan); font-size: 1.15rem; margin-bottom: 10px;">
+                        <i class="fa-solid fa-cube"></i> 3. Direct Multimodal Vectors
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--accent-cyan); margin-bottom: 10px; font-weight: 600;">Amazon Nova Multimodal (Our Current Prototype)</p>
+                    <ul style="font-size: 0.83rem;">
+                        <li>Encodes raw image pixels & text queries directly into the same 1024-D joint vector space.</li>
+                        <li>Nearest neighbor vector search matches visual & conceptual meaning natively.</li>
+                        <li style="color: #67e8f9;"><strong>Advantage:</strong> No text label bottleneck; captures complete visual scenes, textures, and cross-lingual queries.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: TWO SEARCH POOLS & ARCHITECTURE ==================== -->
+        <div id="search-pool-arch" class="step" data-x="4200" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-network-wired" style="color: var(--accent-cyan);"></i>
+                The Architecture: Two Search Pools
+                <span class="badge">UVA Virgo Infrastructure</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 16px;">
+                <span class="tag cyan"><i class="fa-solid fa-microchip"></i> AWS Bedrock Knowledge Base</span>
+                <span class="tag amber"><i class="fa-solid fa-database"></i> Amazon S3 Vector Store</span>
+                <span class="tag violet"><i class="fa-solid fa-cube"></i> Amazon Nova Multimodal Embeddings</span>
+            </div>
+
+            <div class="arch-pipeline">
+                <div class="arch-node">
+                    <div class="arch-node-title">User Query</div>
+                    <div class="arch-node-desc">Natural Language / Keyword</div>
+                </div>
+
+                <div class="arch-arrow">➔</div>
+
+                <div class="arch-node" style="border-color: var(--accent-rose);">
+                    <div class="arch-node-title" style="color: var(--accent-rose);">pool = images</div>
+                    <div class="arch-node-desc">Solr Catalog Metadata Index (Exact Text Tokens)</div>
+                </div>
+
+                <div class="arch-arrow">vs</div>
+
+                <div class="arch-node highlight">
+                    <div class="arch-node-title" style="color: var(--accent-cyan);">pool = images_kb</div>
+                    <div class="arch-node-desc">AWS Bedrock KB + S3 Vector Store (Nova Multimodal)</div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 24px;">
+                <h3 style="font-size: 1.1rem; color: #fff;"><i class="fa-solid fa-gears"></i> Infrastructure Tools & Services for <code>images_kb</code>:</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; font-size: 0.9rem;">
+                    <div>
+                        <strong style="color: var(--accent-cyan);">Amazon Nova Model</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">Generates joint text/image 1024-dimensional dense vector embeddings.</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-violet);">AWS Bedrock KB</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">Manages automated ingestion pipeline and semantic index sync.</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--accent-amber);">Amazon S3 Vector Store</strong>
+                        <p style="color: var(--text-secondary); margin-top: 4px;">High-speed vector similarity indexing for k-Nearest Neighbor (k-NN) lookup.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: COMPARISON 1 (WATERFALL) ==================== -->
+        <div id="comparison-1-dog" class="step" data-x="0" data-y="900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-water" style="color: var(--accent-cyan);"></i>
+                Comparison 1: Basic Concept Search
+                <span class="badge">Query: "waterfall"</span>
+            </h2>
+
+            <div class="comparison-grid">
+                <!-- Legacy Pool -->
+                <div class="pool-card legacy">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images</span>
+                            <span class="stat-badge zero">10 Hits (Limited Metadata)</span>
+                        </div>
+                        <div class="query-box">q=keyword:+{waterfall}&pool=images</div>
+                        <div class="results-preview">
+                            <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                                <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.8rem; margin-bottom: 8px; color: var(--accent-amber);"></i>
+                                <p><strong>10 Hits (Literal Metadata Match)</strong></p>
+                                <p style="margin-top: 4px;">Only matches items where catalogers typed "waterfall" into text tags, leaving uncataloged photos hidden.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Legacy Search (10 Hits)
+                    </a>
+                </div>
+
+                <!-- Vector Pool -->
+                <div class="pool-card vector">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images_kb</span>
+                            <span class="stat-badge high">20 Visual Vector Hits</span>
+                        </div>
+                        <div class="query-box">q=keyword:+{waterfall}&pool=images_kb</div>
+                        <div class="results-preview">
+                            <div style="text-align: left; color: #e2e8f0; font-size: 0.85rem;">
+                                <p style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 6px;">
+                                    <i class="fa-solid fa-eye"></i> Visual Concept Recognition
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
+                                    Recognizes cascades, waterfalls, and rushing river features directly from visual pixel composition.
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4;">
+                                    Surfaces 20 relevant landscape items—exposing uncataloged collections where text metadata never mentioned "waterfall".
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (20 Hits)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: COMPARISON 2 (VINTAGE CAR) ==================== -->
+        <div id="comparison-2-car" class="step" data-x="1400" data-y="900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-car-side" style="color: var(--accent-amber);"></i>
+                Comparison 2: Descriptive Visual Scene
+                <span class="badge">Query: "vintage car in front of building"</span>
+            </h2>
+
+            <div class="comparison-grid">
+                <!-- Legacy Pool -->
+                <div class="pool-card legacy">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images</span>
+                            <span class="stat-badge zero">6 Hits (Very Limited)</span>
+                        </div>
+                        <div class="query-box">q=keyword:vintage car in front of building&pool=images</div>
+                        <div class="results-preview">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.8rem; margin-bottom: 8px; color: var(--accent-amber);"></i>
+                                <p><strong>6 Hits (Literal Metadata Match)</strong></p>
+                                <p style="font-size: 0.8rem; margin-top: 4px;">Only matches items where individual words happen to appear in cataloger text fields, missing vast visual collections.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Legacy Search (6 Hits)
+                    </a>
+                </div>
+
+                <!-- Vector Pool -->
+                <div class="pool-card vector">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images_kb</span>
+                            <span class="stat-badge high">20 Visual Vector Hits</span>
+                        </div>
+                        <div class="query-box">q=keyword:vintage car in front of building&pool=images_kb</div>
+                        <div class="results-preview">
+                            <div style="font-size: 0.85rem; color: #e2e8f0; text-align: left; width: 100%;">
+                                <p style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 6px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Whole-Phrase Semantic Alignment
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
+                                    Embeds the complete phrase <strong style="color: #fff;">"vintage car in front of building"</strong> into a unified 1024-D vector representation.
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4;">
+                                    Matches the full visual scene & spatial relationship (antique vehicles, building facades, outdoor composition)—surfacing 20 relevant images regardless of catalog text.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (20 Hits)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: COMPARISON 3 (JAPANESE CROSS-LINGUAL) ==================== -->
+        <div id="comparison-3-japanese" class="step" data-x="2800" data-y="900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-language" style="color: var(--accent-violet);"></i>
+                Comparison 3: Cross-Lingual Search
+                <span class="badge">Query: "橋" (Bridge in Japanese)</span>
+            </h2>
+
+            <div class="comparison-grid">
+                <!-- Legacy Pool -->
+                <div class="pool-card legacy">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images</span>
+                            <span class="stat-badge zero">0 Results</span>
+                        </div>
+                        <div class="query-box">q=keyword:橋&pool=images</div>
+                        <div class="results-preview">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-ban" style="font-size: 1.8rem; margin-bottom: 8px; color: var(--accent-rose);"></i>
+                                <p><strong>0 Results Found</strong></p>
+                                <p style="font-size: 0.8rem; margin-top: 4px;">Legacy Solr catalog metadata is in English. Searching Japanese text fails completely without manual translation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Test Legacy Search (0 Hits)
+                    </a>
+                </div>
+
+                <!-- Vector Pool -->
+                <div class="pool-card vector">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images_kb</span>
+                            <span class="stat-badge high">Surfaces Bridge Imagery</span>
+                        </div>
+                        <div class="query-box">q=keyword:橋&pool=images_kb</div>
+                        <div class="results-preview">
+                            <div style="text-align: left; color: #e2e8f0; font-size: 0.85rem;">
+                                <p style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 6px;">
+                                    <i class="fa-solid fa-globe"></i> Native Cross-Lingual Concept Match
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4; margin-bottom: 8px;">
+                                    Amazon Nova maps the Japanese character <strong style="color: #fff;">"橋"</strong> directly into the same vector space as bridge & overpass imagery.
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.4;">
+                                    Surfaces actual bridge items in main search results (e.g. <em>C&O Railway Overpass</em>, <em>Millington Bridge</em>, <em>Natural Bridge</em>)—finding visual matches without any text translation layer!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (Bridge Results)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: COMPARISON 4 (ARTISTIC MEDIUM) ==================== -->
+        <div id="comparison-4-medium" class="step" data-x="0" data-y="1800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-palette" style="color: var(--accent-emerald);"></i>
+                Comparison 4: Artistic Style & Medium
+                <span class="badge">Query: "sketches of birds"</span>
+            </h2>
+
+            <div class="comparison-grid">
+                <!-- Legacy Pool -->
+                <div class="pool-card legacy">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images</span>
+                            <span class="stat-badge zero">Keyword Dependent</span>
+                        </div>
+                        <div class="query-box">q=keyword:sketches of birds&pool=images</div>
+                        <div class="results-preview">
+                            <div class="empty-state">
+                                <p>Only matches if cataloger explicitly added "sketch" AND "bird" to text records.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Test Legacy Search
+                    </a>
+                </div>
+
+                <!-- Vector Pool -->
+                <div class="pool-card vector">
+                    <div>
+                        <div class="pool-header">
+                            <span class="pool-title">pool = images_kb</span>
+                            <span class="stat-badge high">Visual Feature Extraction</span>
+                        </div>
+                        <div class="query-box">q=keyword:sketches of birds&pool=images_kb</div>
+                        <div class="results-preview">
+                            <div style="text-align: center; color: var(--text-primary); font-size: 0.85rem;">
+                                <p style="color: var(--accent-emerald); font-weight: bold; margin-bottom: 6px;">Visual Texture & Stroke Analysis</p>
+                                <p style="color: var(--text-secondary);">Nova Multimodal embeddings capture line drawings, pencil shading, and avian composition visually!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: HOW EMBEDDINGS WORK ==================== -->
+        <div id="how-embeddings-work" class="step" data-x="1400" data-y="1800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-brain" style="color: var(--accent-cyan);"></i>
+                How Semantic Vector Search Works
+                <span class="badge">Concept & Discovery</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 16px;">
+                <span class="tag violet"><i class="fa-solid fa-cube"></i> Model: Amazon Nova Multimodal</span>
+                <span class="tag amber"><i class="fa-solid fa-database"></i> Index: S3 Vector Store (k-NN)</span>
+            </div>
+
+            <div class="split-view">
+                <div class="info-box">
+                    <h3>1. Multimodal Embeddings</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 12px;">Amazon Nova converts high-resolution images and text strings into dense numeric vectors (points in a shared space).</p>
+                    <p style="color: var(--text-secondary);">Because text and visual pixels share the exact same space, the phrase "dog", the Japanese word "犬", and a photo of a dog land right next to each other!</p>
+                </div>
+
+                <div class="info-box" style="border-color: var(--accent-cyan);">
+                    <h3 style="color: var(--accent-cyan);">2. Nearest Neighbor Search</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 12px;">When you search, your query becomes a point in vector space. The engine simply calculates which image points are closest in distance.</p>
+                    <p style="color: var(--text-secondary);">The images nearest to your query point (the <strong>"Nearest Neighbors"</strong>) are instantly returned as your top results—matching content purely by visual and conceptual meaning.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: INTERACTIVE VECTOR DIAGRAM ==================== -->
+        <div id="interactive-vector-space" class="step" data-x="2800" data-y="1800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-chart-scatter" style="color: var(--accent-violet);"></i>
+                Interactive Vector Space Projection
+                <span class="badge">2D Simulation</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 14px;">
+                <span class="tag violet"><i class="fa-solid fa-cube"></i> Amazon Nova Embeddings</span>
+                <span class="tag cyan"><i class="fa-solid fa-compass"></i> k-Nearest Neighbor (k-NN) Projection</span>
+            </div>
+
+            <div style="margin-bottom: 12px; display: flex; gap: 10px;">
+                <button class="btn-link cyan vector-preset-btn active" data-query="car" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Query: Vintage Car</button>
+                <button class="btn-link cyan vector-preset-btn" data-query="dog" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Query: Dog</button>
+                <button class="btn-link cyan vector-preset-btn" data-query="inu" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Query: 犬 (Japanese)</button>
+                <button class="btn-link cyan vector-preset-btn" data-query="bird" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Query: Bird Sketches</button>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="vectorCanvas"></canvas>
+                <div class="canvas-overlay">
+                    <span>Target Metric: Nearest Neighbor Proximity (Closeness in Vector Space)</span>
+                    <span id="vectorSimScore" style="color: var(--accent-cyan); font-weight: bold;">0.52 (52% sim score)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: AGENT TOOLING & MCP ==================== -->
+        <div id="agent-mcp-tooling" class="step" data-x="1400" data-y="2700" data-z="0">
+            <h2>
+                <i class="fa-solid fa-robot" style="color: var(--accent-emerald);"></i>
+                Vector Search for AI Agent Tooling
+                <span class="badge">Model Context Protocol (MCP)</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 16px;">
+                <span class="tag cyan"><i class="fa-solid fa-terminal"></i> Protocol: Model Context Protocol (MCP)</span>
+                <span class="tag violet"><i class="fa-solid fa-brain"></i> Autonomous Agent Tooling</span>
+            </div>
+
+            <p class="lead">Vector search is not just for human web UIs—it is the foundational retrieval engine powering autonomous AI Agents via MCP.</p>
+
+            <div class="split-view">
+                <div class="info-box">
+                    <h3 style="color: var(--accent-cyan);"><i class="fa-solid fa-plug"></i> Why MCP + Vector Search?</h3>
+                    <ul>
+                        <li>Allows LLM agents to <strong>semantically search across vast document & media repositories</strong>.</li>
+                        <li>Standardized open protocol (JSON-RPC 2.0 over HTTP / SSE).</li>
+                        <li>Agents can execute multi-step research autonomously across library digital collections.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-color: var(--accent-emerald);">
+                    <h3 style="color: var(--accent-emerald);"><i class="fa-solid fa-gears"></i> Agent Capabilities</h3>
+                    <ul>
+                        <li>Converts unstructured image & media collections into <strong>queryable agent tools</strong>.</li>
+                        <li>Enables AI assistants to reason over visual context alongside traditional text documents.</li>
+                        <li>Replaces rigid, brittle keyword queries with flexible, natural language semantic tool calls.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: SLACKBOT MCP DEMO ==================== -->
+        <div id="slackbot-mcp-demo" class="step" data-x="2800" data-y="2700" data-z="0">
+            <h2>
+                <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
+                Real-World Agent Workflow: Slackbot + MCP
+                <span class="badge">Multi-Tool Assistant</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 10px;">
+                <span class="tag violet"><i class="fa-brands fa-slack"></i> Slack Assistant Bot</span>
+                <span class="tag emerald"><i class="fa-solid fa-robot"></i> Multi-Tool MCP Agent</span>
+                <span class="tag cyan"><i class="fa-solid fa-images"></i> Virgo Image Vector KB</span>
+                <span class="tag amber"><i class="fa-solid fa-calendar-days"></i> LibCal API</span>
+            </div>
+
+            <div class="slack-container">
+                <div class="slack-header">
+                    <i class="fa-solid fa-hashtag"></i> library-assistant &nbsp;|&nbsp; <span>UVA Library Slack Assistant Bot (Powered by MCP)</span>
+                </div>
+                
+                <div class="slack-body">
+                    <!-- User Prompt Message -->
+                    <div class="slack-msg user">
+                        <div class="slack-avatar user">U</div>
+                        <div class="slack-content">
+                            <div class="slack-author">User <span class="slack-time">3:00 PM</span></div>
+                            <div class="slack-text prompt">
+                                find a space for 4 this at 3pm for an hour in or near shannon and get me some pictures of the building, along with some accessible directions from the central car park
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slackbot Response Message -->
+                    <div class="slack-msg bot">
+                        <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
+                        <div class="slack-content">
+                            <div class="slack-author">Library Assistant <span class="slack-bot-badge">APP</span> <span class="slack-time">3:00 PM</span></div>
+                            <div class="slack-text response">
+                                <p style="font-weight: bold; margin-bottom: 6px;">Here's everything you need:</p>
+                                
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">📅 Study room for 4 — Shannon Library, today 3:00–4:00 PM</div>
+                                    <p style="color: #cbd5e1; font-size: 0.78rem; margin-bottom: 4px;">All rooms below seat up to 6 (room for your group of 4) and are free for your full window:</p>
+                                    <ul class="slack-list">
+                                        <li>• Room 318 L — capacity 6 — <em>Book in LibCal</em></li>
+                                        <li>• Room 318 I — capacity 6 — <em>Book in LibCal</em></li>
+                                        <li>• Room 318 D — capacity 6 — <em>Book in LibCal</em></li>
+                                        <li>• Room 318 F — capacity 6 — <em>Book in LibCal</em></li>
+                                        <li>• Room 318 K — capacity 6 — <em>Book in LibCal</em></li>
+                                    </ul>
+                                    <p style="font-size: 0.74rem; color: #94a3b8; margin-top: 3px;">I can't complete the reservation for you — please confirm your pick at the LibCal link above.</p>
+                                </div>
+
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">🖼️ Pictures of the building (retrieved via Virgo Image Vector KB)</div>
+                                    <p style="color: #cbd5e1; font-size: 0.78rem; margin-bottom: 8px;">Shannon Library is UVA's renamed former <em>Alderman Library</em>, so these historical photos are of the same building:</p>
+                                    
+                                    <div class="slack-image-grid">
+                                        <div class="slack-img-card">
+                                            <img src="img/shannon_facade.png" alt="Alderman / Shannon Library Facade">
+                                            <div class="slack-img-label">Alderman Library Facade (c. 1940)</div>
+                                        </div>
+                                        <div class="slack-img-card">
+                                            <img src="img/shannon_courtyard.png" alt="Alderman / Shannon Library Courtyard">
+                                            <div class="slack-img-label">Courtyard & Walkways</div>
+                                        </div>
+                                        <div class="slack-img-card">
+                                            <img src="img/shannon_entrance.png" alt="Alderman / Shannon Library Entrance">
+                                            <div class="slack-img-label">Main Entrance & Steps</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">🚶 Accessible directions: Central Grounds Parking Garage → Shannon Library</div>
+                                    <p style="font-size: 0.76rem; color: #e2e8f0; font-weight: 600; margin-top: 3px;">To the south entrance:</p>
+                                    <ul class="slack-list">
+                                        <li>• Take Central Grounds Parking Garage elevator to 4th floor, walk toward Newcomb Hall, go up outside steps (or take Newcomb elevator to 3rd floor).</li>
+                                        <li>• Exit Newcomb Hall, cross grassy courtyard shared with Peabody Hall & Small Special Collections Library — library is on the north end.</li>
+                                    </ul>
+                                    <p style="font-size: 0.76rem; color: #e2e8f0; font-weight: 600; margin-top: 4px;">To the newer north entrance:</p>
+                                    <ul class="slack-list">
+                                        <li>• Exit parking garage on 2nd floor, turn left down Newcomb Rd passing Nameless Field, turn right at University Avenue to enter.</li>
+                                    </ul>
+                                    <div style="font-size: 0.74rem; color: var(--accent-cyan); margin-top: 4px; display: flex; gap: 12px;">
+                                        <span>• Google Maps walking link</span>
+                                        <span>• Full UVA Library maps page</span>
+                                        <span>• Interactive Shannon floor plan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: OVERVIEW ==================== -->
+        <div id="overview" class="step overview" data-x="1400" data-y="1350" data-z="2500" data-scale="3.5">
+            <div style="text-align: center; background: rgba(8, 12, 20, 0.92); padding: 40px; border-radius: 32px; border: 1px solid var(--border-highlight);">
+                <h1 style="font-size: 3rem;">Natural Language Search of Image Collections</h1>
+                <p class="lead" style="max-width: 800px; margin: 0 auto 30px;">
+                    Transforming library image discovery with AWS Bedrock Knowledge Bases, Amazon Nova Multimodal Embeddings, and Agentic MCP Tooling.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{dog}&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan" style="width: auto; padding: 12px 24px;">
+                        <i class="fa-solid fa-external-link"></i> Launch Live Virgo Search (images_kb)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Control Overlay with Smart Auto-Pacer HUD -->
+    <div id="impress-nav">
+        <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="nav-counter">
+            <span id="navCurrent">1</span> / <span id="navTotal">13</span>
+        </div>
+        <div class="nav-progress">
+            <div id="navProgressBar" class="nav-progress-bar"></div>
+        </div>
+        <button id="navNext" class="nav-btn" title="Next Slide (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="navOverview" class="nav-btn" title="Overview Map" style="margin-right: 6px;"><i class="fa-solid fa-expand"></i></button>
+
+        <div class="nav-divider"></div>
+
+        <!-- Smart Auto-Pacer HUD Widget -->
+        <div id="pacerWidget" class="pacer-widget">
+            <button id="pacerToggleBtn" class="pacer-btn" title="Toggle Auto-Pacer / Auto-Advance (Press 'P')">
+                <i class="fa-solid fa-play" id="pacerIcon"></i>
+                <span id="pacerBtnText">Auto Pacer</span>
+            </button>
+
+            <div id="pacerTimeDisplay" class="pacer-time-box" title="Remaining Allotted Presentation Time">
+                <i class="fa-solid fa-hourglass-half" style="color: var(--accent-amber);"></i>
+                <span id="pacerTotalTime">12:00</span>
+            </div>
+
+            <div id="pacerSlideTimer" class="pacer-slide-timer" title="Countdown to Auto Next Slide">
+                <span id="pacerSlideCountdown">60s</span>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">/ slide</span>
+            </div>
+
+            <div id="pacerStatusPill" class="pacer-status-pill on-track" title="Presentation Pace Indicator">
+                <i class="fa-solid fa-gauge-high"></i> <span id="pacerStatusText">12m Pace</span>
+            </div>
+
+            <!-- Duration Selector Dropdown -->
+            <select id="pacerDurationSelect" class="pacer-duration-select" title="Change Total Allotted Presentation Time">
+                <option value="480">8 min</option>
+                <option value="600">10 min</option>
+                <option value="720" selected>12 min</option>
+                <option value="900">15 min</option>
+                <option value="1200">20 min</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/impress.js"></script>
+    <script src="js/presentation.js"></script>
+
+    <!-- MathJax for rendering math formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

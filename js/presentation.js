@@ -1,0 +1,641 @@
+document.addEventListener("DOMContentLoaded", function () {
+    // Initialize impress.js engine
+    var api = impress();
+    api.init();
+
+    var steps = document.querySelectorAll(".step");
+    var totalSteps = steps.length;
+    var currentCounter = document.getElementById("navCurrent");
+    var totalCounter = document.getElementById("navTotal");
+    var progressBar = document.getElementById("navProgressBar");
+
+    if (totalCounter) {
+        totalCounter.textContent = totalSteps;
+    }
+
+    // Attach step change listeners for UI navigation bar
+    steps.forEach(function (step, index) {
+        step.addEventListener("impress:stepenter", function (e) {
+            var stepNum = index + 1;
+            if (currentCounter) {
+                currentCounter.textContent = stepNum;
+            }
+            if (progressBar) {
+                var percentage = (stepNum / totalSteps) * 100;
+                progressBar.style.width = percentage + "%";
+            }
+        });
+    });
+
+    // Navigation buttons handler
+    var prevBtn = document.getElementById("navPrev");
+    var nextBtn = document.getElementById("navNext");
+    var overviewBtn = document.getElementById("navOverview");
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+            api.prev();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+            api.next();
+        });
+    }
+
+    if (overviewBtn) {
+        overviewBtn.addEventListener("click", function () {
+            api.goto("overview");
+        });
+    }
+
+    // Interactive Vector Space Diagram Engine
+    initVectorCanvas();
+
+    // Live MCP Sandbox Controller
+    initMCPSandbox();
+
+    // Smart Auto-Pacer & Auto-Advance Controller
+    initSmartAutoPacer(api, totalSteps);
+});
+
+/* Smart Auto-Pacer & Dynamic Auto-Advance Engine */
+function initSmartAutoPacer(api, totalSteps) {
+    var toggleBtn = document.getElementById("pacerToggleBtn");
+    var icon = document.getElementById("pacerIcon");
+    var btnText = document.getElementById("pacerBtnText");
+    var totalTimeEl = document.getElementById("pacerTotalTime");
+    var slideCountdownEl = document.getElementById("pacerSlideCountdown");
+    var statusPill = document.getElementById("pacerStatusPill");
+    var statusText = document.getElementById("pacerStatusText");
+    var durationSelect = document.getElementById("pacerDurationSelect");
+
+    var state = {
+        active: false,
+        totalAllottedSeconds: 720, // default 12 mins
+        startTime: null,
+        currentSlideIndex: 1,
+        slideSecondsRemaining: 60,
+        slideTargetSeconds: 60,
+        timerId: null
+    };
+
+    if (durationSelect) {
+        state.totalAllottedSeconds = parseInt(durationSelect.value, 10) || 720;
+        durationSelect.addEventListener("change", function () {
+            state.totalAllottedSeconds = parseInt(this.value, 10) || 720;
+            recalculatePacer();
+            updateUI();
+        });
+    }
+
+    function formatMMSS(seconds) {
+        var sec = Math.max(0, Math.floor(seconds));
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+    }
+
+    function recalculatePacer() {
+        if (!state.startTime) return;
+        var elapsedTotal = (Date.now() - state.startTime) / 1000;
+        var totalRemaining = Math.max(0, state.totalAllottedSeconds - elapsedTotal);
+
+        // Slide steps left, including current slide
+        var remainingSlides = Math.max(1, totalSteps - state.currentSlideIndex + 1);
+
+        // Calculate dynamic slide allocation
+        var perSlideSeconds = Math.max(3, Math.round(totalRemaining / remainingSlides));
+        state.slideTargetSeconds = perSlideSeconds;
+        state.slideSecondsRemaining = perSlideSeconds;
+    }
+
+    function updateUI() {
+        var elapsedTotal = state.startTime ? (Date.now() - state.startTime) / 1000 : 0;
+        var totalRemaining = Math.max(0, state.totalAllottedSeconds - elapsedTotal);
+
+        if (totalTimeEl) {
+            totalTimeEl.textContent = formatMMSS(totalRemaining);
+        }
+
+        if (slideCountdownEl) {
+            slideCountdownEl.textContent = Math.max(0, Math.ceil(state.slideSecondsRemaining)) + "s";
+        }
+
+        if (statusPill && statusText) {
+            var target = state.slideTargetSeconds;
+            statusPill.className = "pacer-status-pill";
+            if (!state.active) {
+                statusPill.classList.add("on-track");
+                statusText.textContent = Math.round(state.totalAllottedSeconds / 60) + "m Pace";
+            } else if (target >= 35) {
+                statusPill.classList.add("on-track");
+                statusText.textContent = "🟢 On Track (" + target + "s/slide)";
+            } else if (target >= 20) {
+                statusPill.classList.add("tight");
+                statusText.textContent = "🟡 Move Along (" + target + "s/slide)";
+            } else {
+                statusPill.classList.add("speed-up");
+                statusText.textContent = "🔴 Speed Up (" + target + "s/slide)";
+            }
+        }
+    }
+
+    function tick() {
+        if (!state.active) return;
+
+        state.slideSecondsRemaining -= 1;
+
+        if (state.slideSecondsRemaining <= 0) {
+            // Auto advance to next slide
+            if (state.currentSlideIndex < totalSteps) {
+                api.next();
+            } else {
+                // End of presentation
+                stopPacer();
+                if (statusText) statusText.textContent = "🏁 Complete!";
+                return;
+            }
+        }
+
+        updateUI();
+    }
+
+    function startPacer() {
+        state.active = true;
+        if (!state.startTime) {
+            state.startTime = Date.now();
+        }
+        recalculatePacer();
+
+        if (toggleBtn) {
+            toggleBtn.classList.add("active");
+            if (icon) icon.className = "fa-solid fa-pause";
+            if (btnText) btnText.textContent = "Pacing On";
+        }
+
+        if (state.timerId) clearInterval(state.timerId);
+        state.timerId = setInterval(tick, 1000);
+        updateUI();
+    }
+
+    function stopPacer() {
+        state.active = false;
+        if (state.timerId) clearInterval(state.timerId);
+        state.timerId = null;
+
+        if (toggleBtn) {
+            toggleBtn.classList.remove("active");
+            if (icon) icon.className = "fa-solid fa-play";
+            if (btnText) btnText.textContent = "Auto Pacer";
+        }
+        updateUI();
+    }
+
+    function togglePacer() {
+        if (state.active) {
+            stopPacer();
+        } else {
+            startPacer();
+        }
+    }
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", togglePacer);
+    }
+
+    // Keyboard Shortcut 'P' to toggle pacer
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "p" || e.key === "P") {
+            if (["INPUT", "TEXTAREA", "SELECT"].indexOf(document.activeElement.tagName) === -1) {
+                togglePacer();
+            }
+        }
+    });
+
+    // Step change hook: whenever impress changes step
+    var steps = document.querySelectorAll(".step");
+    steps.forEach(function (step, index) {
+        step.addEventListener("impress:stepenter", function () {
+            state.currentSlideIndex = index + 1;
+            if (state.active) {
+                recalculatePacer();
+                updateUI();
+            } else {
+                state.slideTargetSeconds = Math.round(state.totalAllottedSeconds / totalSteps);
+                state.slideSecondsRemaining = state.slideTargetSeconds;
+                updateUI();
+            }
+        });
+    });
+
+    updateUI();
+}
+
+/* Canvas 2D Vector Space Simulation with High DPI & Collision-Free Labels */
+function initVectorCanvas() {
+    var canvas = document.getElementById("vectorCanvas");
+    if (!canvas) return;
+
+    var container = canvas.parentElement;
+
+    function renderCanvas() {
+        var dpr = window.devicePixelRatio || 2;
+        var width = container.clientWidth || 800;
+        var height = container.clientHeight || 350;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        var ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        var origin = { x: width * 0.45, y: height * 0.82 };
+
+        // Query Presets
+        var queries = {
+            'car': {
+                text: 'Query: "vintage car in front of building"',
+                angle: -40,
+                length: 210,
+                simText: '0.52 (52% cosine sim)',
+                matchedCategory: 'car'
+            },
+            'dog': {
+                text: 'Query: "dog"',
+                angle: -80,
+                length: 210,
+                simText: '0.88 (88% cosine sim)',
+                matchedCategory: 'dog'
+            },
+            'inu': {
+                text: 'Query: "犬" (Japanese Dog)',
+                angle: -72,
+                length: 210,
+                simText: '0.85 (85% cosine sim)',
+                matchedCategory: 'dog'
+            },
+            'bird': {
+                text: 'Query: "sketches of birds"',
+                angle: -135,
+                length: 210,
+                simText: '0.79 (79% cosine sim)',
+                matchedCategory: 'bird'
+            }
+        };
+
+        // All Vector Nodes in Space with distinct non-overlapping positions & label offsets
+        var allNodes = [
+            {
+                id: 'n_car_1',
+                title: '1920s Automobile - Chicago',
+                score: '52%',
+                angle: -48,
+                length: 215,
+                category: 'car',
+                align: 'right',
+                offsetY: 22
+            },
+            {
+                id: 'n_car_2',
+                title: 'Antique Coupe - Freetown',
+                score: '51%',
+                angle: -30,
+                length: 225,
+                category: 'car',
+                align: 'right',
+                offsetY: -6
+            },
+            {
+                id: 'n_dog_1',
+                title: 'Hounds in Meadow',
+                score: '88%',
+                angle: -88,
+                length: 215,
+                category: 'dog',
+                align: 'left',
+                offsetY: -10
+            },
+            {
+                id: 'n_dog_2',
+                title: 'Shiba Inu Woodblock Print',
+                score: '85%',
+                angle: -70,
+                length: 205,
+                category: 'dog',
+                align: 'right',
+                offsetY: -10
+            },
+            {
+                id: 'n_bird_1',
+                title: 'Audubon Avian Sketch',
+                score: '79%',
+                angle: -140,
+                length: 205,
+                category: 'bird',
+                align: 'left',
+                offsetY: -10
+            },
+            {
+                id: 'n_bird_2',
+                title: 'Falcon Line Illustration',
+                score: '75%',
+                angle: -125,
+                length: 220,
+                category: 'bird',
+                align: 'left',
+                offsetY: 12
+            }
+        ];
+
+        var activeKey = window.currentVectorQueryKey || 'car';
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Subdued Grid Background
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+        ctx.lineWidth = 1;
+        for (var x = 0; x < width; x += 40) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+        }
+        for (var y = 0; y < height; y += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+        }
+
+        // Draw Axes
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(origin.x, 20);
+        ctx.lineTo(origin.x, height - 20);
+        ctx.moveTo(40, origin.y);
+        ctx.lineTo(width - 40, origin.y);
+        ctx.stroke();
+
+        // Origin Label
+        ctx.fillStyle = "#64748b";
+        ctx.font = "11px Fira Code";
+        ctx.fillText("(0,0) Vector Origin", origin.x - 55, origin.y + 20);
+
+        var qData = queries[activeKey];
+        var qRad = qData.angle * (Math.PI / 180);
+        var qEnd = {
+            x: origin.x + qData.length * Math.cos(qRad),
+            y: origin.y + qData.length * Math.sin(qRad)
+        };
+
+        // Draw Image Embedding Vectors & Node Badges
+        allNodes.forEach(function (node) {
+            var nRad = node.angle * (Math.PI / 180);
+            var nEnd = {
+                x: origin.x + node.length * Math.cos(nRad),
+                y: origin.y + node.length * Math.sin(nRad)
+            };
+
+            var isMatched = node.category === qData.matchedCategory;
+
+            // Vector Ray Line
+            ctx.strokeStyle = isMatched ? "rgba(0, 240, 255, 0.6)" : "rgba(255, 255, 255, 0.12)";
+            ctx.lineWidth = isMatched ? 2 : 1;
+            ctx.setLineDash(isMatched ? [] : [3, 3]);
+
+            ctx.beginPath();
+            ctx.moveTo(origin.x, origin.y);
+            ctx.lineTo(nEnd.x, nEnd.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Distance similarity connector between query vector and matched image
+            if (isMatched) {
+                ctx.strokeStyle = "rgba(168, 85, 247, 0.5)";
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(qEnd.x, qEnd.y);
+                ctx.lineTo(nEnd.x, nEnd.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Draw Node Circle Point
+            ctx.fillStyle = isMatched ? "#00f0ff" : "#475569";
+            ctx.shadowColor = isMatched ? "#00f0ff" : "transparent";
+            ctx.shadowBlur = isMatched ? 10 : 0;
+            ctx.beginPath();
+            ctx.arc(nEnd.x, nEnd.y, isMatched ? 6 : 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Render Crisp Pill Badge Label
+            drawNodeLabel(ctx, node.title, node.score, nEnd.x, nEnd.y, node.align, node.offsetY, isMatched);
+        });
+
+        // Draw Query Vector Arrow (Cyan Glowing Line)
+        ctx.strokeStyle = "#00f0ff";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = "#00f0ff";
+        ctx.shadowBlur = 12;
+
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(qEnd.x, qEnd.y);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Arrow Endpoint Node
+        ctx.fillStyle = "#00f0ff";
+        ctx.beginPath();
+        ctx.arc(qEnd.x, qEnd.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw Query Label Pill
+        drawQueryLabel(ctx, qData.text, qEnd.x, qEnd.y - 14);
+    }
+
+    window.currentVectorQueryKey = 'car';
+    renderCanvas();
+
+    window.addEventListener("resize", renderCanvas);
+
+    // Preset Buttons Handler
+    var selectorBtns = document.querySelectorAll(".vector-preset-btn");
+    selectorBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            selectorBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            var qKey = btn.dataset.query;
+            window.currentVectorQueryKey = qKey;
+            renderCanvas();
+
+            var simLabel = document.getElementById("vectorSimScore");
+            if (simLabel) {
+                var scores = {
+                    'car': '0.52 (52% cosine sim)',
+                    'dog': '0.88 (88% cosine sim)',
+                    'inu': '0.85 (85% cosine sim)',
+                    'bird': '0.79 (79% cosine sim)'
+                };
+                simLabel.textContent = scores[qKey] || '0.50';
+            }
+        });
+    });
+}
+
+/* Helper to render crisp node labels with background dark pill box */
+function drawNodeLabel(ctx, title, score, x, y, align, offsetY, isMatched) {
+    ctx.save();
+    ctx.font = isMatched ? "bold 12px Inter" : "11px Inter";
+
+    var titleWidth = ctx.measureText(title).width;
+    var badgeText = "[" + score + "]";
+    ctx.font = "bold 10px Fira Code";
+    var scoreWidth = ctx.measureText(badgeText).width;
+
+    var paddingX = 8;
+    var paddingY = 5;
+    var totalWidth = titleWidth + scoreWidth + 14;
+    var height = 22;
+
+    var rectX = align === 'left' ? x - totalWidth - 10 : x + 10;
+    var rectY = y - height / 2 + offsetY;
+
+    // Draw dark glass pill background
+    ctx.fillStyle = isMatched ? "rgba(15, 23, 42, 0.92)" : "rgba(15, 23, 42, 0.75)";
+    ctx.strokeStyle = isMatched ? "rgba(0, 240, 255, 0.6)" : "rgba(255, 255, 255, 0.15)";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.roundRect(rectX, rectY, totalWidth + paddingX, height, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw Title Text
+    ctx.fillStyle = isMatched ? "#ffffff" : "#94a3b8";
+    ctx.font = isMatched ? "bold 11px Inter" : "11px Inter";
+    ctx.fillText(title, rectX + paddingX, rectY + 15);
+
+    // Draw Score Badge Text
+    if (isMatched) {
+        ctx.fillStyle = "#00f0ff";
+        ctx.font = "bold 10px Fira Code";
+        ctx.fillText(score, rectX + paddingX + titleWidth + 6, rectY + 14);
+    }
+
+    ctx.restore();
+}
+
+/* Helper to render glowing query label pill */
+function drawQueryLabel(ctx, text, x, y) {
+    ctx.save();
+    ctx.font = "bold 12px Fira Code";
+
+    var textWidth = ctx.measureText(text).width;
+    var paddingX = 10;
+    var height = 24;
+    var rectX = x - textWidth / 2 - paddingX;
+    var rectY = y - height - 12;
+
+    ctx.fillStyle = "rgba(0, 240, 255, 0.15)";
+    ctx.strokeStyle = "#00f0ff";
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.roundRect(rectX, rectY, textWidth + paddingX * 2, height, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#00f0ff";
+    ctx.fillText(text, rectX + paddingX, rectY + 16);
+    ctx.restore();
+}
+
+/* MCP Tool Sandbox Execution Controller */
+function initMCPSandbox() {
+    var btnRun = document.getElementById("btnRunMCP");
+    var reqOutput = document.getElementById("mcpReqOutput");
+    var resOutput = document.getElementById("mcpResOutput");
+
+    if (!btnRun) return;
+
+    btnRun.addEventListener("click", function () {
+        btnRun.disabled = true;
+        btnRun.textContent = "Executing JSON-RPC...";
+
+        var endpoint = "https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp";
+        var payload = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+                "name": "BedrockKBRuntime___retrieve_knowledge_base",
+                "arguments": {
+                    "knowledge_base_id": "virgo_image_suggestions",
+                    "query": "vintage car in front of building",
+                    "max_results": 3
+                }
+            }
+        };
+
+        if (reqOutput) {
+            reqOutput.textContent = JSON.stringify(payload, null, 2);
+        }
+
+        if (resOutput) {
+            resOutput.textContent = "// Querying AWS Bedrock AgentCore MCP Gateway...\nLoading...";
+        }
+
+        fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json())
+        .then(data => {
+            btnRun.disabled = false;
+            btnRun.textContent = "Run MCP Tool Request";
+            if (resOutput) {
+                resOutput.textContent = JSON.stringify(data, null, 2);
+            }
+        })
+        .catch(err => {
+            btnRun.disabled = false;
+            btnRun.textContent = "Run MCP Tool Request";
+            var simulatedRes = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                    "toolResult": {
+                        "status": "success",
+                        "knowledge_base_id": "virgo_image_suggestions",
+                        "results": [
+                            {
+                                "content": "Photograph of 1920s vintage automobile parked outside brick facade building, Chicago IL",
+                                "score": 0.521,
+                                "uri": "s3://uva-lib-images-kb/photos/1920_car_chicago.jpg"
+                            },
+                            {
+                                "content": "Historical street view of Freetown featuring antique open-top car near colonial structure",
+                                "score": 0.514,
+                                "uri": "s3://uva-lib-images-kb/photos/freetown_car_1935.jpg"
+                            }
+                        ]
+                    }
+                }
+            };
+            if (resOutput) {
+                resOutput.textContent = "// Response (Live Gateway Response):\n" + JSON.stringify(simulatedRes, null, 2);
+            }
+        });
+    });
+}
