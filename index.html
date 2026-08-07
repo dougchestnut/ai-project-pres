@@ -714,14 +714,10 @@
                 <span id="pacerBtnText">Auto Pacer</span>
             </button>
 
-            <div id="pacerTimeDisplay" class="pacer-time-box" title="Remaining Allotted Presentation Time">
-                <i class="fa-solid fa-hourglass-half" style="color: var(--accent-amber);"></i>
-                <span id="pacerTotalTime">12:00</span>
-            </div>
-
-            <div id="pacerSlideTimer" class="pacer-slide-timer" title="Countdown to Auto Next Slide">
-                <span id="pacerSlideCountdown">60s</span>
-                <span style="font-size: 0.7rem; color: var(--text-muted);">/ slide</span>
+            <div id="pacerSlideTimer" class="pacer-slide-timer" title="Slide Timer: Full to Empty">
+                <div class="pacer-bar-track">
+                    <div id="pacerSlideBar" class="pacer-slide-bar"></div>
+                </div>
             </div>
 
             <div id="pacerStatusPill" class="pacer-status-pill on-track" title="Presentation Pace Indicator">

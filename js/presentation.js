@@ -119,8 +119,20 @@ function initSmartAutoPacer(api, totalSteps) {
             totalTimeEl.textContent = formatMMSS(totalRemaining);
         }
 
-        if (slideCountdownEl) {
-            slideCountdownEl.textContent = Math.max(0, Math.ceil(state.slideSecondsRemaining)) + "s";
+        var slideBarEl = document.getElementById("pacerSlideBar");
+        if (slideBarEl) {
+            var pct = state.slideTargetSeconds > 0 
+                ? Math.max(0, Math.min(100, (state.slideSecondsRemaining / state.slideTargetSeconds) * 100))
+                : 100;
+            slideBarEl.style.width = pct + "%";
+
+            if (pct <= 20) {
+                slideBarEl.style.background = "linear-gradient(90deg, #f43f5e, #fb7185)";
+            } else if (pct <= 45) {
+                slideBarEl.style.background = "linear-gradient(90deg, #f59e0b, #fbbf24)";
+            } else {
+                slideBarEl.style.background = "linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald))";
+            }
         }
 
         if (statusPill && statusText) {
