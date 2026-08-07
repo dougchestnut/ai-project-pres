@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var api = impress();
     api.init();
 
-    var steps = document.querySelectorAll(".step");
+    var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
     var totalSteps = steps.length;
     var currentCounter = document.getElementById("navCurrent");
     var totalCounter = document.getElementById("navTotal");
@@ -11,6 +11,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (totalCounter) {
         totalCounter.textContent = totalSteps;
+    }
+
+    // Set initial active slide index
+    var initialActive = document.querySelector(".step.active") || steps[0];
+    if (initialActive) {
+        var initialIndex = steps.indexOf(initialActive) + 1;
+        if (currentCounter) currentCounter.textContent = initialIndex > 0 ? initialIndex : 1;
+        if (progressBar) progressBar.style.width = ((initialIndex > 0 ? initialIndex : 1) / totalSteps * 100) + "%";
     }
 
     // Attach step change listeners for UI navigation bar

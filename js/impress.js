@@ -167,6 +167,10 @@
             while (root.firstChild) {
                 canvas.appendChild(root.firstChild);
             }
+            canvas.style.transformStyle = "preserve-3d";
+            canvas.style.position = "absolute";
+            canvas.style.top = "0";
+            canvas.style.left = "0";
             root.appendChild(canvas);
 
             document.documentElement.style.height = "100%";
