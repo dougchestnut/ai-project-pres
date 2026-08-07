@@ -74,8 +74,10 @@ body::before {
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
     box-shadow: var(--glass-shadow);
-    opacity: 0.2;
-    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.6s ease, border-color 0.4s ease;
     transform-style: preserve-3d;
     backface-visibility: hidden;
     overflow-y: auto; /* Enable slide scrolling */
@@ -102,23 +104,34 @@ body::before {
     background: rgba(0, 240, 255, 0.6);
 }
 
+.step.present,
 .step.active {
-    opacity: 1;
+    opacity: 1 !important;
+    visibility: visible !important;
     z-index: 100;
-    pointer-events: auto;
+    pointer-events: auto !important;
     border-color: rgba(0, 240, 255, 0.3);
     box-shadow: var(--glass-shadow), 0 0 40px rgba(0, 240, 255, 0.15);
+}
+
+/* Overview step styling: show all steps on map */
+.impress-on-overview .step {
+    opacity: 0.85 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 
 .step.overview {
     background: transparent;
     border: none;
     box-shadow: none;
-    opacity: 0.15;
+    opacity: 0;
+    visibility: hidden;
 }
 
 .step.overview.active {
-    opacity: 1;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 /* Slide Typography */
@@ -972,4 +985,57 @@ p.lead {
     text-align: center;
     background: rgba(15, 23, 42, 0.9);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== LIVE SEARCH IFRAME SLIDES ==================== */
+.live-search-step {
+    padding: 20px 24px 85px 24px;
+}
+
+.live-search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.live-search-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.live-search-title code {
+    background: rgba(0, 240, 255, 0.12);
+    color: var(--accent-cyan);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+.live-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-iframe-wrapper {
+    width: 100%;
+    height: 520px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: #0f172a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.live-search-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #ffffff;
 }

@@ -30,33 +30,25 @@
         </div>
 
         <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
-        <div id="problem-image-search" class="step" data-x="1400" data-y="0" data-z="0">
+        <div id="problem-image-search" class="step" data-x="1150" data-y="0" data-z="0">
             <h2>
                 <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-rose);"></i>
                 Problem: Images Have Historically Been Hard to Search
-                <span class="badge">The Metadata Bottleneck</span>
+                <span class="badge">Metadata Gap</span>
             </h2>
 
-            <div style="margin-top: 24px; text-align: center;">
-                <div style="background: rgba(244, 63, 94, 0.08); border: 2px dashed rgba(244, 63, 94, 0.4); border-radius: 20px; padding: 24px 36px; margin-bottom: 20px; display: inline-block; max-width: 820px; box-shadow: 0 10px 30px rgba(244, 63, 94, 0.1);">
-                    <i class="fa-solid fa-quote-left" style="font-size: 2rem; color: var(--accent-rose); opacity: 0.6; display: block; margin-bottom: 8px;"></i>
-                    <span style="font-size: 2.2rem; font-weight: 700; font-family: var(--font-heading); color: #ffffff; letter-spacing: -0.5px;">
-                        "search for pictures of a dog"
-                    </span>
-                    <i class="fa-solid fa-quote-right" style="font-size: 2rem; color: var(--accent-rose); opacity: 0.6; display: block; margin-top: 8px;"></i>
-                </div>
-            </div>
+            <p class="lead">Traditional library search relies on text metadata cataloged by humans. When metadata is sparse, incomplete, or missing, images become completely invisible.</p>
 
-            <div class="split-view" style="margin-top: 10px;">
-                <div class="info-box" style="border-top: 4px solid var(--accent-rose);">
-                    <h3 style="color: var(--accent-rose);"><i class="fa-solid fa-font"></i> The Text Tagging Requirement</h3>
+            <div class="split-view">
+                <div class="info-box" style="border-left: 4px solid var(--accent-rose);">
+                    <h3 style="color: var(--accent-rose);"><i class="fa-solid fa-magnifying-glass"></i> Keyword & Metadata Matching</h3>
                     <ul>
-                        <li>Traditional search relies <strong>100% on manual text metadata</strong> (titles, subject headings, cataloger notes).</li>
-                        <li>If a human cataloger didn't explicitly type the word <code>"dog"</code>, the photo remains <strong>completely invisible</strong>.</li>
+                        <li>Relies on exact text tokens in cataloger fields (Title, Subject, Notes).</li>
+                        <li><strong>Zero visual awareness:</strong> Searching for a "dog" will miss a photograph titled <em>"Portrait of Loyal Companion"</em> if the word "dog" isn't explicitly tagged.</li>
                     </ul>
                 </div>
 
-                <div class="info-box" style="border-top: 4px solid var(--accent-amber);">
+                <div class="info-box" style="border-left: 4px solid var(--accent-amber);">
                     <h3 style="color: var(--accent-amber);"><i class="fa-solid fa-images"></i> Millions of Uncataloged Visuals</h3>
                     <ul>
                         <li>Library special collections hold millions of historical photos & sketches with <strong>minimal descriptive text</strong>.</li>
@@ -67,7 +59,7 @@
         </div>
 
         <!-- ==================== SLIDE 3: EVOLUTION OF IMAGE SEARCH ==================== -->
-        <div id="metadata-vs-meaning" class="step" data-x="2800" data-y="0" data-z="0">
+        <div id="metadata-vs-meaning" class="step" data-x="2300" data-y="0" data-z="0">
             <h2>
                 <i class="fa-solid fa-layer-group" style="color: var(--accent-amber);"></i>
                 Curated Metadata vs. AI Labeling vs. Multimodal Vectors
@@ -125,7 +117,7 @@
         </div>
 
         <!-- ==================== SLIDE 4: TWO SEARCH POOLS & ARCHITECTURE ==================== -->
-        <div id="search-pool-arch" class="step" data-x="4200" data-y="0" data-z="0">
+        <div id="search-pool-arch" class="step" data-x="3450" data-y="0" data-z="0">
             <h2>
                 <i class="fa-solid fa-network-wired" style="color: var(--accent-cyan);"></i>
                 The Architecture: Two Search Pools
@@ -178,8 +170,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 4: COMPARISON 1 (WATERFALL) ==================== -->
-        <div id="comparison-1-dog" class="step" data-x="0" data-y="900" data-z="0">
+        <!-- ==================== SLIDE 5: COMPARISON 1 (WATERFALL OVERVIEW) ==================== -->
+        <div id="comparison-1-dog" class="step" data-x="0" data-y="800" data-z="0">
             <h2>
                 <i class="fa-solid fa-water" style="color: var(--accent-cyan);"></i>
                 Comparison 1: Basic Concept Search
@@ -203,9 +195,14 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Legacy Search (10 Hits)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-1-legacy-live" class="btn-link rose">
+                            <i class="fa-solid fa-desktop"></i> View Live Non-KB Search (Next Slide)
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Vector Pool -->
@@ -230,15 +227,58 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (20 Hits)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-1-live" class="btn-link cyan">
+                            <i class="fa-solid fa-desktop"></i> View Live Vector KB Search
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images_kb&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== SLIDE 5: COMPARISON 2 (VINTAGE CAR) ==================== -->
-        <div id="comparison-2-car" class="step" data-x="1400" data-y="900" data-z="0">
+        <!-- ==================== SLIDE 6: COMPARISON 1 LIVE SEARCH IFRAME (NON-KB / LEGACY) ==================== -->
+        <div id="comparison-1-legacy-live" class="step live-search-step" data-x="0" data-y="1600" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-rose);"></i>
+                    Live Non-KB Search: <code>q=keyword:+{waterfall}&amp;pool=images</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag rose"><i class="fa-solid fa-font"></i> pool = images (Non-KB Text)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: waterfall (Non-KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: COMPARISON 1 LIVE SEARCH IFRAME (KB VECTOR) ==================== -->
+        <div id="comparison-1-live" class="step live-search-step" data-x="0" data-y="2400" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-cyan);"></i>
+                    Live Vector KB Search: <code>q=keyword:+{waterfall}&amp;pool=images_kb</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag cyan"><i class="fa-solid fa-database"></i> pool = images_kb (Vector KB)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+{waterfall}&pool=images_kb&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: waterfall (Vector KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: COMPARISON 2 (VINTAGE CAR OVERVIEW) ==================== -->
+        <div id="comparison-2-car" class="step" data-x="1150" data-y="800" data-z="0">
             <h2>
                 <i class="fa-solid fa-car-side" style="color: var(--accent-amber);"></i>
                 Comparison 2: Descriptive Visual Scene
@@ -262,9 +302,14 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Legacy Search (6 Hits)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-2-legacy-live" class="btn-link rose">
+                            <i class="fa-solid fa-desktop"></i> View Live Non-KB Search (Next Slide)
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Vector Pool -->
@@ -289,15 +334,58 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (20 Hits)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-2-live" class="btn-link cyan">
+                            <i class="fa-solid fa-desktop"></i> View Live Vector KB Search
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images_kb&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== SLIDE 6: COMPARISON 3 (JAPANESE CROSS-LINGUAL) ==================== -->
-        <div id="comparison-3-japanese" class="step" data-x="2800" data-y="900" data-z="0">
+        <!-- ==================== SLIDE 9: COMPARISON 2 LIVE SEARCH IFRAME (NON-KB / LEGACY) ==================== -->
+        <div id="comparison-2-legacy-live" class="step live-search-step" data-x="1150" data-y="1600" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-rose);"></i>
+                    Live Non-KB Search: <code>q=vintage car in front of building&amp;pool=images</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag rose"><i class="fa-solid fa-font"></i> pool = images (Non-KB Text)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: vintage car (Non-KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: COMPARISON 2 LIVE SEARCH IFRAME (KB VECTOR) ==================== -->
+        <div id="comparison-2-live" class="step live-search-step" data-x="1150" data-y="2400" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-cyan);"></i>
+                    Live Vector KB Search: <code>q=vintage car in front of building&amp;pool=images_kb</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag cyan"><i class="fa-solid fa-database"></i> pool = images_kb (Vector KB)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+vintage+car+in+front+of+building&pool=images_kb&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: vintage car in front of building (Vector KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: COMPARISON 3 (JAPANESE CROSS-LINGUAL OVERVIEW) ==================== -->
+        <div id="comparison-3-japanese" class="step" data-x="2300" data-y="800" data-z="0">
             <h2>
                 <i class="fa-solid fa-language" style="color: var(--accent-violet);"></i>
                 Comparison 3: Cross-Lingual Search
@@ -321,9 +409,14 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Test Legacy Search (0 Hits)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-3-legacy-live" class="btn-link rose">
+                            <i class="fa-solid fa-desktop"></i> View Live Non-KB Search (Next Slide)
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Vector Pool -->
@@ -348,15 +441,58 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search (Bridge Results)
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-3-live" class="btn-link cyan">
+                            <i class="fa-solid fa-desktop"></i> View Live Vector KB Search
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images_kb&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== SLIDE 7: COMPARISON 4 (ARTISTIC MEDIUM) ==================== -->
-        <div id="comparison-4-medium" class="step" data-x="0" data-y="1800" data-z="0">
+        <!-- ==================== SLIDE 12: COMPARISON 3 LIVE SEARCH IFRAME (NON-KB / LEGACY) ==================== -->
+        <div id="comparison-3-legacy-live" class="step live-search-step" data-x="2300" data-y="1600" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-rose);"></i>
+                    Live Non-KB Search: <code>q=keyword:+橋&amp;pool=images</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag rose"><i class="fa-solid fa-font"></i> pool = images (Non-KB Text)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: 橋 (Non-KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: COMPARISON 3 LIVE SEARCH IFRAME (KB VECTOR) ==================== -->
+        <div id="comparison-3-live" class="step live-search-step" data-x="2300" data-y="2400" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-cyan);"></i>
+                    Live Vector KB Search: <code>q=keyword:+橋&amp;pool=images_kb</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag cyan"><i class="fa-solid fa-database"></i> pool = images_kb (Vector KB)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+橋&pool=images_kb&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: 橋 (Vector KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: COMPARISON 4 (ARTISTIC MEDIUM OVERVIEW) ==================== -->
+        <div id="comparison-4-medium" class="step" data-x="3450" data-y="800" data-z="0">
             <h2>
                 <i class="fa-solid fa-palette" style="color: var(--accent-emerald);"></i>
                 Comparison 4: Artistic Style & Medium
@@ -378,9 +514,14 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Test Legacy Search
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-4-legacy-live" class="btn-link rose">
+                            <i class="fa-solid fa-desktop"></i> View Live Non-KB Search (Next Slide)
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Vector Pool -->
@@ -398,15 +539,58 @@
                             </div>
                         </div>
                     </div>
-                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Vector Search
-                    </a>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#/comparison-4-live" class="btn-link cyan">
+                            <i class="fa-solid fa-desktop"></i> View Live Vector KB Search
+                        </a>
+                        <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images_kb&sort=SortRelevance_desc" target="_blank" style="font-size: 0.74rem; color: var(--text-muted); text-align: center; text-decoration: underline;">
+                            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== SLIDE 8: HOW EMBEDDINGS WORK ==================== -->
-        <div id="how-embeddings-work" class="step" data-x="1400" data-y="1800" data-z="0">
+        <!-- ==================== SLIDE 15: COMPARISON 4 LIVE SEARCH IFRAME (NON-KB / LEGACY) ==================== -->
+        <div id="comparison-4-legacy-live" class="step live-search-step" data-x="3450" data-y="1600" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-rose);"></i>
+                    Live Non-KB Search: <code>q=keyword:+sketches+of+birds&amp;pool=images</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag rose"><i class="fa-solid fa-font"></i> pool = images (Non-KB Text)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images&sort=SortRelevance_desc" target="_blank" class="btn-link rose" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: sketches of birds (Non-KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 16: COMPARISON 4 LIVE SEARCH IFRAME (KB VECTOR) ==================== -->
+        <div id="comparison-4-live" class="step live-search-step" data-x="3450" data-y="2400" data-z="0">
+            <div class="live-search-header">
+                <div class="live-search-title">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-cyan);"></i>
+                    Live Vector KB Search: <code>q=keyword:+sketches+of+birds&amp;pool=images_kb</code>
+                </div>
+                <div class="live-search-actions">
+                    <span class="tag cyan"><i class="fa-solid fa-database"></i> pool = images_kb (Vector KB)</span>
+                    <a href="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images_kb&sort=SortRelevance_desc" target="_blank" class="btn-link cyan" style="width: auto; padding: 4px 12px; font-size: 0.75rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
+            <div class="live-iframe-wrapper">
+                <iframe src="https://search-dev.lib.virginia.edu/search?q=keyword:+sketches+of+birds&pool=images_kb&sort=SortRelevance_desc" class="live-search-frame" title="Virgo Live Search: sketches of birds (Vector KB)"></iframe>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 17: HOW EMBEDDINGS WORK ==================== -->
+        <div id="how-embeddings-work" class="step" data-x="0" data-y="3200" data-z="0">
             <h2>
                 <i class="fa-solid fa-brain" style="color: var(--accent-cyan);"></i>
                 How Semantic Vector Search Works
@@ -433,8 +617,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 9: INTERACTIVE VECTOR DIAGRAM ==================== -->
-        <div id="interactive-vector-space" class="step" data-x="2800" data-y="1800" data-z="0">
+        <!-- ==================== SLIDE 18: INTERACTIVE VECTOR DIAGRAM ==================== -->
+        <div id="interactive-vector-space" class="step" data-x="1150" data-y="3200" data-z="0">
             <h2>
                 <i class="fa-solid fa-chart-scatter" style="color: var(--accent-violet);"></i>
                 Interactive Vector Space Projection
@@ -462,8 +646,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 11: AGENT TOOLING & MCP ==================== -->
-        <div id="agent-mcp-tooling" class="step" data-x="1400" data-y="2700" data-z="0">
+        <!-- ==================== SLIDE 19: AGENT TOOLING & MCP ==================== -->
+        <div id="agent-mcp-tooling" class="step" data-x="2300" data-y="3200" data-z="0">
             <h2>
                 <i class="fa-solid fa-robot" style="color: var(--accent-emerald);"></i>
                 Vector Search for AI Agent Tooling
@@ -498,8 +682,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 12: SLACKBOT MCP DEMO ==================== -->
-        <div id="slackbot-mcp-demo" class="step" data-x="2800" data-y="2700" data-z="0">
+        <!-- ==================== SLIDE 20: SLACKBOT MCP DEMO ==================== -->
+        <div id="slackbot-mcp-demo" class="step" data-x="3450" data-y="3200" data-z="0">
             <h2>
                 <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
                 Real-World Agent Workflow: Slackbot + MCP
@@ -595,8 +779,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 13: MCP TOOLS & FUTURE ROADMAP ==================== -->
-        <div id="mcp-tools-future-work" class="step" data-x="4200" data-y="2700" data-z="0">
+        <!-- ==================== SLIDE 21: MCP TOOLS & FUTURE ROADMAP ==================== -->
+        <div id="mcp-tools-future-work" class="step" data-x="4600" data-y="3200" data-z="0">
             <h2>
                 <i class="fa-solid fa-screwdriver-wrench" style="color: var(--accent-cyan);"></i>
                 MCP Server Tools & Future Roadmap
@@ -676,8 +860,8 @@
             </div>
         </div>
 
-        <!-- ==================== SLIDE 14: OVERVIEW ==================== -->
-        <div id="overview" class="step overview" data-x="1400" data-y="1350" data-z="2500" data-scale="3.5">
+        <!-- ==================== SLIDE 22: OVERVIEW ==================== -->
+        <div id="overview" class="step overview" data-x="2300" data-y="1600" data-z="3200" data-scale="4.2">
             <div style="text-align: center; background: rgba(8, 12, 20, 0.92); padding: 40px; border-radius: 32px; border: 1px solid var(--border-highlight);">
                 <h1 style="font-size: 3rem;">Natural Language Search of Image Collections</h1>
                 <p class="lead" style="max-width: 800px; margin: 0 auto 30px;">
@@ -697,7 +881,7 @@
     <div id="impress-nav">
         <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="nav-counter">
-            <span id="navCurrent">1</span> / <span id="navTotal">14</span>
+            <span id="navCurrent">1</span> / <span id="navTotal">22</span>
         </div>
         <div class="nav-progress">
             <div id="navProgressBar" class="nav-progress-bar"></div>
