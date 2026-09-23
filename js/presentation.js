@@ -13,26 +13,27 @@ document.addEventListener("DOMContentLoaded", function () {
         totalCounter.textContent = totalSteps;
     }
 
+    function updateNavToStep(stepEl) {
+        var idx = steps.indexOf(stepEl);
+        if (idx !== -1) {
+            var stepNum = idx + 1;
+            if (currentCounter) currentCounter.textContent = stepNum;
+            if (progressBar) progressBar.style.width = ((stepNum / totalSteps) * 100) + "%";
+        }
+    }
+
     // Set initial active slide index
     var initialActive = document.querySelector(".step.active") || steps[0];
     if (initialActive) {
-        var initialIndex = steps.indexOf(initialActive) + 1;
-        if (currentCounter) currentCounter.textContent = initialIndex > 0 ? initialIndex : 1;
-        if (progressBar) progressBar.style.width = ((initialIndex > 0 ? initialIndex : 1) / totalSteps * 100) + "%";
+        updateNavToStep(initialActive);
     }
 
-    // Attach step change listeners for UI navigation bar
-    steps.forEach(function (step, index) {
-        step.addEventListener("impress:stepenter", function (e) {
-            var stepNum = index + 1;
-            if (currentCounter) {
-                currentCounter.textContent = stepNum;
-            }
-            if (progressBar) {
-                var percentage = (stepNum / totalSteps) * 100;
-                progressBar.style.width = percentage + "%";
-            }
-        });
+    // Listen on impress root for stepenter
+    document.getElementById("impress").addEventListener("impress:stepenter", function (e) {
+        var targetStep = e.target || (e.detail && e.detail.step);
+        if (targetStep) {
+            updateNavToStep(targetStep);
+        }
     });
 
     // Navigation buttons handler

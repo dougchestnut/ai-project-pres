@@ -47,6 +47,9 @@
             wScale = window.innerWidth / config.width,
             scale = hScale > wScale ? wScale : hScale;
 
+        // Take the majority of the screen (95% of viewport) in fullscreen mode
+        scale = scale * 0.95;
+
         if (config.maxScale && scale > config.maxScale) {
             scale = config.maxScale;
         }
@@ -285,6 +288,12 @@
             event.initCustomEvent("impress:stepenter", true, true, { step: el });
             el.dispatchEvent(event);
 
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, null, "#/" + el.id);
+            } else {
+                window.location.hash = "#/" + el.id;
+            }
+
             return el;
         };
 
@@ -333,8 +342,9 @@
         }, false);
 
         window.addEventListener("hashchange", function () {
-            if (window.location.hash !== "#/" && window.location.hash !== "") {
-                goto(getElementFromUrl());
+            var stepEl = getElementFromUrl();
+            if (stepEl && stepEl !== activeStep) {
+                goto(stepEl);
             }
         }, false);
 
