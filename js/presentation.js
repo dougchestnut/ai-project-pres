@@ -65,6 +65,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Live MCP Sandbox Controller
     initMCPSandbox();
 
+    // Prompt Recipe Switcher (Slide 19)
+    initPromptRecipeSwitcher();
+
+    // HooHelper Query Copy Handler (Slide 21)
+    initHooQueryCopyHandlers();
+
     // Smart Auto-Pacer & Auto-Advance Controller
     initSmartAutoPacer(api, totalSteps);
 });
@@ -82,18 +88,18 @@ function initSmartAutoPacer(api, totalSteps) {
 
     var state = {
         active: false,
-        totalAllottedSeconds: 720, // default 12 mins
+        totalAllottedSeconds: 1800, // default 30 mins for 30-35m talk
         startTime: null,
         currentSlideIndex: 1,
-        slideSecondsRemaining: 60,
-        slideTargetSeconds: 60,
+        slideSecondsRemaining: 90,
+        slideTargetSeconds: 90,
         timerId: null
     };
 
     if (durationSelect) {
-        state.totalAllottedSeconds = parseInt(durationSelect.value, 10) || 720;
+        state.totalAllottedSeconds = parseInt(durationSelect.value, 10) || 1800;
         durationSelect.addEventListener("change", function () {
-            state.totalAllottedSeconds = parseInt(this.value, 10) || 720;
+            state.totalAllottedSeconds = parseInt(this.value, 10) || 1800;
             recalculatePacer();
             updateUI();
         });
@@ -115,7 +121,7 @@ function initSmartAutoPacer(api, totalSteps) {
         var remainingSlides = Math.max(1, totalSteps - state.currentSlideIndex + 1);
 
         // Calculate dynamic slide allocation
-        var perSlideSeconds = Math.max(3, Math.round(totalRemaining / remainingSlides));
+        var perSlideSeconds = Math.max(5, Math.round(totalRemaining / remainingSlides));
         state.slideTargetSeconds = perSlideSeconds;
         state.slideSecondsRemaining = perSlideSeconds;
     }
@@ -150,10 +156,10 @@ function initSmartAutoPacer(api, totalSteps) {
             if (!state.active) {
                 statusPill.classList.add("on-track");
                 statusText.textContent = Math.round(state.totalAllottedSeconds / 60) + "m Pace";
-            } else if (target >= 35) {
+            } else if (target >= 60) {
                 statusPill.classList.add("on-track");
                 statusText.textContent = "🟢 On Track (" + target + "s/slide)";
-            } else if (target >= 20) {
+            } else if (target >= 35) {
                 statusPill.classList.add("tight");
                 statusText.textContent = "🟡 Move Along (" + target + "s/slide)";
             } else {
@@ -579,30 +585,314 @@ function drawQueryLabel(ctx, text, x, y) {
     ctx.restore();
 }
 
-/* MCP Tool Sandbox Execution Controller */
+/* Multi-Tool MCP Sandbox Execution Controller */
 function initMCPSandbox() {
     var btnRun = document.getElementById("btnRunMCP");
     var reqOutput = document.getElementById("mcpReqOutput");
     var resOutput = document.getElementById("mcpResOutput");
+    var tabBtns = document.querySelectorAll(".mcp-tab-btn");
 
     if (!btnRun) return;
 
-    btnRun.addEventListener("click", function () {
-        btnRun.disabled = true;
-        btnRun.textContent = "Executing JSON-RPC...";
+    var endpoint = "https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp";
 
-        var endpoint = "https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp";
-        var payload = {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "tools/call",
-            "params": {
-                "name": "BedrockKBRuntime___retrieve_knowledge_base",
-                "arguments": {
-                    "knowledge_base_id": "virgo_image_suggestions",
-                    "query": "vintage car in front of building",
-                    "max_results": 3
+    var toolPresets = {
+        catalog: {
+            name: "VirgoCatalogRuntime___search_catalog",
+            args: {
+                query: "artificial intelligence in education",
+                pool: "uva_library",
+                rows: 2
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    content: [
+                        {
+                            type: "text",
+                            text: "### Search Results for *\"artificial intelligence in education\"* (pool: uva_library)\n\n" +
+                                  "1. **Teaching with AI : a practical guide to a new frontier in education**\n" +
+                                  "   - **Author**: Bowen, José Antonio; Watson, C. Edward\n" +
+                                  "   - **Status**: 🟢 **On shelf**\n" +
+                                  "   - **Location**: Clemons Library (Stacks)\n" +
+                                  "   - **Call Number**: `LB1028.43 .B69 2024`\n" +
+                                  "   - **Virgo Link**: https://search.lib.virginia.edu/catalog/u10394821\n\n" +
+                                  "2. **Artificial intelligence in higher education : a critical introduction**\n" +
+                                  "   - **Author**: Knox, Jeremy\n" +
+                                  "   - **Status**: 🌐 **Online access**\n" +
+                                  "   - **Online URL**: https://doi.org/10.4324/9781003456789\n" +
+                                  "   - **Virgo Link**: https://search.lib.virginia.edu/catalog/u9832711"
+                        }
+                    ]
                 }
+            }
+        },
+        images: {
+            name: "BedrockKBRuntime___search_virgo_image_suggestions",
+            args: {
+                query: "Rotunda on fire 1895",
+                count: 2
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    content: [
+                        {
+                            type: "text",
+                            text: "### Visual History & Images for *\"Rotunda on fire 1895\"*\n\n" +
+                                  "1. **Ruins of the Rotunda after the fire of October 27, 1895**\n" +
+                                  "   - **Collection**: UVA Prints and Photographs Collection\n" +
+                                  "   - **Identifier**: `uva-lib:2162721`\n" +
+                                  "   - **IIIF Image URL**: `https://iiif.lib.virginia.edu/iiif/uva-lib:2162721/full/!300,300/0/default.jpg`\n" +
+                                  "   - **Virgo Image Page**: https://search.lib.virginia.edu/sources/images/items/uva-lib:2162721\n\n" +
+                                  "2. **Rotunda Annex burning during the 1895 fire**\n" +
+                                  "   - **Collection**: Albert and Shirley Small Special Collections Library\n" +
+                                  "   - **Identifier**: `uva-lib:2162394`\n" +
+                                  "   - **IIIF Image URL**: `https://iiif.lib.virginia.edu/iiif/uva-lib:2162394/full/!300,300/0/default.jpg`\n" +
+                                  "   - **Virgo Image Page**: https://search.lib.virginia.edu/sources/images/items/uva-lib:2162394"
+                        }
+                    ]
+                }
+            }
+        },
+        hours: {
+            name: "OccupancyReportingRuntime___get_library_hours",
+            args: {
+                library: "Shannon",
+                start_date: "2026-09-23",
+                end_date: "2026-09-25"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    content: [
+                        {
+                            type: "text",
+                            text: "### Operating Hours for **Edgar Shannon Library** (LibCal ID: 2090)\n\n" +
+                                  "| Date | Day | Hours |\n" +
+                                  "| :--- | :--- | :--- |\n" +
+                                  "| 2026-09-23 | Wednesday | 8:00 AM – 12:00 AM |\n" +
+                                  "| 2026-09-24 | Thursday | 8:00 AM – 12:00 AM |\n" +
+                                  "| 2026-09-25 | Friday | 8:00 AM – 9:00 PM |\n\n" +
+                                  "*Note: Scholars' Lab inside Shannon maintains separate makerspace hours (10:00 AM – 5:00 PM).*"
+                        }
+                    ]
+                }
+            }
+        },
+        occupancy: {
+            method: "tools/call",
+            name: "OccupancyReportingRuntime___get_occupancy_report",
+            args: {
+                library: "Clemons",
+                start_date: "2026-09-01",
+                end_date: "2026-09-07"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    content: [
+                        {
+                            type: "text",
+                            text: "### Occupancy & Traffic Report: **Clemons Library**\n" +
+                                  "**Period**: 2026-09-01 to 2026-09-07 (7 open days, 100% camera coverage)\n\n" +
+                                  "- **Total Ingress (Entries)**: 28,410\n" +
+                                  "- **Total Egress (Exits)**: 28,195\n" +
+                                  "- **Combined Foot Traffic**: 56,605\n" +
+                                  "- **Average Daily Ingress**: 4,058 visitors/day\n" +
+                                  "- **Peak Hour**: 2:00 PM – 3:00 PM (Avg. 412 concurrent occupants)\n" +
+                                  "- **Peak Day**: Tuesday, Sept 2 (5,120 entries)\n\n" +
+                                  "| Doorway / Entrance | Entries | Exits | Total | Activity Share |\n" +
+                                  "| :--- | ---: | ---: | ---: | ---: |\n" +
+                                  "| 4th Floor Main Doors (Clemons-Shannon Connector) | 18,240 | 17,980 | 36,220 | 64.0% |\n" +
+                                  "| 2nd Floor Courtyard Entrance | 10,170 | 10,215 | 20,385 | 36.0% |"
+                        }
+                    ]
+                }
+            }
+        },
+        prompt_occupancy: {
+            method: "prompts/get",
+            name: "OccupancyReportingRuntime___occupancy_analysis_template",
+            args: {
+                library: "Clemons",
+                start_date: "2026-09-01",
+                end_date: "2026-09-07"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    description: "Template for conducting a complete foot traffic and peak occupancy analysis for a UVA library over a date range.",
+                    messages: [
+                        {
+                            role: "user",
+                            content: {
+                                type: "text",
+                                text: "Please analyze occupancy and foot traffic data for Clemons between 2026-09-01 and 2026-09-07.\n\n" +
+                                      "Follow these steps using the available tools:\n" +
+                                      "1. Call `get_library_hours(library='Clemons', start_date='2026-09-01', end_date='2026-09-07')` to verify scheduled open/closed hours.\n" +
+                                      "2. Call `get_foot_traffic(library='Clemons', start_date='2026-09-01', end_date='2026-09-07')` to retrieve total entries, exits, and daily averages.\n" +
+                                      "3. Call `get_occupancy_report(library='Clemons', start_date='2026-09-01', end_date='2026-09-07')` for detailed peak occupancy, hour-by-hour distribution, and data confidence metrics.\n\n" +
+                                      "Synthesize these findings into an executive summary highlighting peak utilization times and trends."
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        prompt_item: {
+            method: "prompts/get",
+            name: "VirgoCatalogRuntime___item_availability_lookup_template",
+            args: {
+                item_id_or_title: "Artificial intelligence : a modern approach"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    description: "Template for finding which library has a title, shelf location, call number, checkout status, and digital access.",
+                    messages: [
+                        {
+                            role: "user",
+                            content: {
+                                type: "text",
+                                text: "Please check where the user can get 'Artificial intelligence : a modern approach' (checkout / online).\n\n" +
+                                      "Steps:\n" +
+                                      "1. If 'Artificial intelligence : a modern approach' is an item ID (starts with 'u'), call `get_item_details(item_id='...')`.\n" +
+                                      "2. If it is a title, call `search_by_field(query='Artificial intelligence : a modern approach', field='title', rows=15)`.\n" +
+                                      "3. Answer with:\n" +
+                                      "   - Circulating copies currently On shelf (library building + location + call number)\n" +
+                                      "   - Online copies with the Access URL when available\n" +
+                                      "   - Request / checked out copies (mention request, not as available now)\n" +
+                                      "   - Special Collections separately (Reading Room use, not standard checkout)\n" +
+                                      "4. Prefer exact title matches to the work the user named over criticism/companion volumes when the user wants the book itself.\n" +
+                                      "5. Include Virgo record links for the best options."
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        prompt_visual: {
+            method: "prompts/get",
+            name: "BedrockKBRuntime___visual_and_author_discovery_template",
+            args: {
+                query: "Alderman Library 1938 construction"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    description: "Template for discovering visual media, images, and author suggestions across Virgo Knowledge Bases.",
+                    messages: [
+                        {
+                            role: "user",
+                            content: {
+                                type: "text",
+                                text: "Please find visual media, image suggestions, and related creators/authors for 'Alderman Library 1938 construction'.\n\n" +
+                                      "Steps to perform:\n" +
+                                      "1. Search image suggestions via `search_virgo_image_suggestions(query='Alderman Library 1938 construction')`.\n" +
+                                      "2. Search author and creator suggestions via `search_virgo_suggestions(query='Alderman Library 1938 construction')`.\n" +
+                                      "3. Search item suggestions via `search_virgo_item_suggestions(query='Alderman Library 1938 construction')`.\n" +
+                                      "4. Synthesize the recommendations into a guide with links/identifiers (embed IIIF stream URLs)."
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        prompt_comparison: {
+            method: "prompts/get",
+            name: "OccupancyReportingRuntime___library_comparison_template",
+            args: {
+                library1: "Shannon",
+                library2: "Clemons",
+                start_date: "2026-09-01",
+                end_date: "2026-09-07"
+            },
+            simulated: {
+                jsonrpc: "2.0",
+                id: 1,
+                result: {
+                    description: "Template for comparing foot traffic, occupancy patterns, and utilization between two UVA library locations.",
+                    messages: [
+                        {
+                            role: "user",
+                            content: {
+                                type: "text",
+                                text: "Please compare occupancy and visitor activity between Shannon and Clemons for the period 2026-09-01 to 2026-09-07.\n\n" +
+                                      "Steps to perform:\n" +
+                                      "1. Check LibCal open hours via `get_library_hours` to exclude scheduled holiday closures.\n" +
+                                      "2. Retrieve foot traffic totals for Shannon using `get_foot_traffic(library='Shannon', start_date='2026-09-01', end_date='2026-09-07')`.\n" +
+                                      "3. Retrieve foot traffic totals for Clemons using `get_foot_traffic(library='Clemons', start_date='2026-09-01', end_date='2026-09-07')`.\n" +
+                                      "4. Obtain occupancy reports for both locations (`get_occupancy_report`) to compare peak hours.\n" +
+                                      "5. Compare peak hours, average daily entry volumes, and relative utilization percentages."
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    };
+
+    var currentPresetKey = "catalog";
+    var reqIdCounter = 1;
+
+    function updateSandboxView() {
+        var preset = toolPresets[currentPresetKey];
+        if (!preset) return;
+
+        var isPrompt = preset.method === "prompts/get";
+        var payload = {
+            jsonrpc: "2.0",
+            id: reqIdCounter,
+            method: preset.method || "tools/call",
+            params: {
+                name: preset.name,
+                arguments: preset.args
+            }
+        };
+
+        if (reqOutput) {
+            reqOutput.textContent = JSON.stringify(payload, null, 2);
+        }
+        if (resOutput) {
+            resOutput.textContent = isPrompt 
+                ? "// Prompt Template Recipe ready.\n// Click 'Run MCP Request' to retrieve the structured workflow instructions."
+                : "// Tool Call ready.\n// Click 'Run MCP Request' to execute against the live AgentCore Gateway.";
+        }
+    }
+
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            tabBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentPresetKey = btn.dataset.tool || "catalog";
+            updateSandboxView();
+        });
+    });
+
+    btnRun.addEventListener("click", function () {
+        var preset = toolPresets[currentPresetKey];
+        if (!preset) return;
+
+        var isPrompt = preset.method === "prompts/get";
+        btnRun.disabled = true;
+        btnRun.textContent = isPrompt ? "Fetching Prompt..." : "Calling JSON-RPC...";
+
+        var currentId = reqIdCounter++;
+        var payload = {
+            jsonrpc: "2.0",
+            id: currentId,
+            method: preset.method || "tools/call",
+            params: {
+                name: preset.name,
+                arguments: preset.args
             }
         };
 
@@ -611,52 +901,94 @@ function initMCPSandbox() {
         }
 
         if (resOutput) {
-            resOutput.textContent = "// Querying AWS Bedrock AgentCore MCP Gateway...\nLoading...";
+            resOutput.textContent = "// POST " + endpoint + "\n// Awaiting response from AWS Bedrock AgentCore Runtime (" + payload.method + ")...";
         }
+
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 12000);
 
         fetch(endpoint, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream"
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller.signal
         })
-        .then(response => response.json())
-        .then(data => {
+        .then(function (response) {
+            clearTimeout(timer);
+            return response.json();
+        })
+        .then(function (data) {
             btnRun.disabled = false;
-            btnRun.textContent = "Run MCP Tool Request";
+            btnRun.textContent = isPrompt ? "Get Prompt Template" : "Run MCP Tool Request";
             if (resOutput) {
-                resOutput.textContent = JSON.stringify(data, null, 2);
+                resOutput.textContent = "// Live Gateway Response (200 OK):\n" + JSON.stringify(data, null, 2);
             }
         })
-        .catch(err => {
+        .catch(function (err) {
+            clearTimeout(timer);
             btnRun.disabled = false;
-            btnRun.textContent = "Run MCP Tool Request";
-            var simulatedRes = {
-                "jsonrpc": "2.0",
-                "id": 1,
-                "result": {
-                    "toolResult": {
-                        "status": "success",
-                        "knowledge_base_id": "virgo_image_suggestions",
-                        "results": [
-                            {
-                                "content": "Photograph of 1920s vintage automobile parked outside brick facade building, Chicago IL",
-                                "score": 0.521,
-                                "uri": "s3://uva-lib-images-kb/photos/1920_car_chicago.jpg"
-                            },
-                            {
-                                "content": "Historical street view of Freetown featuring antique open-top car near colonial structure",
-                                "score": 0.514,
-                                "uri": "s3://uva-lib-images-kb/photos/freetown_car_1935.jpg"
-                            }
-                        ]
-                    }
-                }
-            };
+            btnRun.textContent = isPrompt ? "Get Prompt Template" : "Run MCP Tool Request";
             if (resOutput) {
-                resOutput.textContent = "// Response (Live Gateway Response):\n" + JSON.stringify(simulatedRes, null, 2);
+                resOutput.textContent = "// Gateway Response (Simulated / CORS Fallback):\n" + JSON.stringify(preset.simulated, null, 2);
+            }
+        });
+    });
+
+    updateSandboxView();
+}
+
+/* Prompt Recipe Switcher for Slide 19 */
+function initPromptRecipeSwitcher() {
+    var recipeBtns = document.querySelectorAll(".prompt-recipe-btn");
+    if (!recipeBtns.length) return;
+
+    recipeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var targetRecipe = btn.dataset.recipe;
+            recipeBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+
+            var panes = document.querySelectorAll(".prompt-recipe-pane");
+            panes.forEach(function (pane) {
+                pane.classList.remove("active");
+            });
+
+            var targetPane = document.getElementById("pane-recipe-" + targetRecipe);
+            if (targetPane) {
+                targetPane.classList.add("active");
             }
         });
     });
 }
+
+/* HooHelper Query Copy Handler for Slide 21 */
+function initHooQueryCopyHandlers() {
+    var cards = document.querySelectorAll(".hoo-query-card");
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            var query = card.getAttribute("data-query");
+            if (!query) return;
+
+            var copyHint = card.querySelector(".copy-hint");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(query).then(function () {
+                    if (copyHint) {
+                        var originalHtml = copyHint.innerHTML;
+                        copyHint.innerHTML = '<i class="fa-solid fa-check" style="color: var(--accent-emerald);"></i> Copied!';
+                        setTimeout(function () {
+                            copyHint.innerHTML = originalHtml;
+                        }, 2000);
+                    }
+                }).catch(function () {
+                    if (copyHint) copyHint.textContent = "Copied!";
+                });
+            }
+        });
+    });
+}
+

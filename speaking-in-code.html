@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1024, max-scale=1.0" />
+    <title>Building an MCP Server for the UVA Library — Scholars' Lab Speaking in Code</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/presentation.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="impress-not-supported">
+    <!-- Impress.js Viewport Container -->
+    <div id="impress" data-width="1160" data-height="720" data-max-scale="2.2" data-min-scale="0.3" data-perspective="2000">
+
+        <!-- ==================== SLIDE 1: TITLE ==================== -->
+        <div id="title" class="step title-slide" data-x="0" data-y="0" data-z="0" data-scale="1">
+            <div class="institution-pill">
+                <i class="fa-solid fa-code" style="color: var(--accent-cyan);"></i>
+                Scholars' Lab Speaking in Code &nbsp;|&nbsp; University of Virginia Library
+            </div>
+            
+            <h1 style="font-size: 3.1rem;">Building an MCP Server for the UVA Library</h1>
+            <p class="hero-subtitle">Unifying Catalog Search, Vector Knowledge Bases, and Real-Time Systems into an Open Model Context Protocol Gateway</p>
+
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 10px;">
+                <span class="tag cyan"><i class="fa-solid fa-terminal"></i> Model Context Protocol</span>
+                <span class="tag violet"><i class="fa-brands fa-aws"></i> AWS Bedrock AgentCore</span>
+                <span class="tag emerald"><i class="fa-brands fa-python"></i> FastMCP / Python 3.12</span>
+                <span class="tag amber"><i class="fa-solid fa-user"></i> Doug Chestnut</span>
+                <span class="tag" style="border-color: rgba(245, 158, 11, 0.3); color: #f59e0b;"><i class="fa-solid fa-cube"></i> impress.js</span>
+            </div>
+
+            <div style="margin-top: 36px; font-size: 0.9rem; color: var(--text-muted);">
+                Press <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">Space</kbd> or <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">→</kbd> to begin &nbsp;|&nbsp; 30–35 min Talk + Discussion
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: AI POLICY & USAGE DISCLOSURE ==================== -->
+        <div id="ai-disclosure" class="step" data-x="1400" data-y="0" data-z="0">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <h2>
+                    <i class="fa-solid fa-scale-balanced" style="color: var(--accent-cyan);"></i>
+                    Generative AI Usage & Policy Disclosure
+                    <span class="badge">UVA ITS Policy Compliance</span>
+                </h2>
+                <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" class="policy-link-pill" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> UVA Policy: Using AI at UVA
+                </a>
+            </div>
+
+            <p class="lead">Per University of Virginia Information Technology Services (ITS) guidelines on Generative AI, this disclosure details how AI tools assisted in creating this presentation, developing the codebase, and generating runtime product outputs.</p>
+
+            <div class="disclosure-grid">
+                <!-- Card 1: Presentation & Materials -->
+                <div class="disclosure-card" style="border-top: 3px solid var(--accent-cyan);">
+                    <div>
+                        <div class="disclosure-card-header" style="color: var(--accent-cyan);">
+                            <i class="fa-solid fa-chalkboard-user"></i> 1. Presentation Deck & Materials
+                        </div>
+                        <ul class="disclosure-list">
+                            <li><strong>AI Tools Used</strong>: Google DeepMind Antigravity IDE, Claude 3.5 Sonnet, and Gemini 1.5 Pro.</li>
+                            <li><strong>Scope of Assistance</strong>: Assisted with drafting slide structure, synthesizing architectural code into slides, CSS glassmorphism, and interactive JavaScript engines (Smart Pacer, MCP sandbox).</li>
+                            <li><strong>Human Verification</strong>: All narratives, technical statements, timing targets, and explanations were curated, verified, and delivered by <strong>Doug Chestnut</strong>.</li>
+                        </ul>
+                    </div>
+                    <span class="tag cyan" style="font-size: 0.72rem; align-self: flex-start;">
+                        <i class="fa-solid fa-pen-nib"></i> Assisted Authoring & Formatting
+                    </span>
+                </div>
+
+                <!-- Card 2: Codebase & Engineering -->
+                <div class="disclosure-card" style="border-top: 3px solid var(--accent-emerald);">
+                    <div>
+                        <div class="disclosure-card-header" style="color: var(--accent-emerald);">
+                            <i class="fa-solid fa-laptop-code"></i> 2. Codebase & Gateway Engineering
+                        </div>
+                        <ul class="disclosure-list">
+                            <li><strong>AI Tools Used</strong>: GitHub Copilot, Antigravity Agent, Claude 3.5 Sonnet.</li>
+                            <li><strong>Scope of Assistance</strong>: Assisted in drafting FastMCP Python tool/prompt decorators, Bedrock AgentCore gateway configuration, Astro static site batch scripts, and Bolt lazy event handlers.</li>
+                            <li><strong>Human Verification</strong>: Architecture design, security review (IAM SigV4, NetBadge PKCE), Docker containerization, and test verification were authored and maintained by UVA Library developers.</li>
+                        </ul>
+                    </div>
+                    <span class="tag emerald" style="font-size: 0.72rem; align-self: flex-start;">
+                        <i class="fa-solid fa-code-check"></i> Human-Audited Code & Tests
+                    </span>
+                </div>
+
+                <!-- Card 3: Runtime Products & Agent Outputs -->
+                <div class="disclosure-card" style="border-top: 3px solid var(--accent-violet);">
+                    <div>
+                        <div class="disclosure-card-header" style="color: var(--accent-violet);">
+                            <i class="fa-solid fa-robot"></i> 3. Runtime Product & Agent Outputs
+                        </div>
+                        <ul class="disclosure-list">
+                            <li><strong>AI Foundation Models</strong>: Amazon Titan Multimodal Embeddings v2 (1024-D), Amazon Nova / Claude Converse API.</li>
+                            <li><strong>Scope of Assistance</strong>: Generates vector search embeddings for library web docs/IIIF photos, and executes multi-turn tool loops in HooHelp Slack bot.</li>
+                            <li><strong>Grounding & Guardrails</strong>: Strictly grounded in verified library data retrieved via deterministic MCP tools (Virgo Solr, IIIF manifests, LibCal hours, RDS MySQL sensor tables).</li>
+                        </ul>
+                    </div>
+                    <span class="tag violet" style="font-size: 0.72rem; align-self: flex-start;">
+                        <i class="fa-solid fa-shield-halved"></i> Strictly Grounded Runtime LLMs
+                    </span>
+                </div>
+            </div>
+
+            <!-- Bottom UVA Principles Callout -->
+            <div class="disclosure-footer">
+                <i class="fa-solid fa-building-columns" style="color: var(--accent-emerald); margin-right: 6px;"></i>
+                <strong>UVA ITS Responsible AI Principles:</strong> The human presenter and engineering team retain full responsibility for the accuracy and integrity of all content and code. No confidential, FERPA-protected, or non-public university records were ingested into public AI models.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: THE PROBLEM / SILOS ==================== -->
+        <div id="library-data-silos" class="step" data-x="2800" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-network-wired" style="color: var(--accent-rose);"></i>
+                The Library Data Landscape: Islands of Heterogeneous Data
+                <span class="badge">Motivation</span>
+            </h2>
+
+            <p class="lead">University library infrastructure is inherently fragmented across specialized backend protocols, internal networks, and siloed data stores.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px;">
+                <div class="info-box" style="border-left: 4px solid var(--accent-cyan);">
+                    <h3 style="color: var(--accent-cyan); font-size: 1.05rem;"><i class="fa-solid fa-book-bookmark"></i> Virgo 4 Catalog & Solr Pools</h3>
+                    <ul style="font-size: 0.82rem;">
+                        <li>Complex Solr fielded syntax (<code>keyword: {term}</code>, <code>title: {term}</code>).</li>
+                        <li>Requires ephemeral JWT guest token authorization (<code>POST /authorize</code>).</li>
+                        <li>Returns deep, nested MARC/Solr records intended for bibliographic software, not LLMs.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-left: 4px solid var(--accent-emerald);">
+                    <h3 style="color: var(--accent-emerald); font-size: 1.05rem;"><i class="fa-solid fa-video"></i> Sensor Occupancy & Foot Traffic</h3>
+                    <ul style="font-size: 0.82rem;">
+                        <li>MySQL 8 database on private RDS with millions of 15-minute door counter ticks.</li>
+                        <li>Physical camera hardware quirks (swapped serials, bidirectional entrance flips).</li>
+                        <li>Requires complex rolling-window reconciliation across multi-door buildings.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-left: 4px solid var(--accent-amber);">
+                    <h3 style="color: var(--accent-amber); font-size: 1.05rem;"><i class="fa-solid fa-calendar-days"></i> LibCal Calendars & Reservable Spaces</h3>
+                    <ul style="font-size: 0.82rem;">
+                        <li>Separate REST endpoints for building hours, spaces, equipment, and public events.</li>
+                        <li>Space location IDs ≠ building hours IDs (e.g. Scholars' Lab vs. Shannon).</li>
+                        <li>Patrons expect real-time availability: <em>"Can I book a study room for 4 right now?"</em></li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-left: 4px solid var(--accent-violet);">
+                    <h3 style="color: var(--accent-violet); font-size: 1.05rem;"><i class="fa-solid fa-brain"></i> Unstructured Web Policies & Digital Media</h3>
+                    <ul style="font-size: 0.82rem;">
+                        <li>Website policies, borrowing guides, and staff directories in Drupal/WordPress.</li>
+                        <li>Millions of historic photos & visual collections with sparse text metadata.</li>
+                        <li>Patrons and AI models need semantic vector retrieval plus live IIIF image streaming.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: MCP PROTOCOL DEPTH ==================== -->
+        <div id="mcp-protocol-depth" class="step" data-x="4200" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-file-code" style="color: var(--accent-cyan);"></i>
+                Model Context Protocol (MCP) in Depth
+                <span class="badge">Open Standard</span>
+            </h2>
+
+            <p class="lead">MCP is an open standard that establishes a secure, standardized JSON-RPC 2.0 communication layer between host applications and external data providers.</p>
+
+            <div class="split-view" style="gap: 20px;">
+                <div>
+                    <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;">The Three Core MCP Primitives:</div>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div style="background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 10px; padding: 10px;">
+                            <div style="font-weight: 700; color: var(--accent-cyan); font-size: 0.85rem;"><i class="fa-solid fa-wrench"></i> 1. Tools (<code>tools/list</code>, <code>tools/call</code>)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">Callable functions with JSON Schema parameters. Models execute these to inspect catalog items, query occupancy, or search knowledge bases.</div>
+                        </div>
+
+                        <div style="background: rgba(168, 85, 247, 0.05); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 10px; padding: 10px;">
+                            <div style="font-weight: 700; color: var(--accent-violet); font-size: 0.85rem;"><i class="fa-solid fa-list-check"></i> 2. Prompts (<code>prompts/list</code>, <code>prompts/get</code>)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">Reusable multi-step workflow recipes instructing an AI which tools to call and in what sequence (e.g. occupancy comparisons, item availability lookup).</div>
+                        </div>
+
+                        <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; padding: 10px;">
+                            <div style="font-weight: 700; color: var(--accent-emerald); font-size: 0.85rem;"><i class="fa-solid fa-file-lines"></i> 3. Resources (<code>resources/list</code>, <code>resources/read</code>)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">Static, URI-addressable reference documents provided directly as context (e.g. <code>uva://accessibility/central-grounds-ada-map</code>).</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-solid fa-arrow-right-arrow-left"></i> JSON-RPC 2.0 Wire Protocol</span>
+                        <span class="code-badge">HTTP POST /mcp</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.75rem;"><span class="hl-comment">// Client Request: tools/call</span>
+{
+  <span class="hl-keyword">"jsonrpc"</span>: <span class="hl-string">"2.0"</span>,
+  <span class="hl-keyword">"id"</span>: <span class="hl-num">42</span>,
+  <span class="hl-keyword">"method"</span>: <span class="hl-string">"tools/call"</span>,
+  <span class="hl-keyword">"params"</span>: {
+    <span class="hl-keyword">"name"</span>: <span class="hl-string">"OccupancyReportingRuntime___get_library_hours"</span>,
+    <span class="hl-keyword">"arguments"</span>: {
+      <span class="hl-keyword">"library"</span>: <span class="hl-string">"Shannon"</span>,
+      <span class="hl-keyword">"start_date"</span>: <span class="hl-string">"2026-09-23"</span>
+    }
+  }
+}
+
+<span class="hl-comment">// Server Response</span>
+{
+  <span class="hl-keyword">"jsonrpc"</span>: <span class="hl-string">"2.0"</span>,
+  <span class="hl-keyword">"id"</span>: <span class="hl-num">42</span>,
+  <span class="hl-keyword">"result"</span>: {
+    <span class="hl-keyword">"content"</span>: [
+      {
+        <span class="hl-keyword">"type"</span>: <span class="hl-string">"text"</span>,
+        <span class="hl-keyword">"text"</span>: <span class="hl-string">"| Date | Hours |\n| 2026-09-23 | 8:00 AM – 12:00 AM |"</span>
+      }
+    ]
+  }
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: ARCHITECTURE OVERVIEW ==================== -->
+        <div id="gateway-architecture" class="step" data-x="5600" data-y="0" data-z="0">
+            <h2>
+                <i class="fa-solid fa-sitemap" style="color: var(--accent-cyan);"></i>
+                The Gateway Architecture: Single Endpoint, 3 Runtimes
+                <span class="badge">AWS AgentCore</span>
+            </h2>
+
+            <div class="tag-list" style="margin-bottom: 12px;">
+                <span class="tag cyan"><i class="fa-solid fa-door-open"></i> Public Gateway Endpoint</span>
+                <span class="tag violet"><i class="fa-solid fa-shield-halved"></i> IAM SigV4 Backend Auth</span>
+                <span class="tag emerald"><i class="fa-solid fa-cubes"></i> MicroVM Container Runtimes</span>
+            </div>
+
+            <div class="pipeline" style="margin: 16px 0;">
+                <div class="pipe-node" style="border-color: #3b82f6;">
+                    <div style="font-weight: 700; color: #fff;">Consumer Apps</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">HooHelp Slackbot / Astro / Claude</div>
+                </div>
+
+                <div class="pipe-arrow">➔</div>
+
+                <div class="pipe-node" style="border-color: var(--accent-cyan); min-width: 220px;">
+                    <div style="font-weight: 700; color: var(--accent-cyan);">AgentCore Gateway</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">Aggregates tools, prompts, resources</div>
+                </div>
+
+                <div class="pipe-arrow">➔</div>
+
+                <div class="pipe-node" style="border-color: var(--accent-violet);">
+                    <div style="font-weight: 700; color: var(--accent-violet);">3 VPC Runtimes</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">Occupancy · Virgo · BedrockKB</div>
+                </div>
+
+                <div class="pipe-arrow">➔</div>
+
+                <div class="pipe-node" style="border-color: var(--accent-amber);">
+                    <div style="font-weight: 700; color: var(--accent-amber);">Library Backends</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">RDS · Solr · LibCal · Bedrock S3</div>
+                </div>
+            </div>
+
+            <div class="runtime-grid">
+                <div class="runtime-card" style="border-top: 3px solid var(--accent-emerald);">
+                    <div>
+                        <div class="runtime-card-title" style="color: var(--accent-emerald);"><i class="fa-solid fa-users"></i> OccupancyReporting</div>
+                        <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">Physical door counts, building occupancy curves, LibCal schedules, room/equipment availability, walking directions.</p>
+                    </div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-code);">Stack: AgentCore-OccupancyReporting</div>
+                </div>
+
+                <div class="runtime-card" style="border-top: 3px solid var(--accent-cyan);">
+                    <div>
+                        <div class="runtime-card-title" style="color: var(--accent-cyan);"><i class="fa-solid fa-book"></i> VirgoCatalog</div>
+                        <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">Virgo 4 Solr keyword and fielded searching, circulation item status, shelf locations, call numbers, direct catalog links.</p>
+                    </div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-code);">Stack: AgentCore-VirgoCatalog</div>
+                </div>
+
+                <div class="runtime-card" style="border-top: 3px solid var(--accent-violet);">
+                    <div>
+                        <div class="runtime-card-title" style="color: var(--accent-violet);"><i class="fa-solid fa-images"></i> BedrockKB</div>
+                        <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">UVA Library website knowledge base, historical digital images with IIIF URLs, item and creator recommendations.</p>
+                    </div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-code);">Stack: AgentCore-BedrockKB</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: FASTMCP ON AGENTCORE ==================== -->
+        <div id="fastmcp-agentcore" class="step" data-x="0" data-y="950" data-z="0">
+            <h2>
+                <i class="fa-brands fa-python" style="color: var(--accent-cyan);"></i>
+                FastMCP on AWS Bedrock AgentCore
+                <span class="badge">Implementation</span>
+            </h2>
+
+            <p class="lead">Building scalable MCP servers in Python using Anthropic's FastMCP framework deployed as containerized runtimes on AWS Bedrock AgentCore.</p>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 10px;"><i class="fa-solid fa-server"></i> Why FastMCP & AgentCore?</h3>
+                    <ul style="font-size: 0.85rem;">
+                        <li><strong>FastMCP Framework</strong>: High-level Python decorator pattern (<code>@mcp.tool()</code>) that automatically generates JSON Schema parameter types and docstrings for MCP discovery.</li>
+                        <li><strong>AgentCore Runtime</strong>: AWS manages container microVMs inside private VPC subnets (<code>uva-vpc-production</code>) with automatic scaling, TLS termination, and health checks.</li>
+                        <li><strong>Stateless HTTP Mode</strong>: Configured with <code>stateless_http=True</code> and <code>json_response=True</code> for high concurrency and robust proxying.</li>
+                    </ul>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-python"></i> main.py — FastMCP Runtime Setup</span>
+                        <span class="code-badge">Python 3.12</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.74rem;"><span class="hl-keyword">from</span> mcp.server.fastmcp <span class="hl-keyword">import</span> FastMCP
+<span class="hl-keyword">from</span> starlette.responses <span class="hl-keyword">import</span> JSONResponse
+
+<span class="hl-comment"># json_response=True returns application/json instead of SSE,</span>
+<span class="hl-comment"># which is far more reliable behind AWS AgentCore proxies.</span>
+mcp = FastMCP(
+    <span class="hl-string">"VirgoCatalog"</span>,
+    host=<span class="hl-string">"0.0.0.0"</span>,
+    stateless_http=<span class="hl-keyword">True</span>,
+    json_response=<span class="hl-keyword">True</span>,
+)
+
+<span class="hl-keyword">@mcp.tool</span>()
+<span class="hl-keyword">def</span> <span class="hl-func">search_catalog</span>(query: <span class="hl-var">str</span>, pool: <span class="hl-var">str</span> = <span class="hl-string">"uva_library"</span>, rows: <span class="hl-var">int</span> = <span class="hl-num">20</span>) -> <span class="hl-var">str</span>:
+    <span class="hl-string">"""Search the UVA Library catalog for books, journals, and media.
+    Returns: Markdown formatted with availability, call number, and shelf location.
+    """</span>
+    data = catalog_helper.search_catalog(query, pool=pool, rows=rows)
+    <span class="hl-keyword">return</span> catalog_helper.format_search_results_markdown(query, data)</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: SERVICE 1 — VIRGO CATALOG ==================== -->
+        <div id="service-virgo-catalog" class="step" data-x="1400" data-y="950" data-z="0">
+            <h2>
+                <i class="fa-solid fa-book-open-reader" style="color: var(--accent-cyan);"></i>
+                Service 1: Wrapping the Virgo 4 Catalog API
+                <span class="badge">Catalog MCP</span>
+            </h2>
+
+            <p class="lead">Transforming UVA Library's core bibliographic search engine into an intelligent, model-ready MCP service.</p>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: var(--accent-cyan); font-size: 1.15rem; margin-bottom: 12px;"><i class="fa-solid fa-key"></i> Guest Token Auth & Pool Routing</h3>
+                    <ul style="font-size: 0.85rem;">
+                        <li><strong>Guest JWT Token Lifecycle</strong>: Solr catalog endpoints require JWT authorization. The MCP server talks to <code>POST /authorize</code>, caching tokens in-memory for 30 minutes to eliminate authentication overhead.</li>
+                        <li><strong>Query Syntax Transformation</strong>: Translates natural language into Virgo 4 fielded syntax (e.g. <code>title: {catcher in the rye}</code>, <code>author: {faulkner}</code>).</li>
+                        <li><strong>Multi-Pool Federation</strong>: Exposes <code>pool</code> parameter allowing agents to target <code>uva_library</code> (circulating physical & ebooks), <code>articles</code>, <code>images</code>, <code>hathitrust</code>, <code>jmrl</code>, and <code>worldcat</code>.</li>
+                    </ul>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-solid fa-code"></i> catalog_helper.py — Query & Auth</span>
+                        <span class="code-badge">Virgo 4 Backend</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.74rem;"><span class="hl-keyword">def</span> <span class="hl-func">get_guest_token</span>() -> <span class="hl-var">str</span>:
+    <span class="hl-keyword">global</span> _token_cache, _token_expires_at
+    now = time.time()
+    <span class="hl-keyword">if</span> _token_cache <span class="hl-keyword">and</span> now < <span class="hl-var">_token_expires_at</span> - <span class="hl-num">60</span>:
+        <span class="hl-keyword">return</span> _token_cache
+
+    resp = requests.post(VIRGO_AUTH_URL, json={}, timeout=<span class="hl-num">10</span>)
+    _token_cache = resp.text.strip()
+    _token_expires_at = now + <span class="hl-num">1800</span>  <span class="hl-comment"># Cache 30m</span>
+    <span class="hl-keyword">return</span> _token_cache
+
+<span class="hl-keyword">def</span> <span class="hl-func">format_query</span>(raw_query: <span class="hl-var">str</span>, field: <span class="hl-var">str</span> = <span class="hl-string">"keyword"</span>) -> <span class="hl-var">str</span>:
+    target_field = field.lower() <span class="hl-keyword">if</span> field <span class="hl-keyword">in</span> VALID_FIELDS <span class="hl-keyword">else</span> <span class="hl-string">"keyword"</span>
+    <span class="hl-keyword">return</span> f<span class="hl-string">"{target_field}: {{{raw_query.strip()}}}"</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: VIRGO NORMALIZATION ==================== -->
+        <div id="virgo-normalization" class="step" data-x="2800" data-y="950" data-z="0">
+            <h2>
+                <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-emerald);"></i>
+                Catalog Record Normalization for LLM Context
+                <span class="badge">Context Optimization</span>
+            </h2>
+
+            <p class="lead">Raw catalog JSON dumps hundreds of lines of MARC fields and internal Solr schema IDs that pollute model context windows. The MCP tool normalizes records into crisp Markdown.</p>
+
+            <div class="split-view">
+                <div class="code-block" style="margin: 0; border-top: 3px solid var(--accent-rose);">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-solid fa-file-lines" style="color: var(--accent-rose);"></i> Raw Solr JSON (150+ lines per item)</span>
+                        <span class="code-badge">Wasteful Tokens</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.68rem; color: #94a3b8;">{
+  "id": "u3515417",
+  "pool": "uva_library",
+  "fields": [
+    {"name": "title", "value": "Artificial intelligence"},
+    {"name": "author", "value": "Russell, Stuart J."},
+    {"name": "call_number", "value": "Q335 .R87 2020"},
+    {"name": "marc_tag_008", "value": "200115s2020..."},
+    {"name": "shadowed_location_f", "value": "UNDETERMINED"},
+    {"name": "indexing_timestamp", "value": "1726019284"},
+    ... 45 other metadata fields ...
+  ]
+}</pre>
+                </div>
+
+                <div class="code-block" style="margin: 0; border-top: 3px solid var(--accent-emerald);">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-solid fa-sparkles" style="color: var(--accent-emerald);"></i> Normalized Markdown (Actionable & Crisp)</span>
+                        <span class="code-badge">Token-Efficient</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.72rem; color: #e2e8f0;">1. **Artificial Intelligence: A Modern Approach (4th Edition)**
+   - **Author**: Russell, Stuart J.; Norvig, Peter
+   - **Status**: 🟢 **On shelf**
+   - **Location**: Clemons Library (Stacks)
+   - **Call Number**: `Q335 .R87 2020`
+   - **Virgo Record**: https://search.lib.virginia.edu/catalog/u3515417
+
+2. **Artificial Intelligence: What Everyone Needs to Know**
+   - **Status**: 🌐 **Online access**
+   - **Digital Access**: https://doi.org/10.1093/wentk/9780190602383.001.0001
+   - **Virgo Record**: https://search.lib.virginia.edu/catalog/u7129481</pre>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px; font-size: 0.82rem; color: var(--text-secondary); background: rgba(16, 185, 129, 0.06); padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                <i class="fa-solid fa-check" style="color: var(--accent-emerald);"></i> <strong>Benefit:</strong> The LLM immediately perceives whether a book is sitting on the shelf or available digitally, without needing a secondary tool call to determine checkout eligibility.
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: SERVICE 2 — BEDROCK KNOWLEDGE BASES ==================== -->
+        <div id="service-bedrock-kb" class="step" data-x="0" data-y="1900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-cube" style="color: var(--accent-violet);"></i>
+                Service 2: Wrapping AWS Bedrock Knowledge Bases
+                <span class="badge">Knowledge Bases MCP</span>
+            </h2>
+
+            <p class="lead">Connecting four specialized vector knowledge bases powered by Amazon Nova Multimodal dense embeddings and S3 vector indexes.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px;">
+                <div class="info-box" style="border-top: 3px solid var(--accent-cyan);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-cyan);"><i class="fa-solid fa-globe"></i> 1. uvalib-web-knowledge-base (<code>N2B734PGWU</code>)</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Exposed via <code>search_uvalib_web</code> tool.</p>
+                    <ul style="font-size: 0.78rem;">
+                        <li>Chunks & indexes entire UVA Library web domain, borrowing policies, and research guides.</li>
+                        <li>Returns verified policy text and official web citation links.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 3px solid var(--accent-violet);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-violet);"><i class="fa-solid fa-image"></i> 2. virgo-image-suggestions (<code>J34YBBVTGA</code>)</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Exposed via <code>search_virgo_image_suggestions</code> tool.</p>
+                    <ul style="font-size: 0.78rem;">
+                        <li>Amazon Nova Multimodal embeddings mapping image pixels directly to text queries.</li>
+                        <li>Finds historical photos, sketches, and building views even when text tags are missing.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 3px solid var(--accent-emerald);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-emerald);"><i class="fa-solid fa-lightbulb"></i> 3. virgo-item-suggestions (<code>UMMEKLDTPR</code>)</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Exposed via <code>search_virgo_item_suggestions</code> tool.</p>
+                    <ul style="font-size: 0.78rem;">
+                        <li>Surfaces conceptually related reading material and interdisciplinary works.</li>
+                        <li>Assists users who know what they want to study but not the exact book title.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 3px solid var(--accent-amber);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-amber);"><i class="fa-solid fa-users-viewfinder"></i> 4. virgo-suggestions (<code>ANITQDQQXN</code>)</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Exposed via <code>search_virgo_suggestions</code> tool.</p>
+                    <ul style="font-size: 0.78rem;">
+                        <li>Resolves author, scholar, and creator aliases against the library catalog.</li>
+                        <li>Helps disambiguate faculty authors across departments.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KB PAGINATION & IIIF STREAMING ==================== -->
+        <div id="kb-pagination-iiif" class="step" data-x="1400" data-y="1900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-images" style="color: var(--accent-cyan);"></i>
+                Vector Pagination & IIIF Image Streaming
+                <span class="badge">Architecture Details</span>
+            </h2>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: var(--accent-amber); font-size: 1.1rem; margin-bottom: 8px;">
+                        <i class="fa-solid fa-shuffle"></i> Gotcha: Bedrock Retrieve Has No Offset!
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        AWS Bedrock's <code>Retrieve</code> API only supports <code>numberOfResults</code> ($top\text{-}K$) without an offset or pagination token.
+                    </p>
+                    <ul style="font-size: 0.82rem; margin-top: 8px;">
+                        <li>To fetch <strong>Page 2</strong> of 4 images, the helper requests $top\text{-}16$ from Bedrock and slices items <code>[4:8]</code>.</li>
+                        <li>A static retrieve floor (<code>RETRIEVE_FLOOR = 16</code>) prevents k-NN score reordering when toggling between $K=4$ and $K=8$.</li>
+                    </ul>
+
+                    <h3 style="color: var(--accent-cyan); font-size: 1.1rem; margin: 18px 0 8px 0;">
+                        <i class="fa-solid fa-photo-film"></i> IIIF Image Resolution Pattern
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        Instead of passing megabytes of raw image pixels through the LLM, the tool generates public <strong>International Image Interoperability Framework (IIIF)</strong> endpoints on the fly.
+                    </p>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-solid fa-code"></i> kb_helper.py — Dynamic IIIF Generation</span>
+                        <span class="code-badge">IIIF Service</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.74rem;"><span class="hl-comment"># IIIF template converts catalog identifier into scaled JPEG</span>
+IIIF_IMAGE_TMPL = (
+  <span class="hl-string">"https://iiif.lib.virginia.edu/iiif/{ident}/full/!{size},{size}/0/default.jpg"</span>
+)
+VIRGO_IMAGE_ITEM_TMPL = (
+  <span class="hl-string">"https://search.lib.virginia.edu/sources/images/items/{ident}"</span>
+)
+
+<span class="hl-keyword">def</span> <span class="hl-func">format_image_record</span>(hit):
+    ident = hit[<span class="hl-string">"metadata"</span>][<span class="hl-string">"identifier"</span>]
+    iiif_url = IIIF_IMAGE_TMPL.format(ident=ident, size=<span class="hl-num">300</span>)
+    page_url = VIRGO_IMAGE_ITEM_TMPL.format(ident=ident)
+    
+    <span class="hl-keyword">return</span> (
+        f<span class="hl-string">"**{hit['title']}**\n"</span>
+        f<span class="hl-string">"- IIIF Image: {iiif_url}\n"</span>
+        f<span class="hl-string">"- Catalog View: {page_url}"</span>
+    )</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 11: SERVICE 3 — OCCUPANCY & LIBCAL ==================== -->
+        <div id="service-occupancy-libcal" class="step" data-x="2800" data-y="1900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-building-user" style="color: var(--accent-emerald);"></i>
+                Service 3: Real-Time Occupancy & LibCal APIs
+                <span class="badge">Sensors + Schedules</span>
+            </h2>
+
+            <p class="lead">Merging physical camera traffic sensors with live institutional calendars and wayfinding.</p>
+
+            <div class="triple-view">
+                <div class="info-box" style="border-top: 3px solid var(--accent-emerald);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-emerald);"><i class="fa-solid fa-database"></i> RDS MySQL Engine</h3>
+                    <ul style="font-size: 0.8rem;">
+                        <li>Direct read-only pool to <code>rds-mysql8-production</code>.</li>
+                        <li>Tracks ingress (entries) and egress (exits) at Clemons, Shannon, SEL, Music, and Fine Arts.</li>
+                        <li><code>camera_quirks.py</code> dynamically maps hardware swaps and flipped door sensors across time.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 3px solid var(--accent-amber);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-amber);"><i class="fa-solid fa-calendar-check"></i> LibCal Integration</h3>
+                    <ul style="font-size: 0.8rem;">
+                        <li><strong>Building Hours</strong>: <code>get_library_hours</code> returns exact 12-hour open/closed schedules.</li>
+                        <li><strong>Study Spaces</strong>: <code>search_space_availability</code> queries reservable rooms for specific time windows.</li>
+                        <li><strong>Equipment</strong>: RMC cameras, laptops, podcast equipment, and makerspace 3D printers.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="border-top: 3px solid var(--accent-cyan);">
+                    <h3 style="font-size: 1.05rem; color: var(--accent-cyan);"><i class="fa-solid fa-map-location-dot"></i> Wayfinding & Access</h3>
+                    <ul style="font-size: 0.8rem;">
+                        <li><code>get_walking_directions</code> provides street-level walking steps between Central Grounds facilities.</li>
+                        <li><code>get_accessible_routes_map</code> exposes official ADA maps via MCP resource: <code>uva://accessibility/central-grounds-ada-map</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 12: CONSUMER 1 — HEADLESS TRADITIONAL API ==================== -->
+        <div id="consumer-headless-mcp" class="step" data-x="4200" data-y="1900" data-z="0">
+            <h2>
+                <i class="fa-solid fa-plug-circle-bolt" style="color: var(--accent-cyan);"></i>
+                Consumer Pattern 1: MCP as a Traditional API
+                <span class="badge">Headless Architecture</span>
+            </h2>
+
+            <div class="gotcha-card cyan" style="margin-top: 14px;">
+                <div class="gotcha-title"><i class="fa-solid fa-lightbulb"></i> Architectural Insight: You Don't Need an LLM to Use MCP!</div>
+                <div class="gotcha-desc">
+                    MCP is fundamentally a typed, versioned, standardized <strong>JSON-RPC 2.0 API gateway over HTTP</strong>. Any static site generator, cron job, monitoring script, or internal dashboard can execute MCP tools directly without spending a single AI token.
+                </div>
+            </div>
+
+            <div class="split-view" style="margin-top: 16px;">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 10px;">Why Use MCP as an Internal Microservice API?</h3>
+                    <ul style="font-size: 0.85rem;">
+                        <li><strong>Unified Gateway</strong>: Consolidates database connection strings, credentials, and third-party APIs behind one audited entrypoint.</li>
+                        <li><strong>Self-Documenting</strong>: Built-in schema reflection via <code>tools/list</code> and <code>prompts/list</code>.</li>
+                        <li><strong>Shared Business Logic</strong>: Bug fixes in occupancy reconciliation or camera quirks immediately benefit both AI bots and public web dashboards.</li>
+                    </ul>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-node-js"></i> Direct JSON-RPC POST (No LLM in Loop)</span>
+                        <span class="code-badge">Node.js / cURL</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.74rem;"><span class="hl-keyword">const</span> res = <span class="hl-keyword">await</span> fetch(GATEWAY_URL, {
+  method: <span class="hl-string">'POST'</span>,
+  headers: { <span class="hl-string">'Content-Type'</span>: <span class="hl-string">'application/json'</span> },
+  body: JSON.stringify({
+    jsonrpc: <span class="hl-string">'2.0'</span>,
+    id: Date.now(),
+    method: <span class="hl-string">'tools/call'</span>,
+    params: {
+      name: <span class="hl-string">'OccupancyReportingRuntime___get_occupancy_report'</span>,
+      arguments: {
+        library: <span class="hl-string">'Shannon'</span>,
+        start_date: <span class="hl-string">'2026-08-01'</span>,
+        end_date: <span class="hl-string">'2026-08-31'</span>
+      }
+    }
+  })
+});
+<span class="hl-keyword">const</span> data = <span class="hl-keyword">await</span> res.json();
+<span class="hl-keyword">const</span> reportMarkdown = data.result.content[<span class="hl-num">0</span>].text;</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 13: CASE STUDY — OCCUPANCY SITE ==================== -->
+        <div id="case-study-occupancy-site" class="step" data-x="0" data-y="2850" data-z="0">
+            <h2>
+                <i class="fa-solid fa-chart-line" style="color: var(--accent-emerald);"></i>
+                Case Study: The Occupancy Static Site
+                <span class="badge">apps/occupancy-site</span>
+            </h2>
+
+            <p class="lead">How our Astro static site generator uses the MCP Gateway to build both public and internal assessment dashboards.</p>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: var(--accent-emerald); font-size: 1.15rem; margin-bottom: 10px;"><i class="fa-solid fa-arrows-split-up-and-left"></i> Two Sites from One MCP Pipeline</h3>
+                    <ul style="font-size: 0.85rem;">
+                        <li><strong>1. Public Site (<a href="https://occupancy.library.virginia.edu" target="_blank" style="color: var(--accent-cyan);">occupancy.library.virginia.edu</a>)</strong>:
+                            <br>Targeted to students and campus leadership. Displays 24-month rolling trends of monthly visits and average daily visits.
+                        </li>
+                        <li style="margin-top: 8px;"><strong>2. Internal Assessment Site</strong>:
+                            <br>Targeted to library operations. Displays detailed ingress/egress splits, passage-by-passage doorway traffic, and camera confidence ratings.
+                        </li>
+                        <li style="margin-top: 8px;"><strong>Build Pipeline</strong>:
+                            <br><code>node scripts/fetch-data.mjs</code> queries the MCP Gateway with concurrency control, caches closed calendar months to <code>reports.json</code>, and builds static HTML deployed to S3/CloudFront.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-node-js"></i> fetch-data.mjs — MCP Caller</span>
+                        <span class="code-badge">Astro Data Fetcher</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.72rem;"><span class="hl-keyword">async function</span> <span class="hl-func">mcpCall</span>(toolName, args) {
+  <span class="hl-keyword">const</span> res = <span class="hl-keyword">await</span> fetch(GATEWAY, {
+    method: <span class="hl-string">'POST'</span>,
+    headers: {
+      <span class="hl-string">'Content-Type'</span>: <span class="hl-string">'application/json'</span>,
+      Accept: <span class="hl-string">'application/json, text/event-stream'</span>
+    },
+    body: JSON.stringify({
+      jsonrpc: <span class="hl-string">'2.0'</span>,
+      id: Date.now(),
+      method: <span class="hl-string">'tools/call'</span>,
+      params: {
+        name: f<span class="hl-string">"OccupancyReportingRuntime___{toolName}"</span>,
+        arguments: args
+      }
+    })
+  });
+  <span class="hl-keyword">const</span> body = <span class="hl-keyword">await</span> res.json();
+  <span class="hl-keyword">return</span> body.result.content[<span class="hl-num">0</span>].text;
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 14: CONSUMER 2 — AGENTIC LLM ==================== -->
+        <div id="consumer-agentic-llm" class="step" data-x="1400" data-y="2850" data-z="0">
+            <h2>
+                <i class="fa-solid fa-robot" style="color: var(--accent-violet);"></i>
+                Consumer Pattern 2: Agentic LLM Orchestration
+                <span class="badge">Model-in-the-Loop</span>
+            </h2>
+
+            <p class="lead">Connecting autonomous reasoning models to the MCP gateway to execute multi-turn research loops across library tools.</p>
+
+            <div class="split-view">
+                <div class="info-box">
+                    <h3 style="color: var(--accent-violet); font-size: 1.15rem; margin-bottom: 12px;"><i class="fa-solid fa-arrows-spin"></i> The Autonomous Tool Loop</h3>
+                    <ol style="font-size: 0.85rem; padding-left: 20px; line-height: 1.6; color: var(--text-secondary);">
+                        <li><strong>User Prompt</strong>: Patron submits a question in Slack.</li>
+                        <li><strong>Schema Translation</strong>: Gateway tools are translated into the LLM's tool configuration format (e.g. Bedrock Converse <code>toolConfig</code>).</li>
+                        <li><strong>Model Decision</strong>: Model analyzes conversation history and emits a <code>toolUse</code> block specifying tool name and arguments.</li>
+                        <li><strong>Execution</strong>: Host app dispatches HTTP <code>tools/call</code> to the MCP gateway.</li>
+                        <li><strong>Tool Result Return</strong>: Structured markdown output is appended as a <code>toolResult</code> message turn.</li>
+                        <li><strong>Synthesis / Next Action</strong>: Model reasons over output; either calls another tool or outputs the final response.</li>
+                    </ol>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-aws"></i> Dynamic Bedrock toolConfig</span>
+                        <span class="code-badge">Schema Converter</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.72rem;"><span class="hl-comment"># gateway_mcp_client.py: Convert MCP -> Bedrock Converse</span>
+<span class="hl-keyword">def</span> <span class="hl-func">to_bedrock_tool_spec</span>(mcp_tool: <span class="hl-var">dict</span>) -> <span class="hl-var">dict</span>:
+    <span class="hl-keyword">return</span> {
+        <span class="hl-string">"toolSpec"</span>: {
+            <span class="hl-string">"name"</span>: mcp_tool[<span class="hl-string">"name"</span>],
+            <span class="hl-string">"description"</span>: mcp_tool.get(<span class="hl-string">"description"</span>, <span class="hl-string">""</span>),
+            <span class="hl-string">"inputSchema"</span>: {
+                <span class="hl-string">"json"</span>: mcp_tool.get(<span class="hl-string">"inputSchema"</span>, {
+                    <span class="hl-string">"type"</span>: <span class="hl-string">"object"</span>,
+                    <span class="hl-string">"properties"</span>: {}
+                })
+            }
+        }
+    }</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 15: CASE STUDY — HOOHELP SLACK BOT ==================== -->
+        <div id="case-study-hoohelp-slack" class="step" data-x="2800" data-y="2850" data-z="0">
+            <h2>
+                <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
+                Case Study: HooHelp Slack Bot Architecture
+                <span class="badge">apps/slack-bot-hoo-help</span>
+            </h2>
+
+            <p class="lead">Serverless Slack assistant for patrons and staff powered by Amazon Bedrock, Bolt Lambda, and our MCP Gateway.</p>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.1rem; margin-bottom: 8px;"><i class="fa-solid fa-stopwatch"></i> The Slack 3-Second Rule & Bolt Lazy Listeners</h3>
+                    <ul style="font-size: 0.82rem; margin-bottom: 16px;">
+                        <li>Slack requires HTTP 200 within <strong>3,000 milliseconds</strong>.</li>
+                        <li>Multi-tool agent reasoning takes 5–15 seconds.</li>
+                        <li>Configured with Bolt's <code>process_before_response=True</code>. The Lambda adapter acknowledges immediately and <strong>async self-invokes</strong> (<code>lambda:InvokeFunction</code> with <code>InvocationType='Event'</code>) to run the lazy listener.</li>
+                        <li>Adds a <code>:brain:</code> reaction on the user message to confirm execution without spamming chat channels.</li>
+                    </ul>
+
+                    <h3 style="color: #ffffff; font-size: 1.1rem; margin-bottom: 8px;"><i class="fa-solid fa-layer-group"></i> Dual-Model Architectural Pattern</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 10px;">
+                            <strong style="color: var(--accent-cyan); font-size: 0.82rem;">1. Reasoning Agent</strong>
+                            <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">Bedrock <strong>MiniMax M2.5 / Nova Pro</strong> executing multi-turn tool loops across all MCP tools.</p>
+                        </div>
+                        <div style="background: rgba(168, 85, 247, 0.05); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 8px; padding: 10px;">
+                            <strong style="color: var(--accent-violet); font-size: 0.82rem;">2. Block Kit Formatter</strong>
+                            <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;"><strong>Gemma 4 31B</strong> on Bedrock Mantle locked to Block Kit schema for rich Slack cards, carousels, and tables.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-slack"></i> app.py — Bolt Lambda Lazy Listeners</span>
+                        <span class="code-badge">Serverless SAM</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.72rem;"><span class="hl-comment"># Initialize Bolt App with Lambda process_before_response</span>
+bolt_app = App(
+    token=SLACK_BOT_TOKEN,
+    signing_secret=SLACK_SIGNING_SECRET,
+    process_before_response=<span class="hl-keyword">True</span>,
+    token_verification_enabled=<span class="hl-keyword">False</span>,
+)
+
+<span class="hl-keyword">def</span> <span class="hl-func">_ack</span>(ack):
+    ack() <span class="hl-comment"># Immediately respond HTTP 200 to Slack</span>
+
+<span class="hl-keyword">def</span> <span class="hl-func">_lazy_app_mention</span>(event, say, client):
+    <span class="hl-comment"># Async self-invoked Lambda executes agent</span>
+    handle_user_query(event, say, client, force_thread=<span class="hl-keyword">True</span>)
+
+bolt_app.event(<span class="hl-string">"app_mention"</span>)(ack=_ack, lazy=[_lazy_app_mention])
+bolt_app.event(<span class="hl-string">"message"</span>)(ack=_ack, lazy=[_lazy_message])</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 16: SLACK LAMBDA CODE DEEP DIVE ==================== -->
+        <div id="slack-lambda-code-deep-dive" class="step" data-x="4200" data-y="2850" data-z="0">
+            <h2>
+                <i class="fa-solid fa-code-compare" style="color: var(--accent-cyan);"></i>
+                Deep Dive: Lambda Code & Agent Tool Loop
+                <span class="badge">agent.py & app.py</span>
+            </h2>
+
+            <div class="split-view">
+                <div>
+                    <h3 style="color: var(--accent-rose); font-size: 1.05rem; margin-bottom: 8px;">
+                        <i class="fa-solid fa-shield-halved"></i> Factual Query Guarding (_FACTUAL_QUERY_RE)
+                    </h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                        Models often succumb to sycophancy or hallucinate schedules. A regex gate detects factual questions (hours, holdings, occupancy) and forces tool use if the model tries to reply from internal weights.
+                    </p>
+
+                    <h3 style="color: var(--accent-emerald); font-size: 1.05rem; margin: 16px 0 8px 0;">
+                        <i class="fa-solid fa-link"></i> Link Verification Gate (_sanitize_links)
+                    </h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                        Before outputting to Slack, URLs are tested against candidate links from real tool outputs. Hallucinated or broken links are automatically stripped or replaced with valid Virgo/LibCal URLs.
+                    </p>
+                </div>
+
+                <div class="code-block" style="margin: 0;">
+                    <div class="code-header">
+                        <span class="code-title"><i class="fa-brands fa-python"></i> agent.py — Bedrock Converse Tool Loop</span>
+                        <span class="code-badge">Multi-Turn Loop</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.7rem;"><span class="hl-keyword">while</span> iteration < max_iterations:
+    iteration += <span class="hl-num">1</span>
+    response = <span class="hl-var">self</span>.bedrock_runtime.converse(
+        modelId=<span class="hl-var">self</span>.model_id,
+        messages=messages,
+        system=system_instruction,
+        inferenceConfig={<span class="hl-string">"maxTokens"</span>: <span class="hl-num">4096</span>, <span class="hl-string">"temperature"</span>: <span class="hl-num">0.1</span>},
+        toolConfig=tool_config
+    )
+    stop_reason = response.get(<span class="hl-string">"stopReason"</span>)
+    
+    <span class="hl-keyword">if</span> stop_reason == <span class="hl-string">"tool_use"</span>:
+        tool_results = []
+        <span class="hl-keyword">for</span> block <span class="hl-keyword">in</span> response[<span class="hl-string">"output"</span>][<span class="hl-string">"message"</span>][<span class="hl-string">"content"</span>]:
+            <span class="hl-keyword">if</span> <span class="hl-string">"toolUse"</span> <span class="hl-keyword">in</span> block:
+                tu = block[<span class="hl-string">"toolUse"</span>]
+                <span class="hl-comment"># Dispatch to AgentCore MCP Gateway</span>
+                out = <span class="hl-var">self</span>._dispatch_tool(tu[<span class="hl-string">"name"</span>], tu[<span class="hl-string">"input"</span>])
+                tool_results.append({
+                    <span class="hl-string">"toolResult"</span>: {<span class="hl-string">"toolUseId"</span>: tu[<span class="hl-string">"toolUseId"</span>], <span class="hl-string">"content"</span>: [{<span class="hl-string">"text"</span>: out}]}
+                })
+        messages.append({<span class="hl-string">"role"</span>: <span class="hl-string">"user"</span>, <span class="hl-string">"content"</span>: tool_results})</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 17: AGENT TRACE WALKTHROUGH ==================== -->
+        <div id="agent-trace-walkthrough" class="step" data-x="0" data-y="3800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-route" style="color: var(--accent-cyan);"></i>
+                Real-World Agent Workflow: Multi-Tool Chaining
+                <span class="badge">Execution Trace</span>
+            </h2>
+
+            <div class="slack-container">
+                <div class="slack-header">
+                    <i class="fa-solid fa-hashtag"></i> library-assistant &nbsp;|&nbsp; <span>HooHelp Multi-Tool MCP Execution</span>
+                </div>
+                
+                <div class="slack-body">
+                    <!-- User Prompt Message -->
+                    <div class="slack-msg user">
+                        <div class="slack-avatar user">U</div>
+                        <div class="slack-content">
+                            <div class="slack-author">User <span class="slack-time">3:00 PM</span></div>
+                            <div class="slack-text prompt">
+                                find a space for 4 today at 3pm for an hour in or near shannon and get me some pictures of the building, along with some accessible directions from the central car park
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slackbot Response Message -->
+                    <div class="slack-msg bot">
+                        <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
+                        <div class="slack-content">
+                            <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span> <span class="slack-time">3:00 PM</span></div>
+                            <div class="slack-text response">
+                                <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+                                    <span class="tag emerald" style="font-size: 0.72rem;"><i class="fa-solid fa-check"></i> Tool 1: search_space_availability</span>
+                                    <span class="tag violet" style="font-size: 0.72rem;"><i class="fa-solid fa-check"></i> Tool 2: search_virgo_image_suggestions</span>
+                                    <span class="tag cyan" style="font-size: 0.72rem;"><i class="fa-solid fa-check"></i> Tool 3: get_walking_directions</span>
+                                </div>
+                                
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">📅 Study room for 4 — Shannon Library (Today 3:00–4:00 PM)</div>
+                                    <p style="color: #cbd5e1; font-size: 0.78rem;">Available rooms (Capacity 6): <strong>Room 318 L</strong>, <strong>Room 318 I</strong>, <strong>Room 318 D</strong>, <strong>Room 318 F</strong>. Book in LibCal: <a href="https://cal.lib.virginia.edu/space/1076" target="_blank" style="color: var(--accent-cyan);">cal.lib.virginia.edu</a></p>
+                                </div>
+
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">🖼️ Shannon (Alderman) Library Historical Visuals (IIIF)</div>
+                                    <div class="slack-image-grid">
+                                        <div class="slack-img-card">
+                                            <img src="img/alderman_2162721.jpg" alt="Alderman Library">
+                                            <div class="slack-img-label">uva-lib:2162721 (IIIF Stream)</div>
+                                        </div>
+                                        <div class="slack-img-card">
+                                            <img src="img/alderman_2162394.jpg" alt="Alderman Library">
+                                            <div class="slack-img-label">uva-lib:2162394 (IIIF Stream)</div>
+                                        </div>
+                                        <div class="slack-img-card">
+                                            <img src="img/alderman_2162396.jpg" alt="Alderman Library">
+                                            <div class="slack-img-label">uva-lib:2162396 (IIIF Stream)</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="slack-section">
+                                    <div class="slack-sec-title">🚶 Accessible Directions: Central Grounds Garage → Shannon</div>
+                                    <p style="font-size: 0.76rem; color: #e2e8f0;">Take garage elevator to 4th floor, walk toward Newcomb Hall, take Newcomb elevator to 3rd floor, cross grassy courtyard shared with Special Collections. Shannon entrance is straight ahead.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 18: INTERACTIVE MCP LIVE SANDBOX ==================== -->
+        <div id="mcp-live-sandbox" class="step" data-x="1400" data-y="3800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i>
+                Interactive MCP Gateway Live Sandbox
+                <span class="badge">Live Execution</span>
+            </h2>
+
+            <p class="lead">Execute real JSON-RPC 2.0 requests directly against the production UVA Library Bedrock AgentCore MCP Gateway.</p>
+
+            <div class="mcp-tabs">
+                <span class="mcp-tab-group-label" style="color: var(--accent-cyan);"><i class="fa-solid fa-screwdriver-wrench"></i> MCP Tools:</span>
+                <button class="mcp-tab-btn active" data-tool="catalog"><i class="fa-solid fa-book"></i> Virgo Catalog</button>
+                <button class="mcp-tab-btn" data-tool="images"><i class="fa-solid fa-images"></i> Bedrock KB Images</button>
+                <button class="mcp-tab-btn" data-tool="hours"><i class="fa-solid fa-clock"></i> Library Hours</button>
+                <button class="mcp-tab-btn" data-tool="occupancy"><i class="fa-solid fa-chart-pie"></i> Occupancy Report</button>
+
+                <span class="mcp-tab-group-label" style="color: #c084fc; margin-left: 6px;"><i class="fa-solid fa-scroll"></i> MCP Prompt Templates:</span>
+                <button class="mcp-tab-btn" data-tool="prompt_item" style="border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe;"><i class="fa-solid fa-bookmark"></i> Item Availability</button>
+                <button class="mcp-tab-btn" data-tool="prompt_visual" style="border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe;"><i class="fa-solid fa-camera-retro"></i> Visual Discovery</button>
+                <button class="mcp-tab-btn" data-tool="prompt_comparison" style="border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe;"><i class="fa-solid fa-scale-balanced"></i> Library Comparison</button>
+                <button class="mcp-tab-btn" data-tool="prompt_occupancy" style="border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe;"><i class="fa-solid fa-chart-line"></i> Occupancy Analysis</button>
+            </div>
+
+            <div class="mcp-sandbox">
+                <div class="mcp-header">
+                    <div class="mcp-endpoint">
+                        <span style="color: var(--text-muted);">POST</span> https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp
+                    </div>
+                    <button id="btnRunMCP" class="btn-mcp">
+                        <i class="fa-solid fa-play"></i> Run MCP Request
+                    </button>
+                </div>
+                
+                <div class="mcp-body">
+                    <div class="mcp-panel">
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">REQUEST PAYLOAD (JSON-RPC 2.0):</div>
+                        <pre id="mcpReqOutput">// Select a tool or prompt preset above</pre>
+                    </div>
+
+                    <div class="mcp-panel">
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">GATEWAY RESPONSE:</div>
+                        <pre id="mcpResOutput" style="color: var(--accent-cyan);">// Click 'Run MCP Request' to query the live gateway</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 19: PROMPT TEMPLATES ==================== -->
+        <div id="mcp-prompt-templates" class="step" data-x="2800" data-y="3800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-scroll" style="color: var(--accent-violet);"></i>
+                Prompt Templates: Standardized Multi-Step Recipes
+                <span class="badge">prompts/get</span>
+            </h2>
+
+            <p class="lead">Unlike tools (which execute functions), MCP Prompt Templates encode institutional domain knowledge and guide the LLM through proven, multi-step library workflows.</p>
+
+            <!-- Interactive Recipe Selector -->
+            <div class="prompt-recipe-nav">
+                <button class="prompt-recipe-btn active" data-recipe="catalog">
+                    <i class="fa-solid fa-book"></i> Recipe 1: Catalog Availability (Virgo)
+                </button>
+                <button class="prompt-recipe-btn" data-recipe="visual">
+                    <i class="fa-solid fa-camera-retro"></i> Recipe 2: Visual Discovery (Bedrock KB)
+                </button>
+                <button class="prompt-recipe-btn" data-recipe="comparison">
+                    <i class="fa-solid fa-scale-balanced"></i> Recipe 3: Utilization Comparison (Occupancy)
+                </button>
+            </div>
+
+            <!-- Recipe 1: Virgo Catalog Availability -->
+            <div id="pane-recipe-catalog" class="prompt-recipe-pane active">
+                <div class="split-view">
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-brands fa-python"></i> VirgoCatalog/main.py</span>
+                                <span class="code-badge">Server Recipe Definition</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.68rem;"><span class="hl-keyword">@mcp.prompt</span>(
+    name=<span class="hl-string">"item_availability_lookup_template"</span>,
+    description=<span class="hl-string">"Find which library has a title, shelf location, call number, and checkout status."</span>
+)
+<span class="hl-keyword">def</span> <span class="hl-func">item_availability_lookup_template</span>(item_id_or_title: <span class="hl-var">str</span>) -> <span class="hl-var">str</span>:
+    <span class="hl-keyword">return</span> (
+        f<span class="hl-string">"Check where user can get '{item_id_or_title}' (checkout/online).\n\n"</span>
+        <span class="hl-string">"Steps:\n"</span>
+        f<span class="hl-string">"1. If item ID ('u...'), call get_item_details(item_id='{item_id_or_title}').\n"</span>
+        f<span class="hl-string">"2. If title, call search_by_field(query='{item_id_or_title}', field='title', rows=15).\n"</span>
+        <span class="hl-string">"3. Answer with:\n"</span>
+        <span class="hl-string">"   - Circulating copies On shelf (building + location + call number)\n"</span>
+        <span class="hl-string">"   - Online copies with Access URL\n"</span>
+        <span class="hl-string">"   - Checked out copies (mention request, not immediate)\n"</span>
+        <span class="hl-string">"   - Special Collections separately (Reading Room only)\n"</span>
+        <span class="hl-string">"4. Prefer exact title match over criticism/companion books."</span>
+    )</pre>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-solid fa-arrow-right-arrow-left"></i> JSON-RPC 2.0 prompts/get Wire</span>
+                                <span class="code-badge">Client Request & Render</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.65rem;"><span class="hl-comment">// 1. Client Request</span>
+{
+  <span class="hl-keyword">"method"</span>: <span class="hl-string">"prompts/get"</span>,
+  <span class="hl-keyword">"params"</span>: {
+    <span class="hl-keyword">"name"</span>: <span class="hl-string">"item_availability_lookup_template"</span>,
+    <span class="hl-keyword">"arguments"</span>: { <span class="hl-keyword">"item_id_or_title"</span>: <span class="hl-string">"Artificial intelligence : a modern approach"</span> }
+  }
+}
+
+<span class="hl-comment">// 2. Structured Prompt Turn Returned to LLM</span>
+{
+  <span class="hl-keyword">"result"</span>: {
+    <span class="hl-keyword">"description"</span>: <span class="hl-string">"Find which library has a title, shelf location..."</span>,
+    <span class="hl-keyword">"messages"</span>: [{
+      <span class="hl-keyword">"role"</span>: <span class="hl-string">"user"</span>,
+      <span class="hl-keyword">"content"</span>: {
+        <span class="hl-keyword">"type"</span>: <span class="hl-string">"text"</span>,
+        <span class="hl-keyword">"text"</span>: <span class="hl-string">"Please check where user can get 'Artificial intelligence : a modern approach'...\n1. Call search_by_field...\n2. Check On shelf...\n3. Differentiate Special Collections..."</span>
+      }
+    }]
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe 2: Bedrock KB Visual Discovery -->
+            <div id="pane-recipe-visual" class="prompt-recipe-pane">
+                <div class="split-view">
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-brands fa-python"></i> BedrockKB/main.py</span>
+                                <span class="code-badge">Server Recipe Definition</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.68rem;"><span class="hl-keyword">@mcp.prompt</span>(
+    name=<span class="hl-string">"visual_and_author_discovery_template"</span>,
+    description=<span class="hl-string">"Discover visual media, images, and author suggestions across Virgo KBs."</span>
+)
+<span class="hl-keyword">def</span> <span class="hl-func">visual_and_author_discovery_template</span>(query: <span class="hl-var">str</span>) -> <span class="hl-var">str</span>:
+    <span class="hl-keyword">return</span> (
+        f<span class="hl-string">"Please find visual media, image suggestions, and related creators for '{query}'.\n\n"</span>
+        <span class="hl-string">"Steps to perform:\n"</span>
+        f<span class="hl-string">"1. Search image suggestions via `search_virgo_image_suggestions(query='{query}')`.\n"</span>
+        f<span class="hl-string">"2. Search author and creator suggestions via `search_virgo_suggestions(query='{query}')`.\n"</span>
+        f<span class="hl-string">"3. Search item suggestions via `search_virgo_item_suggestions(query='{query}')`.\n"</span>
+        <span class="hl-string">"4. Synthesize the recommendations into a guide with IIIF links/identifiers."</span>
+    )</pre>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-solid fa-arrow-right-arrow-left"></i> JSON-RPC 2.0 prompts/get Wire</span>
+                                <span class="code-badge">Client Request & Render</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.65rem;"><span class="hl-comment">// 1. Client Request</span>
+{
+  <span class="hl-keyword">"method"</span>: <span class="hl-string">"prompts/get"</span>,
+  <span class="hl-keyword">"params"</span>: {
+    <span class="hl-keyword">"name"</span>: <span class="hl-string">"visual_and_author_discovery_template"</span>,
+    <span class="hl-keyword">"arguments"</span>: { <span class="hl-keyword">"query"</span>: <span class="hl-string">"Alderman Library 1938 construction"</span> }
+  }
+}
+
+<span class="hl-comment">// 2. Structured Prompt Turn Returned to LLM</span>
+{
+  <span class="hl-keyword">"result"</span>: {
+    <span class="hl-keyword">"description"</span>: <span class="hl-string">"Discover visual media, images, and author suggestions..."</span>,
+    <span class="hl-keyword">"messages"</span>: [{
+      <span class="hl-keyword">"role"</span>: <span class="hl-string">"user"</span>,
+      <span class="hl-keyword">"content"</span>: {
+        <span class="hl-keyword">"type"</span>: <span class="hl-string">"text"</span>,
+        <span class="hl-keyword">"text"</span>: <span class="hl-string">"Please find visual media, image suggestions, and related creators for 'Alderman Library 1938 construction'...\n1. Call search_virgo_image_suggestions...\n2. Call search_virgo_suggestions...\n3. Embed IIIF stream URLs."</span>
+      }
+    }]
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe 3: Occupancy & LibCal Comparison -->
+            <div id="pane-recipe-comparison" class="prompt-recipe-pane">
+                <div class="split-view">
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-brands fa-python"></i> OccupancyReporting/main.py</span>
+                                <span class="code-badge">Server Recipe Definition</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.68rem;"><span class="hl-keyword">@mcp.prompt</span>(
+    name=<span class="hl-string">"library_comparison_template"</span>,
+    description=<span class="hl-string">"Compare foot traffic, occupancy patterns, and utilization between two libraries."</span>
+)
+<span class="hl-keyword">def</span> <span class="hl-func">library_comparison_template</span>(library1: <span class="hl-var">str</span>, library2: <span class="hl-var">str</span>, start_date: <span class="hl-var">str</span>, end_date: <span class="hl-var">str</span>) -> <span class="hl-var">str</span>:
+    <span class="hl-keyword">return</span> (
+        f<span class="hl-string">"Compare visitor activity between {library1} and {library2} ({start_date} to {end_date}).\n\n"</span>
+        <span class="hl-string">"Steps:\n"</span>
+        f<span class="hl-string">"1. Check LibCal open hours via `get_library_hours` (exclude holiday closures).\n"</span>
+        f<span class="hl-string">"2. Retrieve foot traffic for {library1} via `get_foot_traffic`.\n"</span>
+        f<span class="hl-string">"3. Retrieve foot traffic for {library2} via `get_foot_traffic`.\n"</span>
+        <span class="hl-string">"4. Obtain occupancy reports (`get_occupancy_report`) to compare peak hours.\n"</span>
+        <span class="hl-string">"5. Synthesize comparative peak utilization and relative capacity percentages."</span>
+    )</pre>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="code-block" style="margin: 0;">
+                            <div class="code-header">
+                                <span class="code-title"><i class="fa-solid fa-arrow-right-arrow-left"></i> JSON-RPC 2.0 prompts/get Wire</span>
+                                <span class="code-badge">Client Request & Render</span>
+                            </div>
+                            <pre class="code-content" style="font-size: 0.65rem;"><span class="hl-comment">// 1. Client Request</span>
+{
+  <span class="hl-keyword">"method"</span>: <span class="hl-string">"prompts/get"</span>,
+  <span class="hl-keyword">"params"</span>: {
+    <span class="hl-keyword">"name"</span>: <span class="hl-string">"library_comparison_template"</span>,
+    <span class="hl-keyword">"arguments"</span>: {
+      <span class="hl-keyword">"library1"</span>: <span class="hl-string">"Shannon"</span>, <span class="hl-keyword">"library2"</span>: <span class="hl-string">"Clemons"</span>,
+      <span class="hl-keyword">"start_date"</span>: <span class="hl-string">"2026-09-01"</span>, <span class="hl-keyword">"end_date"</span>: <span class="hl-string">"2026-09-07"</span>
+    }
+  }
+}
+
+<span class="hl-comment">// 2. Structured Prompt Turn Returned to LLM</span>
+{
+  <span class="hl-keyword">"result"</span>: {
+    <span class="hl-keyword">"description"</span>: <span class="hl-string">"Compare foot traffic, occupancy patterns..."</span>,
+    <span class="hl-keyword">"messages"</span>: [{
+      <span class="hl-keyword">"role"</span>: <span class="hl-string">"user"</span>,
+      <span class="hl-keyword">"content"</span>: {
+        <span class="hl-keyword">"type"</span>: <span class="hl-string">"text"</span>,
+        <span class="hl-keyword">"text"</span>: <span class="hl-string">"Compare visitor activity between Shannon and Clemons (2026-09-01 to 2026-09-07)...\n1. Check LibCal open hours...\n2. Query foot traffic for both locations...\n3. Synthesize comparative peak utilization."</span>
+      }
+    }]
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Architecture Highlights -->
+            <div class="prompt-bottom-grid">
+                <div class="prompt-info-card">
+                    <strong><i class="fa-solid fa-list-check" style="color: var(--accent-violet);"></i> 1. Protocol Discovery (<code>prompts/list</code>)</strong>
+                    Clients dynamically discover all available templates with parameter schemas without hardcoding prompts in frontend apps.
+                </div>
+                <div class="prompt-info-card">
+                    <strong><i class="fa-solid fa-building-columns" style="color: var(--accent-cyan);"></i> 2. Institutional Knowledge</strong>
+                    Encapsulates library domain rules (e.g. Special Collections non-circulating, LibCal holiday hours) centrally in the MCP gateway.
+                </div>
+                <div class="prompt-info-card">
+                    <strong><i class="fa-solid fa-robot" style="color: var(--accent-emerald);"></i> 3. Client UI & Agent Orchestration</strong>
+                    Surfaces as slash-commands (<code>/item_availability</code>) in Claude Desktop, LibreChat, or HooHelp Slack bot.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 20: SECURITY, AUTH & ROADMAP ==================== -->
+        <div id="security-auth-roadmap" class="step" data-x="4200" data-y="3800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-compass" style="color: var(--accent-cyan);"></i>
+                Security, Auth Delegation & Future Roadmap
+                <span class="badge">Next Frontiers</span>
+            </h2>
+
+            <p class="lead">Today's gateway enables open read-only discovery. Unlocking real actions, interactive MCP Apps, and WebMCP strictly depends on establishing Patron Authentication & Authorization.</p>
+
+            <!-- Foundational Keystone: Auth & Authorization -->
+            <div class="roadmap-keystone">
+                <div class="roadmap-keystone-title">
+                    <i class="fa-solid fa-key"></i> The Foundational Keystone: Patron Authentication & Authorization (NetBadge / OAuth2 PKCE)
+                </div>
+                <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.45;">
+                    Today's MCP Gateway operates anonymously for public catalog and occupancy discovery. 
+                    <strong style="color: #fbbf24;">Every advanced roadmap capability—action execution, personal loan records, MCP Apps, and WebMCP—strictly depends on solving patron auth and authorization first.</strong>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; font-size: 0.76rem; color: var(--text-secondary);">
+                    <div>
+                        <strong style="color: #f1f5f9;"><i class="fa-solid fa-id-badge" style="color: var(--accent-cyan);"></i> UVA NetBadge OAuth 2.0 PKCE</strong>:
+                        Exchanges campus credentials for short-lived, scoped patron JWT tokens without exposing user passwords to AI clients or prompt logs.
+                    </div>
+                    <div>
+                        <strong style="color: #f1f5f9;"><i class="fa-solid fa-shield-halved" style="color: var(--accent-emerald);"></i> Patron Token Delegation</strong>:
+                        Passes computing ID tokens via MCP headers (<code>Authorization: Bearer &lt;token&gt;</code>), enabling downstream APIs (SirsiDynix Symphony, LibCal) to securely verify patron permissions.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Roadmap Pillars Enabled by Auth -->
+            <div class="roadmap-grid">
+                <!-- Pillar 1: Action Execution Tools -->
+                <div class="roadmap-card" style="border-top: 3px solid var(--accent-rose);">
+                    <div>
+                        <div class="roadmap-card-header" style="color: var(--accent-rose);">
+                            <i class="fa-solid fa-hand-holding-hand"></i> Action Execution Tools
+                        </div>
+                        <p style="font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 8px;">
+                            Moving from read-only search to autonomous patron actions with explicit confirmation:
+                        </p>
+                        <ul style="font-size: 0.74rem; color: #cbd5e1; padding-left: 18px; line-height: 1.4;">
+                            <li><strong>LibCal Room Reservations</strong>: Book study spaces & gear directly from chat.</li>
+                            <li><strong>Virgo Circulation Actions</strong>: Place catalog holds, Ivy Stacks retrievals, and ILLiad requests.</li>
+                            <li><strong>Patron Account Services</strong>: Check active loans, loan renewals, and overdue recalls.</li>
+                        </ul>
+                    </div>
+                    <span class="roadmap-dep-badge">
+                        <i class="fa-solid fa-lock"></i> Requires Scoped Patron Write Auth
+                    </span>
+                </div>
+
+                <!-- Pillar 2: MCP Apps -->
+                <div class="roadmap-card" style="border-top: 3px solid var(--accent-violet);">
+                    <div>
+                        <div class="roadmap-card-header" style="color: var(--accent-violet);">
+                            <i class="fa-solid fa-window-maximize"></i> MCP Apps (Interactive UIs)
+                        </div>
+                        <p style="font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 8px;">
+                            Moving beyond plain text responses to rich, embedded interactive visual interfaces:
+                        </p>
+                        <ul style="font-size: 0.74rem; color: #cbd5e1; padding-left: 18px; line-height: 1.4;">
+                            <li><strong>Interactive Floor Plan Maps</strong>: Visual room & seat picker rendered inside host clients.</li>
+                            <li><strong>Visual Catalog Carousels</strong>: Interactive cover galleries with direct checkout buttons.</li>
+                            <li><strong>Live Occupancy Widgets</strong>: Real-time traffic heatmaps embedded in agent threads.</li>
+                        </ul>
+                    </div>
+                    <span class="roadmap-dep-badge">
+                        <i class="fa-solid fa-lock"></i> Requires Auth + Client Sandboxing
+                    </span>
+                </div>
+
+                <!-- Pillar 3: WebMCP -->
+                <div class="roadmap-card" style="border-top: 3px solid var(--accent-cyan);">
+                    <div>
+                        <div class="roadmap-card-header" style="color: var(--accent-cyan);">
+                            <i class="fa-solid fa-globe"></i> WebMCP & Browser Ecosystem
+                        </div>
+                        <p style="font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 8px;">
+                            Bringing the Model Context Protocol directly to the web platform and in-browser runtimes:
+                        </p>
+                        <ul style="font-size: 0.74rem; color: #cbd5e1; padding-left: 18px; line-height: 1.4;">
+                            <li><strong>Browser-Native MCP</strong>: Expose library web apps (Virgo, Drupal) as direct WebMCP endpoints.</li>
+                            <li><strong>In-Browser Research Assistants</strong>: Browser extensions & sidecars querying MCP without local proxies.</li>
+                            <li><strong>Cross-Platform Interop</strong>: Claude Desktop, Cursor, LibreChat, and campus portals all talk one protocol.</li>
+                        </ul>
+                    </div>
+                    <span class="roadmap-dep-badge">
+                        <i class="fa-solid fa-lock"></i> Requires Web PKCE / CORS Auth
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 21: DISCUSSION, QA & HOO HELPER QUERIES ==================== -->
+        <div id="discussion-qa" class="step" data-x="5600" data-y="3800" data-z="0">
+            <h2>
+                <i class="fa-solid fa-comments" style="color: var(--accent-cyan);"></i>
+                Discussion & Hoo Helper Live Queries
+                <span class="badge">Speaking in Code Q&A</span>
+            </h2>
+
+            <p class="lead" style="margin-bottom: 14px; font-size: 1.1rem;">Try live queries with Hoo Helper in Slack or delve into architectural discussions for the Library MCP Gateway.</p>
+
+            <div class="split-view hoo-split">
+                <!-- Left Column: Sample Queries for Hoo Helper -->
+                <div>
+                    <h3 style="color: var(--accent-cyan); font-size: 0.98rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-brands fa-slack" style="color: #e01e5a;"></i> Sample Queries for Hoo Helper (Click to Copy)
+                    </h3>
+
+                    <div class="hoo-queries-container">
+                        <!-- Query 1: Operating Hours & Follow-up -->
+                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-amber);" data-query="@HooHelp when is Clemons open today?">
+                            <div class="hoo-query-header">
+                                <span class="hoo-query-title" style="color: var(--accent-amber);"><i class="fa-solid fa-clock"></i> 1. Hours & Thread Follow-up</span>
+                                <div class="hoo-query-tags">
+                                    <span class="hoo-query-tag">LibCal API</span>
+                                    <span class="hoo-query-tag">Thread Memory</span>
+                                </div>
+                            </div>
+                            <div class="hoo-query-text">
+                                <span>@HooHelp when is Clemons open today?</span>
+                                <span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span>
+                            </div>
+                            <div class="hoo-query-followup">
+                                <i class="fa-solid fa-reply fa-rotate-180"></i> In reply thread (no @mention): <code>what about the Robertson Media Center?</code>
+                            </div>
+                        </div>
+
+                        <!-- Query 2: Occupancy & Foot Traffic Comparison -->
+                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-emerald);" data-query="@HooHelp compare foot traffic and peak hours between Shannon and Clemons last week">
+                            <div class="hoo-query-header">
+                                <span class="hoo-query-title" style="color: var(--accent-emerald);"><i class="fa-solid fa-people-arrows"></i> 2. Occupancy & Comparative Trends</span>
+                                <div class="hoo-query-tags">
+                                    <span class="hoo-query-tag">Camera RDS</span>
+                                    <span class="hoo-query-tag">camera_quirks.py</span>
+                                </div>
+                            </div>
+                            <div class="hoo-query-text">
+                                <span>@HooHelp compare foot traffic and peak hours between Shannon and Clemons last week</span>
+                                <span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span>
+                            </div>
+                            <div class="hoo-query-followup">
+                                <i class="fa-solid fa-reply fa-rotate-180"></i> Real-time: <code>How busy is Clemons right now compared to yesterday afternoon?</code>
+                            </div>
+                        </div>
+
+                        <!-- Query 3: Virgo Catalog & Physical Shelf Availability -->
+                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-rose);" data-query='@HooHelp where can I find a physical copy of "Artificial intelligence: a modern approach" on Grounds?'>
+                            <div class="hoo-query-header">
+                                <span class="hoo-query-title" style="color: var(--accent-rose);"><i class="fa-solid fa-book-bookmark"></i> 3. Virgo Catalog & Physical Availability</span>
+                                <div class="hoo-query-tags">
+                                    <span class="hoo-query-tag">Solr Catalog</span>
+                                    <span class="hoo-query-tag">Call # Normalizer</span>
+                                </div>
+                            </div>
+                            <div class="hoo-query-text">
+                                <span>@HooHelp where can I find a physical copy of "Artificial intelligence: a modern approach" on Grounds?</span>
+                                <span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span>
+                            </div>
+                            <div class="hoo-query-followup">
+                                <i class="fa-solid fa-reply fa-rotate-180"></i> Or subject search: <code>Search for civil war memoirs and show me what's on shelf</code>
+                            </div>
+                        </div>
+
+                        <!-- Query 4: Special Collections & Visual Archives -->
+                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-violet);" data-query="@HooHelp find historical photos of the 1895 Rotunda fire from Special Collections">
+                            <div class="hoo-query-header">
+                                <span class="hoo-query-title" style="color: var(--accent-violet);"><i class="fa-solid fa-images"></i> 4. Visual Archives & Knowledge Bases</span>
+                                <div class="hoo-query-tags">
+                                    <span class="hoo-query-tag">Bedrock KB</span>
+                                    <span class="hoo-query-tag">IIIF Stream URLs</span>
+                                </div>
+                            </div>
+                            <div class="hoo-query-text">
+                                <span>@HooHelp find historical photos of the 1895 Rotunda fire from Special Collections</span>
+                                <span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span>
+                            </div>
+                            <div class="hoo-query-followup">
+                                <i class="fa-solid fa-reply fa-rotate-180"></i> Or creator search: <code>Tell me about William Faulkner from our catalog suggestions</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Discussion Themes & Resources -->
+                <div class="discussion-col">
+                    <div class="discussion-info-box" style="border-top: 3px solid var(--accent-cyan);">
+                        <h3 style="color: var(--accent-cyan); font-size: 0.95rem; margin-bottom: 8px;">
+                            <i class="fa-solid fa-circle-question"></i> Scholars' Lab Discussion Themes
+                        </h3>
+                        <ul style="font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; padding-left: 16px; margin: 0;">
+                            <li style="margin-bottom: 6px;"><strong>Patron Auth & Agency</strong>: Scoped OAuth 2.0 PKCE vs. autonomous agent loans/holds on patron accounts.</li>
+                            <li style="margin-bottom: 6px;"><strong>Bibliographic vs. Vectors</strong>: Balancing MARC metadata filters with semantic vector RAG.</li>
+                            <li style="margin-bottom: 6px;"><strong>MCP Apps & WebMCP</strong>: Interactive floorplan seat-pickers & browser-native MCP endpoints.</li>
+                            <li><strong>Privacy & Auditability</strong>: S3 session traces, prompt redaction, and Bedrock Guardrails.</li>
+                        </ul>
+                    </div>
+
+                    <div class="discussion-info-box" style="border-top: 3px solid var(--accent-emerald); padding: 11px 14px;">
+                        <h3 style="color: var(--accent-emerald); font-size: 0.93rem; margin-bottom: 7px;">
+                            <i class="fa-solid fa-folder-tree"></i> Code Repositories & Resources
+                        </h3>
+                        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.73rem;">
+                            <div>
+                                <strong style="color: #ffffff;">UVA Library MCP Gateway</strong>:
+                                <br><code style="color: var(--accent-cyan); font-size: 0.69rem;">uvalib/mcp-server</code> (FastMCP + AgentCore)
+                            </div>
+                            <div>
+                                <strong style="color: #ffffff;">HooHelp Slack Bot & Occupancy Site</strong>:
+                                <br><code style="color: var(--accent-cyan); font-size: 0.69rem;">uvalib/monorepo/apps/slack-bot-hoo-help</code>
+                                <br><code style="color: var(--accent-cyan); font-size: 0.69rem;">uvalib/monorepo/apps/occupancy-site</code>
+                            </div>
+                            <div>
+                                <strong style="color: #ffffff;">Knowledge Base Web Crawler</strong>:
+                                <br><a href="https://github.com/uvalib/web-indexing-crawler-4-KB" target="_blank" style="color: var(--accent-cyan); text-decoration: underline; font-size: 0.69rem;"><code style="color: var(--accent-cyan);">uvalib/web-indexing-crawler-4-KB</code> <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.60rem;"></i></a>
+                            </div>
+                            <div>
+                                <strong style="color: #ffffff;">Speaking in Code Event</strong>:
+                                <br><a href="https://cal.lib.virginia.edu/event/17247986" target="_blank" style="color: var(--accent-emerald); text-decoration: underline; font-size: 0.69rem;">cal.lib.virginia.edu/event/17247986 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.60rem;"></i></a>
+                            </div>
+                            <div>
+                                <strong style="color: #ffffff;">Presentation Created With</strong>:
+                                <br><a href="https://impress.js.org" target="_blank" style="color: #f59e0b; text-decoration: underline; font-size: 0.69rem;"><strong style="color: #f59e0b;">impress.js</strong> (CSS3 3D transforms & spatial canvas) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.60rem;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 22: OVERVIEW ==================== -->
+        <div id="overview" class="step overview" data-x="2800" data-y="1900" data-z="5400" data-scale="5.6">
+            <div style="text-align: center; background: rgba(8, 12, 20, 0.94); padding: 40px; border-radius: 32px; border: 1px solid var(--border-highlight);">
+                <h1 style="font-size: 2.8rem;">Building an MCP Server for the UVA Library</h1>
+                <p class="lead" style="max-width: 820px; margin: 0 auto 24px;">
+                    Unifying Catalog Search, Vector Knowledge Bases, and Real-Time Systems into an Open Model Context Protocol Gateway.
+                </p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#title" class="btn-link cyan" style="width: auto; padding: 10px 20px;">
+                        <i class="fa-solid fa-house"></i> Back to Title
+                    </a>
+                    <a href="#mcp-live-sandbox" class="btn-link rose" style="width: auto; padding: 10px 20px;">
+                        <i class="fa-solid fa-terminal"></i> Try Live MCP Sandbox
+                    </a>
+                    <a href="#mcp-prompt-templates" class="btn-link cyan" style="width: auto; padding: 10px 20px;">
+                        <i class="fa-solid fa-scroll"></i> Prompt Templates
+                    </a>
+                    <a href="#discussion-qa" class="btn-link cyan" style="width: auto; padding: 10px 20px;">
+                        <i class="fa-solid fa-comments"></i> Discussion & Q&A
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Control Overlay with Smart Auto-Pacer HUD -->
+    <div id="impress-nav">
+        <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="nav-counter">
+            <span id="navCurrent">1</span> / <span id="navTotal">22</span>
+        </div>
+        <div class="nav-progress">
+            <div id="navProgressBar" class="nav-progress-bar"></div>
+        </div>
+        <button id="navNext" class="nav-btn" title="Next Slide (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="navOverview" class="nav-btn" title="Overview Map" style="margin-right: 6px;"><i class="fa-solid fa-expand"></i></button>
+
+        <div class="nav-divider"></div>
+
+        <!-- Smart Auto-Pacer HUD Widget (Set for 30–35 min presentation) -->
+        <div id="pacerWidget" class="pacer-widget">
+            <button id="pacerToggleBtn" class="pacer-btn" title="Toggle Auto-Pacer / Auto-Advance (Press 'P')">
+                <i class="fa-solid fa-play" id="pacerIcon"></i>
+                <span id="pacerBtnText">Auto Pacer</span>
+            </button>
+
+            <div id="pacerSlideTimer" class="pacer-slide-timer" title="Slide Timer: Full to Empty">
+                <div class="pacer-bar-track">
+                    <div id="pacerSlideBar" class="pacer-slide-bar"></div>
+                </div>
+            </div>
+
+            <div id="pacerStatusPill" class="pacer-status-pill on-track" title="Presentation Pace Indicator">
+                <i class="fa-solid fa-gauge-high"></i> <span id="pacerStatusText">30m Pace</span>
+            </div>
+
+            <!-- Duration Selector Dropdown -->
+            <select id="pacerDurationSelect" class="pacer-duration-select" title="Change Total Allotted Presentation Time">
+                <option value="1200">20 min</option>
+                <option value="1500">25 min</option>
+                <option value="1800" selected>30 min</option>
+                <option value="2100">35 min</option>
+                <option value="2400">40 min</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/impress.js"></script>
+    <script src="js/presentation.js"></script>
+</body>
+</html>
