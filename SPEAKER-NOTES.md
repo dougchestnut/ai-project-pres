@@ -1,0 +1,118 @@
+# Hoo Helper & the Library's MCP Servers: speaker notes
+
+30 minutes, 17 slides plus the overview map. About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
+
+**Before you start**
+- Open `index.html` from a local server, not by double-clicking the file:
+
+  ```bash
+  python3 -m http.server 8000 --directory ~/workspace/ai-images-pres
+  ```
+
+  Then browse to http://localhost:8000.
+- Open Slack in a second window, with a DM to Hoo Helper ready.
+- Check Wi-Fi.
+  - The sandbox (slide 7) and the live counts (slides 5 and 6) call the real gateway.
+  - Without a connection they fall back to responses recorded on 2026-10-19, and a yellow "recorded" badge shows.
+  - The two embedded websites (slides 8 and 13) need a connection.
+- Pacer: press **P** to start the auto-pacer, or just watch the "30m Pace" pill.
+
+## 1. Title (0:30)
+- MCP is the plumbing; Hoo Helper is the faucet we built to test it.
+
+## 2. How AI was used here (0:45)
+- Required disclosure, so keep it quick.
+- Point at card 3: three models run behind Hoo Helper, all inside our AWS account.
+
+## 3. One question, six systems (1:30)
+- Read the quote aloud. Ask: "How many tabs would you open to answer this?"
+- The point isn't that these systems are bad. Each one is good at its job; they just don't talk to each other or to an AI.
+
+## 4. What is MCP? (2:30)
+- **The one-liner: MCP is an API for AI agents.**
+- An API is a way for programs to talk to each other. MCP is one designed for AI assistants, and it's an open standard: Anthropic started it, and OpenAI, Google and Microsoft support it.
+- USB-C analogy: build the connection once, and any assistant can plug in.
+- Two moves:
+  - "What can you do?" returns a menu with descriptions in plain English.
+  - "Do this one" returns a result.
+- Control: the AI can only order from the menu. Our code does the work, and it never touches a database directly.
+
+## 5. What an MCP server offers (2:00)
+- The badge turns green ("live from gateway") once the counts load. They're real numbers from this morning.
+- **Tools** do the work: about 39 of them.
+- **Resources** are reference documents. Today that's one, the accessibility map.
+- **Prompt templates** are written-down staff know-how. Example: to compare two libraries, check hours first so a holiday closure doesn't look like a quiet day.
+- **Apps** are small interactive screens inside the chat. We don't have one yet; this is where MCP is heading.
+
+## 6. The toolbox (1:30)
+- Four servers behind one front door, the gateway.
+- The lists are live, and these names are literally what the AI reads, along with a sentence describing each one.
+- The biggest group is LibCal plus the door counters, because that's where most patron questions land.
+
+## 7. Try it: what the AI sees (3:00) *(live)*
+- Click **Hours**, then **Ask the gateway**. That's the whole exchange. No AI is involved yet; this is what the AI would get back.
+- Then **Buses**: live arrival times and how full each bus is.
+- Then **Gate counts**: last week, computed for today's date.
+- Optionally tick "show the raw message" for anyone curious. Otherwise skip it.
+- Then **Template**: it returns instructions, not data. That's the difference between a recipe and a tool.
+- If the Wi-Fi fails, the result shows "offline · recorded 2026-10-19". Carry on; the content is real.
+
+## 8. MCP without AI (1:00) *(embedded site)*
+- occupancy.library.virginia.edu is built from the same gate-count tools, and no AI is involved at all.
+- One fix to the counting logic improves both the website and the bot.
+
+## 9. Meet Hoo Helper (1:30)
+- Be honest: it's a test drive for the toolbox. Real questions from real people show us which tools are missing or wrong.
+- How to use it:
+  - @mention it in a channel, or DM it.
+  - Follow-ups in the same thread don't need the @.
+
+## 10. What happens when you ask (2:30)
+- The steps light up one at a time; click a step to stop on it.
+- Key line: **the AI is the switchboard operator, not the encyclopedia.**
+- Step 5 matters: if the model tries to answer a factual question from memory, it gets sent back to look it up.
+- *Optional live demo:* ask Hoo Helper in Slack, "is Clemons open late tonight?", and point out the 🧠 reaction.
+
+## 11. Example: three systems, one answer (1:30)
+- One request touched LibCal rooms, digital-collection photos and walking directions.
+- Shannon used to be Alderman, so the historic photos are labelled Alderman. The knowledge base knew that.
+
+## 12. Example: buses and gate counts (1:30)
+- Left: live UTS data with how crowded each bus is.
+- Right: a table in Slack, plus a real Excel file when you ask for a spreadsheet.
+- The numbers are this morning's real tool output (Oct 12–18).
+
+## 13. The live bus feed (0:30) *(embedded site)*
+- This is the public feed the transit tools read. Just show it and move on.
+
+## 14. Good manners in group threads (1:30)
+- The story: it used to answer every message in a thread, even when two people were just talking to each other. We fixed that this month.
+- Walk through the rules.
+- The "asks itself" rule uses a small, fast model. When unsure, it stays quiet.
+- The thread on the right is an illustration, not a real conversation.
+
+## 15. Keeping it honest (2:00)
+- Four safeguards:
+  - look things up rather than remember them;
+  - check links;
+  - replay 46 real questions before each release;
+  - log every conversation so it can be reviewed.
+- Limits: it's read-only, it sees nothing private, and it can be wrong.
+- Fixing a tool fixes it for every assistant, not just this bot.
+
+## 16. Where this could go (1:30)
+- Other assistants (Claude, ChatGPT, Copilot) can use the same servers.
+- MCP Apps.
+- Acting on someone's behalf with NetBadge sign-in, which needs policy work first.
+- Invite answers to the two questions in the box.
+
+## 17. Your turn (4:30+)
+- Click a card to copy a sample question.
+- Ask people to try to break it this week.
+- At the end of the week we review the traces and turn the misses into fixes and test cases.
+
+## If something goes wrong
+- **Badge stays on "checking gateway…":** the network is slow. Carry on; the fallback numbers are real.
+- **An embedded site is blank:** use the "Open in new tab" button.
+- **Hoo Helper is slow in Slack:** a multi-tool question can take a while. The 🧠 reaction means it's working.
+- **The old technical deck:** it's still available as `speaking-in-code.html`.

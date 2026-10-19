@@ -71,6 +71,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // HooHelper Query Copy Handler (Slide 21)
     initHooQueryCopyHandlers();
 
+    // Staff deck: live toolbox, "Try it" sandbox, flow walk-through
+    initLiveToolbox();
+    initAskSandbox();
+    initHowFlow();
+
     // Smart Auto-Pacer & Auto-Advance Controller
     initSmartAutoPacer(api, totalSteps);
 });
@@ -992,3 +997,336 @@ function initHooQueryCopyHandlers() {
     });
 }
 
+
+/* ==================== STAFF DECK: shared gateway helpers ==================== */
+var GATEWAY_URL = "https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp";
+
+function gatewayCall(method, params, timeoutMs) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs || 15000);
+    return fetch(GATEWAY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: method, params: params || {} }),
+        signal: controller.signal
+    }).then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+    }).then(function (data) {
+        if (data.error) throw new Error(data.error.message || "gateway error");
+        return data.result;
+    });
+}
+
+/* Follow nextCursor so long lists come back whole. */
+function gatewayList(method, key) {
+    var all = [];
+    function page(cursor) {
+        return gatewayCall(method, cursor ? { cursor: cursor } : {}).then(function (res) {
+            all = all.concat(res[key] || []);
+            return res.nextCursor ? page(res.nextCursor) : all;
+        });
+    }
+    return page(null);
+}
+
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+}
+
+/* Just enough markdown for tool output: headings, bullets, bold, code, links, tables. */
+function miniMarkdown(md) {
+    var lines = String(md).split("\n");
+    var html = [];
+    var i = 0;
+    function inline(t) {
+        t = escapeHtml(t);
+        t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+        t = t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank">$2</a>');
+        t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+        t = t.replace(/(^|\s)_([^_]+)_(?=\s|$)/g, "$1<em>$2</em>");
+        return t;
+    }
+    while (i < lines.length) {
+        var line = lines[i];
+        if (/^\s*\|/.test(line)) {
+            var rows = [];
+            while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+            var cells = rows.filter(function (r) { return !/^\s*\|\s*:?-{2,}/.test(r); }).map(function (r) {
+                return r.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
+            });
+            var t = "<table class='md-table'>";
+            cells.forEach(function (row, ri) {
+                var tag = ri === 0 ? "th" : "td";
+                t += "<tr>" + row.map(function (c) { return "<" + tag + ">" + inline(c) + "</" + tag + ">"; }).join("") + "</tr>";
+            });
+            html.push(t + "</table>");
+            continue;
+        }
+        var h = line.match(/^(#{1,4})\s+(.*)/);
+        if (h) { html.push("<div class='md-h md-h" + h[1].length + "'>" + inline(h[2]) + "</div>"); i++; continue; }
+        var b = line.match(/^(\s*)[-*]\s+(.*)/);
+        if (b) { html.push("<div class='md-li' style='margin-left:" + (b[1].length * 6 + 4) + "px'>• " + inline(b[2]) + "</div>"); i++; continue; }
+        var n = line.match(/^(\d+)\.\s+(.*)/);
+        if (n) { html.push("<div class='md-li'>" + n[1] + ". " + inline(n[2]) + "</div>"); i++; continue; }
+        if (line.trim() === "") { html.push("<div class='md-gap'></div>"); i++; continue; }
+        html.push("<div>" + inline(line) + "</div>");
+        i++;
+    }
+    return html.join("");
+}
+
+function isoDate(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+}
+
+function lastWeekRange() {
+    var d = new Date();
+    var dow = (d.getDay() + 6) % 7; // Monday = 0
+    var thisMonday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow);
+    var lastMonday = new Date(thisMonday.getFullYear(), thisMonday.getMonth(), thisMonday.getDate() - 7);
+    var lastSunday = new Date(thisMonday.getFullYear(), thisMonday.getMonth(), thisMonday.getDate() - 1);
+    return [isoDate(lastMonday), isoDate(lastSunday)];
+}
+
+function onStepEnter(stepId, fn) {
+    var el = document.getElementById(stepId);
+    if (!el) return;
+    var done = false;
+    function once() {
+        if (!done) { done = true; fn(); }
+    }
+    el.addEventListener("impress:stepenter", once);
+    // Opened straight onto this slide: impress already fired stepenter.
+    if (el.classList.contains("active")) once();
+}
+
+/* ==================== STAFF DECK: live counts + toolbox ==================== */
+var TOOLBOX_SERVERS = [
+    { prefix: "OccupancyReportingRuntime", label: "Hours, rooms, events & gate counts", icon: "fa-calendar-days", color: "var(--accent-amber)", source: "LibCal + door counters" },
+    { prefix: "VirgoCatalogRuntime", label: "Catalog", icon: "fa-book", color: "var(--accent-cyan)", source: "Virgo" },
+    { prefix: "BedrockKBRuntime", label: "Websites & digital images", icon: "fa-globe", color: "var(--accent-violet)", source: "Library sites + collections, searched by meaning" },
+    { prefix: "UVATransitRuntime", label: "Buses", icon: "fa-bus", color: "var(--accent-rose)", source: "UTS live feed" }
+];
+
+/* Recorded 2026-10-19 so the slide still works offline. */
+var RECORDED_TOOLS = {
+    OccupancyReportingRuntime: ["get_library_hours", "get_libraries", "search_space_availability", "list_space_items", "get_space_item", "get_space_categories", "get_space_search_filters", "list_space_seats", "get_space_seat", "get_equipment_categories", "get_equipment_category", "list_equipment_items", "get_equipment_item", "list_events", "search_events", "get_event", "list_event_calendars", "get_foot_traffic", "get_traffic_by_period", "get_occupancy_report", "get_entrance_traffic", "list_library_entrances", "get_walking_directions", "get_accessible_routes_map"],
+    VirgoCatalogRuntime: ["search_catalog", "search_by_field", "get_item_details"],
+    BedrockKBRuntime: ["search_uvalib_web", "search_virgo_image_suggestions", "search_virgo_item_suggestions", "search_virgo_suggestions", "retrieve_knowledge_base"],
+    UVATransitRuntime: ["find_bus_trip", "get_next_buses", "find_bus_stops", "get_bus_locations", "get_bus_route", "list_bus_routes"]
+};
+
+function renderToolbox(byServer, live) {
+    var grid = document.getElementById("toolboxGroups");
+    if (!grid) return;
+    grid.innerHTML = TOOLBOX_SERVERS.map(function (s) {
+        var tools = byServer[s.prefix] || [];
+        return "<div class='toolbox-card' style='--c:" + s.color + "'>" +
+            "<div class='toolbox-head'><i class='fa-solid " + s.icon + "'></i> " + s.label +
+            "<span class='toolbox-count'>" + tools.length + "</span></div>" +
+            "<div class='toolbox-source'>" + escapeHtml(s.source) + "</div>" +
+            "<div class='toolbox-tools'>" + tools.map(function (t) { return "<code>" + escapeHtml(t) + "</code>"; }).join("") + "</div>" +
+            "</div>";
+    }).join("");
+    var foot = document.getElementById("toolboxFoot");
+    if (foot) {
+        foot.textContent = live
+            ? "Live from the gateway just now. These names (plus a plain-English description each) are exactly what the AI sees."
+            : "Recorded " + (window.RECORDED_AT || "") + " (gateway unreachable). These names, plus a description each, are what the AI sees.";
+    }
+}
+
+function initLiveToolbox() {
+    renderToolbox(RECORDED_TOOLS, false);
+    var badge = document.querySelector("[data-live-status]");
+
+    function setBadge(ok, text) {
+        if (!badge) return;
+        badge.classList.toggle("ok", ok);
+        badge.classList.toggle("offline", !ok);
+        badge.querySelector("span").textContent = text;
+    }
+
+    function load() {
+        Promise.all([
+            gatewayList("tools/list", "tools"),
+            gatewayList("prompts/list", "prompts"),
+            gatewayList("resources/list", "resources")
+        ]).then(function (res) {
+            var counts = { tools: res[0].length, prompts: res[1].length, resources: res[2].length };
+            Object.keys(counts).forEach(function (k) {
+                document.querySelectorAll("[data-live-count='" + k + "']").forEach(function (el) { el.textContent = counts[k]; });
+            });
+            var byServer = {};
+            res[0].forEach(function (t) {
+                var parts = t.name.split("___");
+                (byServer[parts[0]] = byServer[parts[0]] || []).push(parts[1] || t.name);
+            });
+            renderToolbox(byServer, true);
+            setBadge(true, "live from gateway");
+        }).catch(function () {
+            setBadge(false, "recorded " + (window.RECORDED_AT || ""));
+        });
+    }
+
+    onStepEnter("mcp-provides", load);
+    onStepEnter("toolbox", function () {
+        if (!badge || !badge.classList.contains("ok")) load();
+    });
+}
+
+/* ==================== STAFF DECK: "Try it" sandbox ==================== */
+function initAskSandbox() {
+    var presetsEl = document.getElementById("askPresets");
+    if (!presetsEl) return;
+    var qEl = document.getElementById("askQuestion");
+    var callEl = document.getElementById("askCall");
+    var runBtn = document.getElementById("askRun");
+    var rawToggle = document.getElementById("askRawToggle");
+    var rawEl = document.getElementById("askRaw");
+    var resultEl = document.getElementById("askResult");
+    var sourceEl = document.getElementById("askSource");
+
+    var week = lastWeekRange();
+    var today = isoDate(new Date());
+
+    var presets = [
+        { key: "hours", icon: "fa-clock", label: "Hours", question: "When is Clemons open today?",
+          kind: "Tool", method: "tools/call", name: "OccupancyReportingRuntime___get_library_hours",
+          args: { library: "Clemons", start_date: today } },
+        { key: "bus", icon: "fa-bus", label: "Buses", question: "How do I get from Shannon to Darden by bus?",
+          kind: "Tool", method: "tools/call", name: "UVATransitRuntime___find_bus_trip",
+          args: { from_place: "Shannon Library", to_place: "Darden" } },
+        { key: "traffic", icon: "fa-chart-column", label: "Gate counts", question: "How busy was Shannon each day last week?",
+          kind: "Tool", method: "tools/call", name: "OccupancyReportingRuntime___get_traffic_by_period",
+          args: { library: "Shannon", start_date: week[0], end_date: week[1], period: "day" } },
+        { key: "catalog", icon: "fa-book", label: "Catalog", question: "Do we have books about Jefferson's Rotunda?",
+          kind: "Tool", method: "tools/call", name: "VirgoCatalogRuntime___search_catalog",
+          args: { query: "Jefferson architecture Rotunda", rows: 3 } },
+        { key: "web", icon: "fa-globe", label: "Website", question: "How do I renew a book?",
+          kind: "Tool", method: "tools/call", name: "BedrockKBRuntime___search_uvalib_web",
+          args: { query: "how do I renew a book", count: 2 } },
+        { key: "events", icon: "fa-calendar-check", label: "Events", question: "What's happening at the library this week?",
+          kind: "Tool", method: "tools/call", name: "OccupancyReportingRuntime___list_events",
+          args: { days: 7, limit: 4 } },
+        { key: "prompt", icon: "fa-scroll", label: "Template", question: "Recipe: check Shannon's hours for the next week",
+          kind: "Prompt template", method: "prompts/get", name: "OccupancyReportingRuntime___operating_hours_check_template",
+          args: { library: "Shannon", start_date: today, end_date: isoDate(new Date(Date.now() + 6 * 86400000)) } },
+        { key: "resource", icon: "fa-file-lines", label: "Resource", question: "Reference: the accessibility map",
+          kind: "Resource", method: "resources/read", uri: "uva://accessibility/central-grounds-ada-map" }
+    ];
+    var current = presets[0];
+
+    function params(p) {
+        return p.method === "resources/read" ? { uri: p.uri } : { name: p.name, arguments: p.args };
+    }
+
+    function friendlyCall(p) {
+        var html = "<div class='ask-kind'>" + p.kind + "</div>";
+        if (p.method === "resources/read") {
+            return html + "<div class='ask-tool'>" + escapeHtml(p.uri) + "</div>";
+        }
+        html += "<div class='ask-tool'>" + escapeHtml(p.name.split("___")[1]) +
+            "<span class='ask-server'>on " + escapeHtml(p.name.split("___")[0].replace("Runtime", "")) + "</span></div>";
+        html += "<div class='ask-args'>" + Object.keys(p.args).map(function (k) {
+            return "<span><em>" + escapeHtml(k.replace(/_/g, " ")) + "</em> " + escapeHtml(String(p.args[k])) + "</span>";
+        }).join("") + "</div>";
+        return html;
+    }
+
+    function textOf(result) {
+        if (!result) return "";
+        if (result.content) return result.content.map(function (c) { return c.text || ""; }).join("\n");
+        if (result.messages) return result.messages.map(function (m) { return (m.content && m.content.text) || ""; }).join("\n");
+        if (result.contents) return result.contents.map(function (c) { return c.text || c.uri || ""; }).join("\n");
+        return JSON.stringify(result, null, 2);
+    }
+
+    function show(p) {
+        current = p;
+        presetsEl.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b.dataset.key === p.key); });
+        qEl.textContent = "“" + p.question + "”";
+        callEl.innerHTML = friendlyCall(p);
+        rawEl.textContent = JSON.stringify({ jsonrpc: "2.0", id: 1, method: p.method, params: params(p) }, null, 2);
+        sourceEl.textContent = "";
+        sourceEl.className = "ask-source";
+        resultEl.innerHTML = "<p style='color: var(--text-muted);'>Press <strong>Ask the gateway</strong> to send this for real.</p>";
+    }
+
+    presetsEl.innerHTML = presets.map(function (p) {
+        return "<button class='mcp-tab-btn' data-key='" + p.key + "'><i class='fa-solid " + p.icon + "'></i> " + p.label + "</button>";
+    }).join("");
+    presetsEl.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+            show(presets.filter(function (p) { return p.key === b.dataset.key; })[0]);
+        });
+    });
+
+    rawToggle.addEventListener("change", function () { rawEl.hidden = !rawToggle.checked; });
+
+    runBtn.addEventListener("click", function () {
+        var p = current;
+        var started = Date.now();
+        runBtn.disabled = true;
+        runBtn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Asking…";
+        resultEl.innerHTML = "<p style='color: var(--text-muted);'>Waiting for the library's MCP server…</p>";
+        gatewayCall(p.method, params(p), 20000).then(function (result) {
+            if (p !== current) return;
+            sourceEl.textContent = "live · " + ((Date.now() - started) / 1000).toFixed(1) + "s";
+            sourceEl.className = "ask-source ok";
+            resultEl.innerHTML = miniMarkdown(textOf(result));
+        }).catch(function () {
+            if (p !== current) return;
+            var rec = (window.RECORDED_RESPONSES || {})[p.key];
+            sourceEl.textContent = "offline · recorded " + (window.RECORDED_AT || "");
+            sourceEl.className = "ask-source offline";
+            resultEl.innerHTML = rec ? miniMarkdown(rec) : "<p>No connection and no recording for this one.</p>";
+        }).then(function () {
+            runBtn.disabled = false;
+            runBtn.innerHTML = "<i class='fa-solid fa-play'></i> Ask the gateway";
+        });
+    });
+
+    show(presets[0]);
+}
+
+/* ==================== STAFF DECK: "What happens when you ask" walk-through ==================== */
+function initHowFlow() {
+    var flow = document.getElementById("howFlow");
+    if (!flow) return;
+    var steps = Array.prototype.slice.call(flow.querySelectorAll(".flow-step"));
+    var timer = null;
+
+    function light(n) {
+        steps.forEach(function (s, i) {
+            s.classList.toggle("lit", i < n);
+            s.classList.toggle("current", i === n - 1);
+        });
+    }
+
+    function play() {
+        clearInterval(timer);
+        var n = 0;
+        light(0);
+        timer = setInterval(function () {
+            n++;
+            light(n);
+            if (n >= steps.length) clearInterval(timer);
+        }, 1400);
+    }
+
+    steps.forEach(function (s, i) {
+        s.addEventListener("click", function () { clearInterval(timer); light(i + 1); });
+    });
+
+    var step = document.getElementById("how-it-works");
+    step.addEventListener("impress:stepenter", play);
+    if (step.classList.contains("active")) play();
+    step.addEventListener("impress:stepleave", function () { clearInterval(timer); });
+}
