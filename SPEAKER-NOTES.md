@@ -1,6 +1,6 @@
 # Hoo Helper & the Library's MCP Servers: speaker notes
 
-30 minutes, 17 slides plus the overview map. About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
+30 minutes, 18 slides plus the overview map. About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
 
 **Before you start**
 - Open `index.html` from a local server, not by double-clicking the file:
@@ -64,8 +64,9 @@
 ## 9. Meet Hoo Helper (1:30)
 - Be honest: it's a test drive for the toolbox. Real questions from real people show us which tools are missing or wrong.
 - How to use it:
-  - @mention it in a channel, or DM it.
+  - @mention it in a channel, or DM it. In a DM, don't include an @mention in the text (known bug: it won't answer).
   - Follow-ups in the same thread don't need the @.
+- New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).
 
 ## 10. What happens when you ask (2:30)
 - The steps light up one at a time; click a step to stop on it.
@@ -91,22 +92,33 @@
 - The "asks itself" rule uses a small, fast model. When unsure, it stays quiet.
 - The thread on the right is an illustration, not a real conversation.
 
-## 15. Keeping it honest (2:00)
+## 15. Searching our own Slack (1:30)
+- Ask it what was decided, and it finds the Slack messages, with channel, author and a link.
+- It searches by meaning, so phrase it as a question.
+- It knows who's asking, so "did I say anything about it?" searches only your messages.
+- Public channels only. Never private channels or DMs.
+- The @mention detail: Slack gives Hoo Helper a search key when you @mention it. It reuses that key in the thread for a while, then asks for a fresh @mention.
+- Teaching point: this one isn't an MCP server. The key belongs to *this* conversation, so only the bot answering it can use it. MCP fits shared tools; not everything is one.
+- The conversation on the slide is an illustration, not a real one.
+- *Optional live demo:* "@Hoo Helper what did we decide in Slack about …?" on a topic you know was discussed.
+
+## 16. Keeping it honest (2:00)
 - Four safeguards:
   - look things up rather than remember them;
   - check links;
-  - replay 46 real questions before each release;
+  - replay 49 real questions before each release;
   - log every conversation so it can be reviewed.
-- Limits: it's read-only, it sees nothing private, and it can be wrong.
+- Limits: it's read-only, it sees nothing private (in Slack, only public channels), and it can be wrong.
 - Fixing a tool fixes it for every assistant, not just this bot.
 
-## 16. Where this could go (1:30)
+## 17. Where this could go (1:30)
 - Other assistants (Claude, ChatGPT, Copilot) can use the same servers.
+- Confluence and Jira: designed, waiting on access.
 - MCP Apps.
 - Acting on someone's behalf with NetBadge sign-in, which needs policy work first.
 - Invite answers to the two questions in the box.
 
-## 17. Your turn (4:30+)
+## 18. Your turn (4:00+)
 - Click a card to copy a sample question.
 - Ask people to try to break it this week.
 - At the end of the week we review the traces and turn the misses into fixes and test cases.

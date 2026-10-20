@@ -316,6 +316,8 @@
                     <div class="can-card"><i class="fa-solid fa-images" style="color: var(--accent-blue);"></i> Historic photos</div>
                     <div class="can-card"><i class="fa-solid fa-chart-column" style="color: var(--accent-emerald);"></i> Gate counts, charts, Excel</div>
                     <div class="can-card"><i class="fa-solid fa-bus" style="color: var(--accent-rose);"></i> Buses &amp; walking directions</div>
+                    <div class="can-card"><i class="fa-brands fa-slack" style="color: #e01e5a;"></i> Our Slack history (public channels)</div>
+                    <div class="can-card"><i class="fa-solid fa-id-badge" style="color: var(--accent-cyan);"></i> Knows who's asking</div>
                 </div>
             </div>
         </div>
@@ -332,7 +334,7 @@
                 <div class="flow-step" data-step="1">
                     <div class="flow-num">1</div>
                     <div class="flow-title"><i class="fa-brands fa-slack"></i> You ask</div>
-                    <div class="flow-desc">Hoo Helper adds a 🧠 reaction so you know it's working, and reads the earlier messages in the thread.</div>
+                    <div class="flow-desc">Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</div>
                 </div>
                 <div class="flow-step" data-step="2">
                     <div class="flow-num">2</div>
@@ -567,8 +569,68 @@
             </div>
         </div>
 
-        <!-- ==================== 15. KEEPING IT HONEST ==================== -->
-        <div id="keeping-honest" class="step" data-x="5600" data-y="1900" data-z="0">
+        <!-- ==================== 15. SEARCHING OUR OWN SLACK ==================== -->
+        <div id="slack-search" class="step" data-x="5600" data-y="1900" data-z="0">
+            <h2>
+                <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
+                Searching Our Own Slack
+                <span class="badge">New this week</span>
+            </h2>
+
+            <div class="split-view" style="align-items: start; gap: 22px;">
+                <div class="slack-container" style="margin: 0;">
+                    <div class="slack-header"><i class="fa-solid fa-hashtag"></i> web-team &nbsp;|&nbsp; <span>thread · illustration</span></div>
+                    <div class="slack-body">
+                        <div class="slack-msg user">
+                            <div class="slack-avatar user">S</div>
+                            <div class="slack-content">
+                                <div class="slack-author">Sam</div>
+                                <div class="slack-text prompt">@Hoo Helper what did we decide about the LibCal hours change?</div>
+                            </div>
+                        </div>
+                        <div class="slack-msg bot">
+                            <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
+                            <div class="slack-content">
+                                <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span></div>
+                                <div class="slack-text response">
+                                    <div class="slack-section">
+                                        <ul class="slack-list">
+                                            <li>• <strong>Decision</strong> — Pat in #web-team (Oct 6): website hours come from LibCal only; the old hours page redirects. <span style="color: var(--accent-cyan);">View message</span></li>
+                                            <li>• <strong>Follow-up</strong> — Jordan in #web-team (Oct 7): redirect is live; branches enter their own holiday closures. <span style="color: var(--accent-cyan);">View message</span></li>
+                                        </ul>
+                                        <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;"><em>These are Slack discussions, not official policy.</em></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slack-msg user">
+                            <div class="slack-avatar user">S</div>
+                            <div class="slack-content">
+                                <div class="slack-author">Sam</div>
+                                <div class="slack-text prompt">did I say anything about it?</div>
+                                <div class="speak-note"><i class="fa-solid fa-magnifying-glass"></i> searches again, only Sam's messages</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="rule-list">
+                        <div class="rule"><span class="rule-yes">Public</span> Searches public channels only, never private channels or DMs</div>
+                        <div class="rule"><span class="rule-yes">Meaning</span> Ask it a question; Slack finds matches by meaning, not only keywords</div>
+                        <div class="rule"><span class="rule-yes">Who</span> Knows who's asking, so "my messages" and "Jordan's message" work</div>
+                        <div class="rule"><span class="rule-maybe">@mention</span> Slack hands Hoo Helper a search key when you @mention it; it reuses that key in the thread for a while, then asks for a fresh @mention</div>
+                    </div>
+                    <div class="gotcha-card cyan" style="margin-top: 14px;">
+                        <div class="gotcha-title"><i class="fa-solid fa-lightbulb"></i> Not everything should be MCP</div>
+                        <div class="gotcha-desc">Slack search lives inside Hoo Helper, not on the MCP gateway: the key Slack hands out belongs to <em>this</em> conversation, so only the bot answering it can use it.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 16. KEEPING IT HONEST ==================== -->
+        <div id="keeping-honest" class="step" data-x="0" data-y="2850" data-z="0">
             <h2>
                 <i class="fa-solid fa-shield-halved" style="color: var(--accent-emerald);"></i>
                 Keeping It Honest
@@ -589,7 +651,7 @@
                 <div class="honest-card">
                     <i class="fa-solid fa-vial-circle-check" style="color: var(--accent-emerald);"></i>
                     <strong>Tested before every update</strong>
-                    <span>46 real past questions are replayed before each release. If answers break, the release stops.</span>
+                    <span>49 real past questions are replayed before each release. If answers break, the release stops.</span>
                 </div>
                 <div class="honest-card">
                     <i class="fa-solid fa-clipboard-list" style="color: var(--accent-amber);"></i>
@@ -603,7 +665,7 @@
                     <h3 style="font-size: 1.02rem; color: var(--accent-rose);"><i class="fa-solid fa-triangle-exclamation"></i> What it can't do (yet)</h3>
                     <ul style="font-size: 0.88rem;">
                         <li>Book rooms, place holds, or change anything — it only looks things up.</li>
-                        <li>See anything private: no patron records, no personal accounts.</li>
+                        <li>See anything private: no patron records, no personal accounts, and in Slack only public channels.</li>
                         <li>Be right every time. Double-check anything important.</li>
                     </ul>
                 </div>
@@ -617,7 +679,7 @@
             </div>
         </div>
 
-        <!-- ==================== 16. WHAT'S NEXT ==================== -->
+        <!-- ==================== 17. WHAT'S NEXT ==================== -->
         <div id="whats-next" class="step" data-x="1400" data-y="2850" data-z="0">
             <h2>
                 <i class="fa-solid fa-rocket" style="color: var(--accent-violet);"></i>
@@ -630,7 +692,7 @@
                     <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-plug-circle-plus"></i> More assistants, same toolbox</h3>
                     <ul style="font-size: 1rem;">
                         <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
-                        <li>A website chat, a kiosk, a phone app — all sharing one set of tools.</li>
+                        <li>More sources: Confluence and Jira (designed; waiting on access).</li>
                     </ul>
                 </div>
                 <div class="info-box" style="border-top: 3px solid var(--accent-amber); padding: 20px;">
@@ -655,7 +717,7 @@
             </div>
         </div>
 
-        <!-- ==================== 17. TRY IT + Q&A ==================== -->
+        <!-- ==================== 18. TRY IT + Q&A ==================== -->
         <div id="try-it-qa" class="step" data-x="2800" data-y="2850" data-z="0">
             <h2>
                 <i class="fa-solid fa-comments" style="color: var(--accent-cyan);"></i>
@@ -670,6 +732,15 @@
                     </h3>
 
                     <div class="hoo-queries-container">
+                        <div class="hoo-query-card" style="border-left: 3px solid #e01e5a;" data-query="@Hoo Helper what did we decide in Slack about the gate-count corrections?">
+                            <div class="hoo-query-header">
+                                <span class="hoo-query-title" style="color: #f472b6;"><i class="fa-brands fa-slack"></i> Our Slack history</span>
+                                <div class="hoo-query-tags"><span class="hoo-query-tag">Public channels</span></div>
+                            </div>
+                            <div class="hoo-query-text"><span>@Hoo Helper what did we decide in Slack about the gate-count corrections?</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
+                            <div class="hoo-query-followup"><i class="fa-solid fa-reply fa-rotate-180"></i> Then in the thread: <code>did I say anything about it?</code></div>
+                        </div>
+
                         <div class="hoo-query-card" style="border-left: 3px solid var(--accent-amber);" data-query="@Hoo Helper is Clemons open late tonight?">
                             <div class="hoo-query-header">
                                 <span class="hoo-query-title" style="color: var(--accent-amber);"><i class="fa-solid fa-clock"></i> Hours, then a follow-up</span>
@@ -703,13 +774,6 @@
                             <div class="hoo-query-text"><span>@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
                         </div>
 
-                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-cyan);" data-query="@Hoo Helper what workshops are coming up this week, and is there a 3D printer free tomorrow?">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: var(--accent-cyan);"><i class="fa-solid fa-calendar-check"></i> Events &amp; equipment</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">LibCal</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper what workshops are coming up this week, and is there a 3D printer free tomorrow?</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                        </div>
                     </div>
                 </div>
 
@@ -736,7 +800,7 @@
             </div>
         </div>
 
-        <!-- ==================== 18. OVERVIEW ==================== -->
+        <!-- ==================== 19. OVERVIEW ==================== -->
         <div id="overview" class="step overview" data-x="2800" data-y="1425" data-z="4400" data-scale="5.2">
             <div style="text-align: center; background: rgba(8, 12, 20, 0.94); padding: 40px; border-radius: 32px; border: 1px solid var(--border-highlight);">
                 <h1 style="font-size: 2.8rem;">Hoo Helper &amp; the Library's MCP Servers</h1>
@@ -758,7 +822,7 @@
     <div id="impress-nav">
         <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="nav-counter">
-            <span id="navCurrent">1</span> / <span id="navTotal">18</span>
+            <span id="navCurrent">1</span> / <span id="navTotal">19</span>
         </div>
         <div class="nav-progress">
             <div id="navProgressBar" class="nav-progress-bar"></div>
