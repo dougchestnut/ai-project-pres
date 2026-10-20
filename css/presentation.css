@@ -2012,3 +2012,20 @@ p.plain {
 .honest-card i { font-size: 1.5rem; }
 .honest-card strong { color: #fff; font-size: 1rem; }
 .honest-card span { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; }
+
+/* "How this started" timeline */
+.story { display: flex; align-items: stretch; gap: 10px; margin-top: 10px; }
+
+.story-step {
+    flex: 1;
+    padding: 18px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--c);
+}
+
+.story-icon { font-size: 1.6rem; color: var(--c); margin-bottom: 10px; }
+.story-title { font-family: var(--font-heading); font-size: 1.12rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.story-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+.story-arrow { display: flex; align-items: center; color: var(--text-muted); }
