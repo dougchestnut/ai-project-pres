@@ -64,7 +64,7 @@
 ## 9. Meet Hoo Helper (1:30)
 - Be honest: it's a test drive for the toolbox. Real questions from real people show us which tools are missing or wrong.
 - How to use it:
-  - @mention it in a channel, or DM it. In a DM, don't include an @mention in the text (known bug: it won't answer).
+  - @mention it in a channel, or DM it.
   - Follow-ups in the same thread don't need the @.
 - New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).
 
