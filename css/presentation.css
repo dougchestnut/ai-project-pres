@@ -2029,3 +2029,19 @@ p.plain {
 .story-title { font-family: var(--font-heading); font-size: 1.12rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
 .story-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
 .story-arrow { display: flex; align-items: center; color: var(--text-muted); }
+
+/* Knowledge bases */
+.kb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kb-card { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-top: 3px solid var(--c); }
+.kb-num { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--c); }
+.kb-name { font-weight: 700; color: #fff; margin: 4px 0 8px; font-size: 0.95rem; }
+.kb-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+
+/* Model choice */
+.model-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.model-table th { text-align: left; color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+.model-table td { padding: 10px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: var(--text-secondary); vertical-align: top; line-height: 1.4; }
+.model-table td:nth-child(2) { color: #fff; white-space: nowrap; }
+.token-stat { padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.3); }
+.token-big { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--accent-amber); }
+.token-label { font-size: 0.82rem; color: var(--text-secondary); }

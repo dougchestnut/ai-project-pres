@@ -1,6 +1,6 @@
 # Hoo Helper & the Library's MCP Servers: speaker notes
 
-30 minutes, 19 slides plus the overview map. About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
+30 minutes, 21 slides plus the overview map (about 32 minutes with Q&A). About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
 
 **Before you start**
 - Open `index.html` from a local server, not by double-clicking the file:
@@ -12,9 +12,9 @@
   Then browse to http://localhost:8000.
 - Open Slack in a second window, with a DM to Hoo Helper ready.
 - Check Wi-Fi.
-  - The sandbox (slide 8) and the live counts (slides 6 and 7) call the real gateway.
+  - The sandbox (slide 9) and the live counts (slides 6 and 7) call the real gateway.
   - Without a connection they fall back to responses recorded on 2026-10-19, and a yellow "recorded" badge shows.
-  - The two embedded websites (slides 9 and 14) need a connection.
+  - The two embedded websites (slides 10 and 15) need a connection.
 - Pacer: press **P** to start the auto-pacer, or just watch the "30m Pace" pill.
 
 ## 1. Title (0:30)
@@ -35,7 +35,7 @@
 - Read the quote aloud. Ask: "How many tabs would you open to answer this?"
 - The point isn't that these systems are bad. Each one is good at its job; they just don't talk to each other or to an AI.
 
-## 5. What is MCP? (2:30)
+## 5. What is MCP? (2:00)
 - **The one-liner: MCP is an API for AI agents.**
 - An API is a way for programs to talk to each other. MCP is one designed for AI assistants, and it's an open standard: Anthropic started it, and OpenAI, Google and Microsoft support it.
 - USB-C analogy: build the connection once, and any assistant can plug in.
@@ -56,7 +56,15 @@
 - The lists are live, and these names are literally what the AI reads, along with a sentence describing each one.
 - The biggest group is LibCal plus the door counters, because that's where most patron questions land.
 
-## 8. Try it: what the AI sees (3:00) *(live)*
+## 8. Knowledge bases: searching by meaning (1:30)
+- Some tools search an index we built instead of asking a live system. About 3.2 million documents in four knowledge bases.
+- "By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.
+- Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.
+- Images: 45,231 photos, searched by what's in the picture.
+- Catalog suggestions (2.95 M records) and author names (207 K) help with fuzzy "books like…" questions.
+- Stored cheaply in S3 Vectors; Amazon Bedrock does the search.
+
+## 9. Try it: what the AI sees (2:30) *(live)*
 - Click **Hours**, then **Ask the gateway**. That's the whole exchange. No AI is involved yet; this is what the AI would get back.
 - Then **Buses**: live arrival times and how full each bus is.
 - Then **Gate counts**: last week, computed for today's date.
@@ -64,42 +72,42 @@
 - Then **Template**: it returns instructions, not data. That's the difference between a recipe and a tool.
 - If the Wi-Fi fails, the result shows "offline · recorded 2026-10-19". Carry on; the content is real.
 
-## 9. MCP without AI (1:00) *(embedded site)*
+## 10. MCP without AI (1:00) *(embedded site)*
 - occupancy.library.virginia.edu is built from the same gate-count tools, and no AI is involved at all.
 - One fix to the counting logic improves both the website and the bot.
 
-## 10. Meet Hoo Helper (1:30)
+## 11. Meet Hoo Helper (1:30)
 - Be honest: it's a test drive for the toolbox. Real questions from real people show us which tools are missing or wrong.
 - How to use it:
   - @mention it in a channel, or DM it.
   - Follow-ups in the same thread don't need the @.
 - New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).
 
-## 11. What happens when you ask (2:30)
+## 12. What happens when you ask (2:00)
 - The steps light up one at a time; click a step to stop on it.
 - Key line: **the AI is the switchboard operator, not the encyclopedia.**
 - Step 5 matters: if the model tries to answer a factual question from memory, it gets sent back to look it up.
 - *Optional live demo:* ask Hoo Helper in Slack, "is Clemons open late tonight?", and point out the 🧠 reaction.
 
-## 12. Example: three systems, one answer (1:30)
+## 13. Example: three systems, one answer (1:30)
 - One request touched LibCal rooms, digital-collection photos and walking directions.
 - Shannon used to be Alderman, so the historic photos are labelled Alderman. The knowledge base knew that.
 
-## 13. Example: buses and gate counts (1:30)
+## 14. Example: buses and gate counts (1:30)
 - Left: live UTS data with how crowded each bus is.
 - Right: a table in Slack, plus a real Excel file when you ask for a spreadsheet.
 - The numbers are this morning's real tool output (Oct 12–18).
 
-## 14. The live bus feed (0:30) *(embedded site)*
+## 15. The live bus feed (0:30) *(embedded site)*
 - This is the public feed the transit tools read. Just show it and move on.
 
-## 15. Good manners in group threads (1:30)
+## 16. Good manners in group threads (1:30)
 - The story: it used to answer every message in a thread, even when two people were just talking to each other. We fixed that this month.
 - Walk through the rules.
 - The "asks itself" rule uses a small, fast model. When unsure, it stays quiet.
 - The thread on the right is an illustration, not a real conversation.
 
-## 16. Searching our own Slack (1:30)
+## 17. Searching our own Slack (1:30)
 - Ask it what was decided, and it finds the Slack messages, with channel, author and a link.
 - It searches by meaning, so phrase it as a question.
 - It knows who's asking, so "did I say anything about it?" searches only your messages.
@@ -109,7 +117,7 @@
 - The conversation on the slide is an illustration, not a real one.
 - *Optional live demo:* "@Hoo Helper what did we decide in Slack about …?" on a topic you know was discussed.
 
-## 17. Keeping it honest (2:00)
+## 18. Keeping it honest (2:00)
 - Four safeguards:
   - look things up rather than remember them;
   - check links;
@@ -118,14 +126,22 @@
 - Limits: it's read-only, it sees nothing private (in Slack, only public channels), and it can be wrong.
 - Fixing a tool fixes it for every assistant, not just this bot.
 
-## 18. Where this could go (1:30)
+## 19. Choosing models (1:30)
+- No single model does everything. Each job gets the smallest one that does it well.
+- The agent: MiniMax M2.5. We started on Claude Sonnet; MiniMax does tool use and reasoning well at a far lower per-token price.
+- The "should I speak up?" check: Claude Haiku. One word, about a second, "thinking" switched off.
+- Formatting: no model at all. A second model kept collapsing long answers; code does it better and for free.
+- The surprising number: each agent call reads about 16,000 tokens and writes about 220. Nearly all the cost is reading the instructions and tool menu, so the savings are in sending less, not in shorter answers.
+- Next: run the 49 test questions on each candidate model and compare quality per dollar.
+
+## 20. Where this could go (1:30)
 - Other assistants (Claude, ChatGPT, Copilot) can use the same servers.
 - Confluence and Jira: designed, waiting on access.
 - MCP Apps.
 - Acting on someone's behalf with NetBadge sign-in, which needs policy work first.
 - Invite answers to the two questions in the box.
 
-## 19. Your turn (3:30+)
+## 21. Your turn (3:00+)
 - Click a card to copy a sample question.
 - Ask people to try to break it this week.
 - At the end of the week we review the traces and turn the misses into fixes and test cases.

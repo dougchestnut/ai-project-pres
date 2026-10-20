@@ -270,6 +270,44 @@
             </p>
         </div>
 
+        <!-- ==================== KNOWLEDGE BASES ==================== -->
+        <div id="knowledge-bases" class="step" data-x="700" data-y="1425" data-z="0">
+            <h2>
+                <i class="fa-solid fa-brain" style="color: var(--accent-violet);"></i>
+                Knowledge Bases: Searching by Meaning
+                <span class="badge">~3.2 million documents</span>
+            </h2>
+
+            <p class="lead" style="margin-bottom: 16px;">Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
+
+            <div class="kb-grid">
+                <div class="kb-card" style="--c: var(--accent-cyan);">
+                    <div class="kb-num">8,515</div>
+                    <div class="kb-name"><i class="fa-solid fa-globe"></i> Library website pages</div>
+                    <div class="kb-desc">9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</div>
+                </div>
+                <div class="kb-card" style="--c: var(--accent-blue);">
+                    <div class="kb-num">45,231</div>
+                    <div class="kb-name"><i class="fa-solid fa-images"></i> Digital images</div>
+                    <div class="kb-desc">Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</div>
+                </div>
+                <div class="kb-card" style="--c: var(--accent-emerald);">
+                    <div class="kb-num">2.95 M</div>
+                    <div class="kb-name"><i class="fa-solid fa-book"></i> Catalog item suggestions</div>
+                    <div class="kb-desc">Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</div>
+                </div>
+                <div class="kb-card" style="--c: var(--accent-amber);">
+                    <div class="kb-num">207 K</div>
+                    <div class="kb-name"><i class="fa-solid fa-user-pen"></i> Author suggestions</div>
+                    <div class="kb-desc">Names from the catalog, so a half-remembered author still gets a match.</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
+                Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.
+            </p>
+        </div>
+
         <!-- ==================== 7. LIVE SANDBOX ==================== -->
         <div id="ask-sandbox" class="step" data-x="1400" data-y="950" data-z="0">
             <h2>
@@ -719,6 +757,40 @@
             </div>
         </div>
 
+        <!-- ==================== MODEL CHOICE ==================== -->
+        <div id="model-choice" class="step" data-x="2100" data-y="2375" data-z="0">
+            <h2>
+                <i class="fa-solid fa-scale-balanced" style="color: var(--accent-amber);"></i>
+                Choosing Models: The Right Size for Each Job
+                <span class="badge">Quality · reasoning · price · speed</span>
+            </h2>
+
+            <div class="split-view" style="align-items: start; gap: 20px; grid-template-columns: 1.25fr 1fr;">
+                <table class="model-table">
+                    <thead><tr><th>Job</th><th>Model</th><th>Why</th></tr></thead>
+                    <tbody>
+                        <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
+                        <tr><td>Should I speak up in a group thread?</td><td><strong>Claude Haiku 5.5</strong></td><td>A one-word YES/NO: small, fast (~1 s), "thinking" turned off so it doesn't spend tokens</td></tr>
+                        <tr><td>Lay out the Slack reply</td><td><strong>No model</strong></td><td>A second model (Gemma) collapsed long answers; plain code does tables, charts and cards for free</td></tr>
+                        <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
+                    </tbody>
+                </table>
+
+                <div>
+                    <div class="token-stat">
+                        <div class="token-big">~16,000 → ~220</div>
+                        <div class="token-label">tokens in → out, per agent call (last 7 days)</div>
+                    </div>
+                    <p class="plain" style="margin: 10px 0 12px;">About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
+                    <div class="rule-list">
+                        <div class="rule"><span class="rule-yes">Lever</span> Tighter tool descriptions and a smaller menu per question</div>
+                        <div class="rule"><span class="rule-yes">Lever</span> Trim long tool results before the model reads them</div>
+                        <div class="rule"><span class="rule-maybe">Next</span> Run our 49 test questions on each candidate model and compare quality per dollar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- ==================== 17. WHAT'S NEXT ==================== -->
         <div id="whats-next" class="step" data-x="1400" data-y="2850" data-z="0">
             <h2>
@@ -862,7 +934,7 @@
     <div id="impress-nav">
         <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="nav-counter">
-            <span id="navCurrent">1</span> / <span id="navTotal">20</span>
+            <span id="navCurrent">1</span> / <span id="navTotal">22</span>
         </div>
         <div class="nav-progress">
             <div id="navProgressBar" class="nav-progress-bar"></div>
