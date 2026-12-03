@@ -1,0 +1,728 @@
+/* deck.css: what slides.css's layouts lack, for the Hoo Helper deck.
+   Sizes are in em of the slide (1em = 32px on the 1920×1080 stage).
+   Colours come only from the --uvalib-slide-* variables, so the reader
+   view (light) and the navy theme both work. */
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* slides.css zeroes the margins of a slide's direct children only; nested
+   blocks (in cards, columns, chat mock-ups) would keep the UA's 1em margins.
+   Spacing here comes from flex/grid gaps instead. */
+uvalib-slides > section * :where(p, ul, ol, h3, h4, figure, blockquote, table, pre) {
+  margin: 0;
+}
+
+/* Dense slides: cards and chat text at 1em (32px), never below 0.8em. */
+uvalib-slides > section .deck-lead {
+  font-size: 1.25em;
+  max-inline-size: 48em;
+}
+uvalib-slides > section .deck-foot {
+  margin-block-start: auto;
+  color: var(--uvalib-slide-muted);
+  font-size: 1em;
+}
+
+/* A slide that holds a lot: card and chat text at 0.9em (29px on the stage),
+   the lead at 1.1em. Nothing in the deck goes below 0.7em. */
+uvalib-slides > section.deck-dense {
+  gap: 0.5em;
+}
+uvalib-slides > section.deck-dense .deck-lead {
+  font-size: 1.1em;
+}
+uvalib-slides > section.deck-dense :where(.deck-grid, .deck-stack, .deck-chat, .deck-queries, .deck-rules, .deck-table) {
+  font-size: 0.9em;
+}
+uvalib-slides > section.deck-dense .deck-foot {
+  font-size: 0.9em;
+}
+
+/* ---------- grids and cards ---------- */
+.deck-grid {
+  display: grid;
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deck-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deck-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.deck-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.deck-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.deck-card,
+.deck-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.7em 0.9em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  background: var(--uvalib-slide-code-bg);
+}
+.deck-card {
+  border-block-start: 0.15em solid var(--uvalib-slide-accent);
+}
+.deck-callout {
+  border-inline-start: 0.2em solid var(--uvalib-slide-accent);
+}
+uvalib-slides > section :where(.deck-card, .deck-callout, .deck-chat, .deck-rules, .deck-story, .deck-pipeline, .deck-flow, .deck-systems, .deck-can, .deck-queries) :where(p, li, td, th) {
+  font-size: 1em;
+}
+uvalib-slides > section :where(.deck-card, .deck-callout) h3 {
+  font-size: 1.15em;
+}
+uvalib-slides > section :where(.deck-card, .deck-callout) ul {
+  gap: 0.25em;
+}
+.deck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  min-inline-size: 0;
+}
+uvalib-slides:not([data-view='read']) > section.deck-wide-left {
+  grid-template-columns: 1.25fr 1fr;
+}
+
+/* small labels */
+uvalib-slides > section .deck-tag {
+  align-self: flex-start;
+  margin-block-start: auto;
+  padding: 0.1em 0.5em;
+  border: 0.04em solid var(--uvalib-slide-accent);
+  color: var(--uvalib-slide-accent-text);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.deck-count {
+  margin-inline-start: 0.3em;
+  padding: 0 0.35em;
+  border-radius: 0.3em;
+  background: var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-bg);
+  font-variant-numeric: tabular-nums;
+}
+.deck-count--soon {
+  border: 0.06em dashed var(--uvalib-slide-accent-text);
+  background: none;
+  color: var(--uvalib-slide-accent-text);
+  font-weight: 400;
+}
+uvalib-slides > section .deck-eg {
+  color: var(--uvalib-slide-muted);
+  font-size: 0.9em;
+}
+.deck-num {
+  color: var(--uvalib-slide-accent-text);
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+uvalib-slides > section .deck-card p.deck-num {
+  font-size: 1.75em;
+}
+uvalib-slides > section .deck-stat .deck-num {
+  display: block;
+  font-size: 1.6em;
+}
+
+/* live badge (slide 6) */
+.deck-live {
+  padding: 0.1em 0.5em;
+  border: 0.08em dashed currentColor;
+  letter-spacing: 0.04em;
+}
+.deck-live.is-ok {
+  border-style: solid;
+}
+.deck-live.is-ok::before {
+  content: '✓ ';
+}
+
+/* ---------- title slide ---------- */
+.deck-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+uvalib-slides > section .deck-topics {
+  flex-direction: row;
+}
+.deck-topics li {
+  padding: 0.2em 0.7em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  border-radius: 1em;
+}
+
+/* ---------- story (slide 3), pipeline (slide 5) ---------- */
+.deck-story,
+.deck-pipeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.2em;
+  margin: 0.4em 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: story;
+}
+uvalib-slides > section :where(.deck-story, .deck-pipeline) {
+  display: grid;
+  padding: 0;
+}
+.deck-story > li,
+.deck-pipeline > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.7em 0.9em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  background: var(--uvalib-slide-code-bg);
+}
+.deck-story > li::marker,
+.deck-pipeline > li::marker {
+  content: none;
+}
+.deck-story > li:not(:last-child)::after,
+.deck-pipeline > li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: -1.05em;
+  translate: 0 -50%;
+  color: var(--uvalib-slide-accent-text);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.deck-pipeline > li:not(:last-child)::after {
+  content: '↔';
+}
+.deck-story h3,
+.deck-pipeline h3 {
+  font-size: 1.15em;
+}
+.deck-pipeline__hub {
+  border-color: var(--uvalib-slide-accent);
+  text-align: center;
+}
+.deck-pipeline > li {
+  text-align: center;
+}
+
+/* ---------- slide 4 ---------- */
+uvalib-slides > section .deck-quote p {
+  font-size: 1.4em;
+  line-height: 1.3;
+}
+.deck-systems > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.6em 0.7em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  border-block-start: 0.15em solid var(--uvalib-slide-accent);
+  background: var(--uvalib-slide-code-bg);
+  color: var(--uvalib-slide-muted);
+}
+.deck-systems strong {
+  color: var(--uvalib-slide-heading);
+  font-size: 1.1em;
+}
+
+/* ---------- toolbox (slide 7) ---------- */
+.deck-toolbox {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+}
+uvalib-slides > section ul.deck-toolbox__tools {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  padding: 0;
+  list-style: none;
+}
+uvalib-slides > section .deck-toolbox__tools li {
+  font-size: 0.8em;
+}
+.deck-toolbox__tools code {
+  overflow-wrap: anywhere;
+  padding: 0 0.25em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+}
+
+/* ---------- sandbox (slide 9) ---------- */
+.deck-ask__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.deck-button {
+  min-block-size: 1.4em;
+  padding: 0.25em 0.8em;
+  border: 0.06em solid var(--uvalib-slide-accent);
+  border-radius: 0.25em;
+  background: none;
+  color: var(--uvalib-slide-text);
+  font: inherit;
+  cursor: pointer;
+}
+.deck-button:hover {
+  background: var(--uvalib-slide-code-bg);
+}
+.deck-button[aria-pressed='true'],
+#askRun {
+  background: var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-bg);
+  font-weight: 700;
+}
+.deck-button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+.deck-ask {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1.2em;
+  min-block-size: 0;
+}
+.deck-ask__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-block-size: 0;
+}
+uvalib-slides > section .deck-ask__label {
+  color: var(--uvalib-slide-accent-text);
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+uvalib-slides > section .deck-ask__question {
+  font-size: 1.25em;
+  font-weight: 700;
+}
+.deck-ask__call {
+  padding: 0.5em 0.8em;
+  border-inline-start: 0.12em solid var(--uvalib-slide-accent);
+  background: var(--uvalib-slide-code-bg);
+}
+uvalib-slides > section .deck-ask__call :where(p, li) {
+  font-size: 1em;
+}
+uvalib-slides > section .deck-ask__kind,
+.deck-ask__server {
+  color: var(--uvalib-slide-muted);
+}
+uvalib-slides > section .deck-ask__kind {
+  font-size: 0.85em;
+}
+uvalib-slides > section ul.deck-ask__args {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+  padding: 0;
+  list-style: none;
+}
+uvalib-slides > section .deck-ask__args li {
+  font-size: 0.9em;
+}
+.deck-ask__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8em;
+}
+.deck-ask__raw-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--uvalib-slide-muted);
+  font-size: 0.9em;
+}
+.deck-ask__raw-toggle input {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  accent-color: var(--uvalib-slide-accent);
+}
+uvalib-slides > section .deck-ask__raw {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+  font-size: 0.65em;
+}
+.deck-ask__source {
+  margin-inline-start: 0.4em;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.deck-ask__source.is-ok::before { content: '✓ '; }
+.deck-ask__source.is-offline::before { content: '⚠ '; }
+.deck-ask__result {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 0.6em 0.9em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  background: var(--uvalib-slide-code-bg);
+}
+uvalib-slides > section .deck-ask__result :where(p, td, th) {
+  font-size: 0.85em;
+}
+uvalib-slides > section .deck-ask__result table :where(td, th) {
+  font-size: 1em;
+}
+.deck-ask__result table {
+  margin-block: 0.2em;
+  font-size: 0.85em;
+}
+uvalib-slides > section .deck-ask__result .deck-md-h {
+  color: var(--uvalib-slide-heading);
+  font-size: 1em;
+  font-weight: 700;
+}
+.deck-md-li[data-depth='1'] { padding-inline-start: 1em; }
+.deck-md-li[data-depth='2'] { padding-inline-start: 2em; }
+.deck-md-li[data-depth='3'] { padding-inline-start: 3em; }
+.deck-md-gap { block-size: 0.3em; }
+
+/* ---------- embedded sites (slides 10, 15) ---------- */
+.deck-embed iframe {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-block-size: 0;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  background: #ffffff;
+}
+uvalib-slides > section.deck-embed h2 {
+  font-size: 1.6em;
+}
+
+/* ---------- slide 11 ---------- */
+.deck-can > li {
+  padding: 0.45em 0.7em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  border-inline-start: 0.15em solid var(--uvalib-slide-accent);
+  background: var(--uvalib-slide-code-bg);
+}
+
+/* ---------- flow (slide 12) ---------- */
+.deck-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+uvalib-slides > section ol.deck-flow {
+  display: grid;
+  padding: 0;
+}
+.deck-flow > li {
+  display: flex;
+  counter-increment: flow;
+}
+.deck-flow > li::marker {
+  content: none;
+}
+.deck-flow__step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 0.6em 0.9em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  background: var(--uvalib-slide-code-bg);
+  color: var(--uvalib-slide-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.deck-flow__title {
+  color: var(--uvalib-slide-text);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.deck-flow__title::before {
+  content: counter(flow) '  ';
+  color: var(--uvalib-slide-accent-text);
+}
+.deck-flow__step.is-lit {
+  border-color: var(--uvalib-slide-accent);
+  color: var(--uvalib-slide-text);
+}
+.deck-flow__step[aria-current='step'] {
+  box-shadow: inset 0 0.15em 0 var(--uvalib-slide-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck-flow__step {
+    transition: border-color 0.3s, color 0.3s;
+  }
+}
+
+/* ---------- rules lists (slides 16, 17, 19) ---------- */
+.deck-rules {
+  margin: 0;
+  list-style: none;
+}
+uvalib-slides > section ul.deck-rules {
+  gap: 0.45em;
+  padding: 0;
+}
+.deck-rules > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.deck-rule {
+  flex: none;
+  min-inline-size: 5.5em;
+  padding: 0.05em 0.4em;
+  border: 0.06em solid var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-accent-text);
+  font-size: 0.85em;
+  text-align: center;
+}
+.deck-rule--yes {
+  background: var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-bg);
+}
+.deck-rule--maybe {
+  border-style: dashed;
+}
+.deck-rule--no {
+  border-color: var(--uvalib-slide-muted);
+  color: var(--uvalib-slide-muted);
+}
+
+/* ---------- Slack conversation mock-ups (slides 13, 14, 16, 17) ---------- */
+.deck-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-inline-size: 0;
+  padding: 0.6em 0.9em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  border-radius: 0.3em;
+  background: var(--uvalib-slide-code-bg);
+}
+uvalib-slides > section .deck-chat__header {
+  padding-block-end: 0.3em;
+  border-block-end: 0.04em solid var(--uvalib-slide-rule);
+  color: var(--uvalib-slide-muted);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.deck-chat__msg {
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  gap: 0.5em;
+}
+.deck-chat__msg > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  min-inline-size: 0;
+}
+.deck-chat__avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: 0.25em;
+  background: var(--uvalib-slide-rule);
+  color: var(--uvalib-slide-text);
+  font-weight: 700;
+}
+.deck-chat__msg--bot .deck-chat__avatar {
+  background: var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-bg);
+}
+uvalib-slides > section .deck-chat__author {
+  font-weight: 700;
+}
+.deck-chat__time,
+.deck-chat__app {
+  margin-inline-start: 0.3em;
+  color: var(--uvalib-slide-muted);
+  font-size: 0.8em;
+  font-weight: 400;
+}
+.deck-chat__app {
+  padding: 0 0.25em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+}
+uvalib-slides > section .deck-chat h3 {
+  font-size: 1em;
+}
+uvalib-slides > section .deck-chat ul {
+  gap: 0.2em;
+}
+uvalib-slides > section .deck-chat :where(.deck-chat__small, .deck-chat__file) {
+  color: var(--uvalib-slide-muted);
+  font-size: 0.85em;
+}
+uvalib-slides > section .deck-chat__note {
+  align-self: flex-start;
+  padding: 0.05em 0.4em;
+  border: 0.06em dashed var(--uvalib-slide-muted);
+  color: var(--uvalib-slide-muted);
+  font-size: 0.85em;
+}
+uvalib-slides > section .deck-chat__note--speak {
+  border-style: solid;
+  border-color: var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-accent-text);
+}
+.deck-chat__link {
+  color: var(--uvalib-slide-link);
+  text-decoration: underline;
+}
+uvalib-slides > section ul.deck-chat__sources {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0;
+  list-style: none;
+}
+uvalib-slides > section .deck-chat__sources li {
+  padding: 0 0.4em;
+  border: 0.04em solid var(--uvalib-slide-accent-text);
+  color: var(--uvalib-slide-accent-text);
+  font-size: 0.8em;
+}
+.deck-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1em;
+}
+.deck-room > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+.deck-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+uvalib-slides > section ul.deck-photos {
+  display: grid;
+  padding: 0;
+}
+.deck-photos figure {
+  margin: 0;
+}
+.deck-photos img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+uvalib-slides > section .deck-photos figcaption {
+  color: var(--uvalib-slide-muted);
+  font-size: 0.7em;
+}
+
+/* tables in mock-ups and slide 19 */
+uvalib-slides > section .deck-table :where(td, th) {
+  font-size: 0.9em;
+  padding: 0.2em 0.5em;
+}
+.deck-table tfoot :where(td, th) {
+  border-block-start: 0.08em solid var(--uvalib-slide-accent);
+  font-weight: 700;
+}
+.deck-table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}
+#model-choice .deck-table {
+  align-self: start;
+}
+uvalib-slides > section#model-choice .deck-table :where(td, th) {
+  font-size: 0.95em;
+}
+
+/* ---------- copy cards (slide 21) ---------- */
+.deck-queries {
+  margin: 0;
+  list-style: none;
+}
+uvalib-slides > section ul.deck-queries {
+  gap: 0.45em;
+  padding: 0;
+}
+.deck-queries > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+.deck-query {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  padding: 0.35em 0.8em;
+  border: 0.04em solid var(--uvalib-slide-rule);
+  border-inline-start: 0.15em solid var(--uvalib-slide-accent);
+  background: var(--uvalib-slide-code-bg);
+  color: var(--uvalib-slide-text);
+  font: inherit;
+  text-align: start;
+  cursor: copy;
+}
+.deck-query:hover {
+  border-color: var(--uvalib-slide-accent);
+}
+.deck-query__title {
+  color: var(--uvalib-slide-accent-text);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.deck-query__text::after {
+  content: '  · copy';
+  color: var(--uvalib-slide-muted);
+  font-size: 0.8em;
+}
+.deck-query.is-copied .deck-query__text::after {
+  content: '  · copied ✓';
+  color: var(--uvalib-slide-accent-text);
+}
+uvalib-slides > section .deck-query__followup {
+  padding-inline-start: 1em;
+  color: var(--uvalib-slide-muted);
+  font-size: 0.85em;
+}
+#try-it-qa .deck-stack h3 {
+  font-size: 1.1em;
+}
+
+/* ---------- reader view: let grids reflow on narrow screens ---------- */
+@media (max-width: 48rem) {
+  uvalib-slides[data-view='read'] :where(.deck-grid, .deck-story, .deck-pipeline, .deck-flow, .deck-ask, .deck-room, .deck-photos) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  uvalib-slides[data-view='read'] :is(.deck-story, .deck-pipeline) > li:not(:last-child)::after {
+    content: none;
+  }
+}

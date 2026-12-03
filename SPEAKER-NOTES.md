@@ -1,5 +1,7 @@
 # Hoo Helper & the Library's MCP Servers: speaker notes
 
+> The notes now live in each slide of `index.html` (`<aside class="notes">`): press **S** for the presenter view, or open `?view=read` and tick "Show speaker notes". Edit them there; this file is kept for reference and may fall behind.
+
 30 minutes, 21 slides plus the overview map (about 32 minutes with Q&A). About 12 minutes on MCP, 11 on Hoo Helper, and the rest for "what's next" and questions. The audience is library staff, so keep it to concepts and examples, not code.
 
 **Before you start**

@@ -1,978 +1,873 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=1024, max-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hoo Helper and Library MCP</title>
+    <meta name="description" content="UVA Library staff presentation: what MCP is, the Library's MCP servers, and Hoo Helper, the Slack assistant built on them." />
+    <script>
+      if (/[?&]view=read(&|$)/.test(location.search))
+        document.documentElement.dataset.uvalibSlidesView = 'read';
+    </script>
+    <script>
+      if (location.hash.startsWith('#/')) history.replaceState(null, '', '#' + location.hash.slice(2));
+    </script>
+    <link rel="stylesheet" href="https://use.typekit.net/oym8nvz.css" />
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/base.css" />
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/slides.css" />
+    <link rel="stylesheet" href="css/deck.css" />
+    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/uvalib-slides.js"></script>
+  </head>
+  <body>
+    <main>
+      <uvalib-slides theme="navy" effects="stage" pacer="30m">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/presentation.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-</head>
-<body class="impress-not-supported">
-    <!-- Impress.js Viewport Container -->
-    <div id="impress" data-width="1160" data-height="720" data-max-scale="2.2" data-min-scale="0.3" data-perspective="2000">
+        <!-- 1. Title -->
+        <section id="title" class="uvalib-slide--title" data-x="0" data-y="0">
+          <p class="uvalib-slide__kicker">UVA Library staff presentation · October 2026</p>
+          <h1>Hoo Helper &amp; the Library's MCP Servers</h1>
+          <p class="uvalib-slide__lede">How an AI assistant in Slack gets <em>real</em> answers from library systems, and why the plumbing behind it matters more than the bot</p>
+          <ul class="deck-topics">
+            <li>What MCP is</li>
+            <li>The library's toolbox</li>
+            <li>Meet Hoo Helper</li>
+            <li>Try it live</li>
+          </ul>
+          <p class="uvalib-slide__footer">Doug Chestnut · 30 minutes, questions welcome</p>
+          <aside class="notes">
+            <p>0:30</p>
+            <ul>
+              <li>MCP is the plumbing; Hoo Helper is the faucet we built to test it.</li>
+            </ul>
+            <p><strong>Before you start</strong></p>
+            <ul>
+              <li>Open <code>index.html</code> from a local server, not by double-clicking the file: <code>python3 -m http.server 8000 --directory ~/workspace/ai-images-pres</code>, then browse to http://localhost:8000.</li>
+              <li>Open Slack in a second window, with a DM to Hoo Helper ready.</li>
+              <li>Check Wi-Fi.
+                <ul>
+                  <li>The sandbox (slide 9) and the live counts (slides 6 and 7) call the real gateway.</li>
+                  <li>Without a connection they fall back to responses recorded on 2026-10-19, and the badge says "recorded".</li>
+                  <li>The two embedded websites (slides 10 and 15) need a connection.</li>
+                </ul>
+              </li>
+              <li>Pacer: press <strong>P</strong> to start it (30 minutes). The presenter view (<strong>S</strong>) shows "On track", "Move along" or "Speed up".</li>
+            </ul>
+            <p><strong>If something goes wrong</strong></p>
+            <ul>
+              <li><strong>Badge stays on "checking gateway…":</strong> the network is slow. Carry on; the fallback numbers are real.</li>
+              <li><strong>An embedded site is blank:</strong> use the "(new tab)" link on the slide.</li>
+              <li><strong>Hoo Helper is slow in Slack:</strong> a multi-tool question can take a while. The 🧠 reaction means it's working.</li>
+              <li><strong>The old technical deck:</strong> it's still available as <code>speaking-in-code.html</code>.</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 1. TITLE ==================== -->
-        <div id="title" class="step title-slide" data-x="0" data-y="0" data-z="0" data-scale="1">
-            <div class="institution-pill">
-                <i class="fa-solid fa-building-columns" style="color: var(--accent-cyan);"></i>
-                UVA Library Staff Presentation &nbsp;|&nbsp; October 2026
+        <!-- 2. AI disclosure -->
+        <section id="ai-disclosure" class="deck-dense" data-x="2317" data-y="0">
+          <p class="uvalib-slide__kicker">Disclosure</p>
+          <h2>How AI Was Used Here</h2>
+          <p class="deck-lead">Following UVA ITS guidance on generative AI: what helped build this talk and the software, and which models run when you ask Hoo Helper a question. <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&amp;sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" rel="noopener">UVA policy: Using AI at UVA (new tab)</a></p>
+          <div class="deck-grid deck-grid--3">
+            <div class="deck-card">
+              <h3>1. These slides</h3>
+              <ul>
+                <li><strong>Tools</strong>: Antigravity IDE, Gemini and Claude for the original deck; Claude Code for this staff version.</li>
+                <li><strong>Help with</strong>: slide structure, layout, and the interactive demos.</li>
+                <li><strong>Checked by</strong>: every statement reviewed and delivered by <strong>Doug Chestnut</strong>.</li>
+              </ul>
+              <p class="deck-tag">Assisted authoring</p>
             </div>
-
-            <h1 style="font-size: 3.3rem;">Hoo Helper &amp; the Library's MCP Servers</h1>
-            <p class="hero-subtitle">How an AI assistant in Slack gets <em>real</em> answers from library systems — and why the plumbing behind it matters more than the bot</p>
-
-            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap;">
-                <span class="tag cyan"><i class="fa-solid fa-plug"></i> What MCP is</span>
-                <span class="tag violet"><i class="fa-solid fa-toolbox"></i> The library's toolbox</span>
-                <span class="tag rose"><i class="fa-brands fa-slack"></i> Meet Hoo Helper</span>
-                <span class="tag emerald"><i class="fa-solid fa-flask"></i> Try it live</span>
-                <span class="tag amber"><i class="fa-solid fa-user"></i> Doug Chestnut</span>
+            <div class="deck-card">
+              <h3>2. The software</h3>
+              <ul>
+                <li><strong>Tools</strong>: AI coding assistants (Claude Code, GitHub Copilot, Antigravity).</li>
+                <li><strong>Help with</strong>: drafting code, tests, and documentation.</li>
+                <li><strong>Checked by</strong>: design, security review, testing and deployment by Library developers.</li>
+              </ul>
+              <p class="deck-tag">Human-reviewed</p>
             </div>
-
-            <div style="margin-top: 36px; font-size: 0.9rem; color: var(--text-muted);">
-                Press <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">Space</kbd> or <kbd style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; color: #fff;">→</kbd> to begin &nbsp;|&nbsp; 30 minutes, questions welcome
+            <div class="deck-card">
+              <h3>3. When Hoo Helper answers</h3>
+              <ul>
+                <li><strong>MiniMax M2.5</strong> reads your question, picks tools, writes the answer.</li>
+                <li><strong>Claude Haiku</strong> decides whether to speak up in group threads; <strong>Gemma</strong> lays out Slack cards.</li>
+                <li>All run in the Library's AWS account (Amazon Bedrock); facts come from library systems, not the model's memory.</li>
+              </ul>
+              <p class="deck-tag">Grounded in library data</p>
             </div>
-        </div>
+          </div>
+          <p class="deck-foot"><strong>Responsibility stays with people:</strong> the presenter and development team are accountable for the content and code. No confidential or FERPA-protected records were given to AI tools.</p>
+          <aside class="notes">
+            <p>0:45</p>
+            <ul>
+              <li>Required disclosure, so keep it quick.</li>
+              <li>Point at card 3: three models run behind Hoo Helper, all inside our AWS account.</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 2. AI DISCLOSURE ==================== -->
-        <div id="ai-disclosure" class="step" data-x="1400" data-y="0" data-z="0">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <h2>
-                    <i class="fa-solid fa-scale-balanced" style="color: var(--accent-cyan);"></i>
-                    How AI Was Used Here
-                    <span class="badge">Disclosure</span>
-                </h2>
-                <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" class="policy-link-pill" style="margin-bottom: 0;">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> UVA Policy: Using AI at UVA
-                </a>
+        <!-- 3. How this started -->
+        <section id="how-it-started" data-x="3476" data-y="-1425">
+          <p class="uvalib-slide__kicker">One question, then another</p>
+          <h2>How This Started</h2>
+          <ol class="deck-story">
+            <li>
+              <h3>"Can AI agents use our catalog?"</h3>
+              <p>Mike asked me to look into making Virgo usable by AI agents.</p>
+            </li>
+            <li>
+              <h3>MCP looked like the answer</h3>
+              <p>An open standard for exactly this. I built a catalog MCP server.</p>
+            </li>
+            <li>
+              <h3>It needed an agent to test with</h3>
+              <p>So I built one where we already work: Hoo Helper in Slack.</p>
+            </li>
+            <li>
+              <h3>Then the questions changed</h3>
+              <p>Hours, rooms, gate counts, events, buses… other library services were just as useful to an agent.</p>
+            </li>
+          </ol>
+          <div class="deck-callout">
+            <h3>And here we are</h3>
+            <p>Four MCP servers with about 40 tools, plus Slack search built into Hoo Helper. Each new tool started as a question someone asked.</p>
+          </div>
+          <aside class="notes">
+            <p>1:00</p>
+            <ul>
+              <li>Mike asked me to look into making our catalog, Virgo, usable by AI agents.</li>
+              <li>MCP looked like the right fit: an open standard for exactly that. So I built a catalog MCP server.</li>
+              <li>An MCP server needs an agent to try it with, so I built one where we already work: Hoo Helper in Slack.</li>
+              <li>People immediately asked it about more than books: hours, rooms, gate counts, events, buses. Each of those became a tool.</li>
+              <li>"And here we are": four MCP servers, about 40 tools, plus Slack search built into the bot.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 4. One question, six systems -->
+        <section id="the-question" data-x="4634" data-y="0">
+          <p class="uvalib-slide__kicker">Why this matters</p>
+          <h2>One Question, Six Systems</h2>
+          <blockquote class="deck-quote"><p>"I'm at Darden. Is there a room for 4 near Shannon at 3, how do I get there by bus, and how busy does Shannon get on Mondays?"</p></blockquote>
+          <p>Answering that today means visiting a handful of separate systems, each with its own screens, logins and quirks:</p>
+          <ul class="deck-grid deck-grid--6 deck-systems">
+            <li><strong>LibCal</strong> hours, rooms, equipment, events</li>
+            <li><strong>Virgo</strong> the catalog</li>
+            <li><strong>Library websites</strong> policies, guides, FAQs</li>
+            <li><strong>Digital collections</strong> historic photos</li>
+            <li><strong>Door counters</strong> gate counts by hour</li>
+            <li><strong>UTS buses</strong> live arrivals &amp; crowding</li>
+          </ul>
+          <p class="deck-foot">The goal: let an assistant use all of them <em>for</em> you, and give back real data, not a confident guess.</p>
+          <aside class="notes">
+            <p>1:00</p>
+            <ul>
+              <li>Read the quote aloud. Ask: "How many tabs would you open to answer this?"</li>
+              <li>The point isn't that these systems are bad. Each one is good at its job; they just don't talk to each other or to an AI.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 5. What is MCP? -->
+        <section id="what-is-mcp" data-x="6952" data-y="0">
+          <p class="uvalib-slide__kicker">Model Context Protocol</p>
+          <h2>What Is MCP?</h2>
+          <p class="deck-lead"><strong>MCP is an API for AI agents.</strong> A shared, open standard for how an AI assistant discovers what a system can do, and then asks it to do it.</p>
+          <ol class="deck-pipeline">
+            <li>
+              <h3>AI assistants</h3>
+              <p>Hoo Helper · Claude · ChatGPT · Copilot</p>
+            </li>
+            <li class="deck-pipeline__hub">
+              <h3>MCP</h3>
+              <p>"What can you do?" → menu<br />"Do this one" → result</p>
+            </li>
+            <li>
+              <h3>Library systems</h3>
+              <p>LibCal · Virgo · websites · counters · buses</p>
+            </li>
+          </ol>
+          <div class="deck-grid deck-grid--3">
+            <div class="deck-card">
+              <h3>Like USB-C for AI</h3>
+              <p>Build the connection once, and any assistant that speaks MCP can plug in, not just ours.</p>
             </div>
-
-            <p class="lead">Following UVA ITS guidance on generative AI: what helped build this talk and the software, and which models run when you ask Hoo Helper a question.</p>
-
-            <div class="disclosure-grid">
-                <div class="disclosure-card" style="border-top: 3px solid var(--accent-cyan);">
-                    <div>
-                        <div class="disclosure-card-header" style="color: var(--accent-cyan);">
-                            <i class="fa-solid fa-chalkboard-user"></i> 1. These slides
-                        </div>
-                        <ul class="disclosure-list">
-                            <li><strong>Tools</strong>: Antigravity IDE, Gemini and Claude for the original deck; Claude Code for this staff version.</li>
-                            <li><strong>Help with</strong>: slide structure, layout, and the interactive demos.</li>
-                            <li><strong>Checked by</strong>: every statement reviewed and delivered by <strong>Doug Chestnut</strong>.</li>
-                        </ul>
-                    </div>
-                    <span class="tag cyan" style="font-size: 0.72rem; align-self: flex-start;"><i class="fa-solid fa-pen-nib"></i> Assisted authoring</span>
-                </div>
-
-                <div class="disclosure-card" style="border-top: 3px solid var(--accent-emerald);">
-                    <div>
-                        <div class="disclosure-card-header" style="color: var(--accent-emerald);">
-                            <i class="fa-solid fa-laptop-code"></i> 2. The software
-                        </div>
-                        <ul class="disclosure-list">
-                            <li><strong>Tools</strong>: AI coding assistants (Claude Code, GitHub Copilot, Antigravity).</li>
-                            <li><strong>Help with</strong>: drafting code, tests, and documentation.</li>
-                            <li><strong>Checked by</strong>: design, security review, testing and deployment by Library developers.</li>
-                        </ul>
-                    </div>
-                    <span class="tag emerald" style="font-size: 0.72rem; align-self: flex-start;"><i class="fa-solid fa-user-check"></i> Human-reviewed</span>
-                </div>
-
-                <div class="disclosure-card" style="border-top: 3px solid var(--accent-violet);">
-                    <div>
-                        <div class="disclosure-card-header" style="color: var(--accent-violet);">
-                            <i class="fa-solid fa-robot"></i> 3. When Hoo Helper answers
-                        </div>
-                        <ul class="disclosure-list">
-                            <li><strong>MiniMax M2.5</strong> reads your question, picks tools, writes the answer.</li>
-                            <li><strong>Claude Haiku</strong> decides whether to speak up in group threads; <strong>Gemma</strong> lays out Slack cards.</li>
-                            <li>All run in the Library's AWS account (Amazon Bedrock); facts come from library systems, not the model's memory.</li>
-                        </ul>
-                    </div>
-                    <span class="tag violet" style="font-size: 0.72rem; align-self: flex-start;"><i class="fa-solid fa-shield-halved"></i> Grounded in library data</span>
-                </div>
+            <div class="deck-card">
+              <h3>It describes itself</h3>
+              <p>The server hands the AI a menu in plain words: "this looks up hours for a library on a date." The AI reads it and decides.</p>
             </div>
-
-            <div class="disclosure-footer">
-                <i class="fa-solid fa-building-columns" style="color: var(--accent-emerald); margin-right: 6px;"></i>
-                <strong>Responsibility stays with people:</strong> the presenter and development team are accountable for the content and code. No confidential or FERPA-protected records were given to AI tools.
+            <div class="deck-card">
+              <h3>We stay in control</h3>
+              <p>The AI never touches our databases directly. It can only ask for what the menu offers, and our code does the work.</p>
             </div>
-        </div>
+          </div>
+          <aside class="notes">
+            <p>2:00</p>
+            <ul>
+              <li><strong>The one-liner: MCP is an API for AI agents.</strong></li>
+              <li>An API is a way for programs to talk to each other. MCP is one designed for AI assistants, and it's an open standard: Anthropic started it, and OpenAI, Google and Microsoft support it.</li>
+              <li>USB-C analogy: build the connection once, and any assistant can plug in.</li>
+              <li>Two moves:
+                <ul>
+                  <li>"What can you do?" returns a menu with descriptions in plain English.</li>
+                  <li>"Do this one" returns a result.</li>
+                </ul>
+              </li>
+              <li>Control: the AI can only order from the menu. Our code does the work, and it never touches a database directly.</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 3. HOW THIS STARTED ==================== -->
-        <div id="how-it-started" class="step" data-x="2100" data-y="-950" data-z="0">
-            <h2>
-                <i class="fa-solid fa-seedling" style="color: var(--accent-emerald);"></i>
-                How This Started
-                <span class="badge">One question, then another</span>
-            </h2>
-
-            <div class="story">
-                <div class="story-step" style="--c: var(--accent-cyan);">
-                    <div class="story-icon"><i class="fa-solid fa-book"></i></div>
-                    <div class="story-title">"Can AI agents use our catalog?"</div>
-                    <div class="story-desc">Mike asked me to look into making Virgo usable by AI agents.</div>
-                </div>
-                <div class="story-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                <div class="story-step" style="--c: var(--accent-violet);">
-                    <div class="story-icon"><i class="fa-solid fa-plug"></i></div>
-                    <div class="story-title">MCP looked like the answer</div>
-                    <div class="story-desc">An open standard for exactly this. I built a catalog MCP server.</div>
-                </div>
-                <div class="story-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                <div class="story-step" style="--c: #e01e5a;">
-                    <div class="story-icon"><i class="fa-brands fa-slack"></i></div>
-                    <div class="story-title">It needed an agent to test with</div>
-                    <div class="story-desc">So I built one where we already work: Hoo Helper in Slack.</div>
-                </div>
-                <div class="story-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-                <div class="story-step" style="--c: var(--accent-amber);">
-                    <div class="story-icon"><i class="fa-solid fa-toolbox"></i></div>
-                    <div class="story-title">Then the questions changed</div>
-                    <div class="story-desc">Hours, rooms, gate counts, events, buses… other library services were just as useful to an agent.</div>
-                </div>
+        <!-- 6. What an MCP server offers -->
+        <section id="mcp-provides" data-x="9269" data-y="0">
+          <p class="uvalib-slide__kicker">Live counts <span class="deck-live" data-live-status aria-live="polite"><span>checking gateway…</span></span></p>
+          <h2>What an MCP Server Offers</h2>
+          <p class="deck-lead">Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
+          <div class="deck-grid deck-grid--4">
+            <div class="deck-card">
+              <h3>Tools <span class="deck-count" data-live-count="tools">39</span></h3>
+              <p>Actions and lookups the AI can call.</p>
+              <p class="deck-eg">"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</p>
             </div>
-
-            <div class="gotcha-card cyan" style="margin-top: 26px;">
-                <div class="gotcha-title"><i class="fa-solid fa-location-dot"></i> And here we are</div>
-                <div class="gotcha-desc">Four MCP servers with about 40 tools, plus Slack search built into Hoo Helper. Each new tool started as a question someone asked.</div>
+            <div class="deck-card">
+              <h3>Resources <span class="deck-count" data-live-count="resources">1</span></h3>
+              <p>Reference material the AI can read.</p>
+              <p class="deck-eg">The Central Grounds accessibility (ADA) map</p>
             </div>
-        </div>
-
-        <!-- ==================== 4. THE QUESTION ==================== -->
-        <div id="the-question" class="step" data-x="2800" data-y="0" data-z="0">
-            <h2>
-                <i class="fa-solid fa-circle-question" style="color: var(--accent-rose);"></i>
-                One Question, Six Systems
-                <span class="badge">Why this matters</span>
-            </h2>
-
-            <div class="big-quote">
-                "I'm at Darden. Is there a room for 4 near Shannon at 3, how do I get there by bus, and how busy does Shannon get on Mondays?"
+            <div class="deck-card">
+              <h3>Prompt templates <span class="deck-count" data-live-count="prompts">7</span></h3>
+              <p>Recipes: our staff know-how, written down as steps.</p>
+              <p class="deck-eg">"To compare two libraries: check hours first, then traffic, then peaks…"</p>
             </div>
-
-            <p class="lead" style="margin-bottom: 14px;">Answering that today means visiting a handful of separate systems, each with its own screens, logins and quirks:</p>
-
-            <div class="system-grid">
-                <div class="system-card" style="--c: var(--accent-amber);"><i class="fa-solid fa-calendar-days"></i><strong>LibCal</strong><span>hours, rooms, equipment, events</span></div>
-                <div class="system-card" style="--c: var(--accent-cyan);"><i class="fa-solid fa-book"></i><strong>Virgo</strong><span>the catalog</span></div>
-                <div class="system-card" style="--c: var(--accent-violet);"><i class="fa-solid fa-globe"></i><strong>Library websites</strong><span>policies, guides, FAQs</span></div>
-                <div class="system-card" style="--c: var(--accent-blue);"><i class="fa-solid fa-images"></i><strong>Digital collections</strong><span>historic photos</span></div>
-                <div class="system-card" style="--c: var(--accent-emerald);"><i class="fa-solid fa-people-arrows"></i><strong>Door counters</strong><span>gate counts by hour</span></div>
-                <div class="system-card" style="--c: var(--accent-rose);"><i class="fa-solid fa-bus"></i><strong>UTS buses</strong><span>live arrivals &amp; crowding</span></div>
+            <div class="deck-card">
+              <h3>Apps <span class="deck-count deck-count--soon">next</span></h3>
+              <p>Small interactive screens shown inside the chat.</p>
+              <p class="deck-eg">Ideas: a room picker on a floor plan, a live bus map, a gate-count chart you can explore</p>
             </div>
+          </div>
+          <p class="deck-foot">Tools do the heavy lifting today. Templates and resources make answers more consistent. Apps are where this is heading.</p>
+          <aside class="notes">
+            <p>2:00</p>
+            <ul>
+              <li>The badge changes to "live from gateway" once the counts load. They're real numbers from this morning.</li>
+              <li><strong>Tools</strong> do the work: about 39 of them.</li>
+              <li><strong>Resources</strong> are reference documents. Today that's one, the accessibility map.</li>
+              <li><strong>Prompt templates</strong> are written-down staff know-how. Example: to compare two libraries, check hours first so a holiday closure doesn't look like a quiet day.</li>
+              <li><strong>Apps</strong> are small interactive screens inside the chat. We don't have one yet; this is where MCP is heading.</li>
+            </ul>
+          </aside>
+        </section>
 
-            <p style="margin-top: 18px; color: var(--text-secondary); font-size: 1.05rem; text-align: center;">
-                <i class="fa-solid fa-lightbulb" style="color: var(--accent-amber);"></i>
-                The goal: let an assistant use all of them <em>for</em> you — and give back real data, not a confident guess.
-            </p>
-        </div>
+        <!-- 7. The toolbox -->
+        <section id="toolbox" class="deck-dense" data-y="1425" data-x="0">
+          <p class="uvalib-slide__kicker">4 servers · 1 front door</p>
+          <h2>The Library's Toolbox</h2>
+          <p class="deck-lead">Four small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
+          <div class="deck-grid deck-grid--4 deck-toolbox" id="toolboxGroups">
+            <!-- filled by js/deck.js from the live tool list, or the recorded one -->
+          </div>
+          <p class="deck-foot" id="toolboxFoot">Tool names shown are exactly what the AI sees.</p>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Four servers behind one front door, the gateway.</li>
+              <li>The lists are live, and these names are literally what the AI reads, along with a sentence describing each one.</li>
+              <li>The biggest group is LibCal plus the door counters, because that's where most patron questions land.</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 4. WHAT IS MCP ==================== -->
-        <div id="what-is-mcp" class="step" data-x="4200" data-y="0" data-z="0">
-            <h2>
-                <i class="fa-solid fa-plug" style="color: var(--accent-cyan);"></i>
-                What Is MCP?
-                <span class="badge">Model Context Protocol</span>
-            </h2>
-
-            <p class="lead"><strong style="color: #fff;">MCP is an API for AI agents.</strong> A shared, open standard for how an AI assistant discovers what a system can do, and then asks it to do it.</p>
-
-            <div class="arch-pipeline" style="margin: 6px 0 22px;">
-                <div class="arch-node">
-                    <div class="arch-node-title"><i class="fa-solid fa-robot" style="color: var(--accent-violet);"></i> AI assistants</div>
-                    <div class="arch-node-desc">Hoo Helper · Claude · ChatGPT · Copilot</div>
-                </div>
-                <div class="arch-arrow"><i class="fa-solid fa-arrows-left-right"></i></div>
-                <div class="arch-node highlight">
-                    <div class="arch-node-title" style="color: var(--accent-cyan);"><i class="fa-solid fa-plug"></i> MCP</div>
-                    <div class="arch-node-desc">"What can you do?" → menu<br>"Do this one" → result</div>
-                </div>
-                <div class="arch-arrow"><i class="fa-solid fa-arrows-left-right"></i></div>
-                <div class="arch-node">
-                    <div class="arch-node-title"><i class="fa-solid fa-server" style="color: var(--accent-amber);"></i> Library systems</div>
-                    <div class="arch-node-desc">LibCal · Virgo · websites · counters · buses</div>
-                </div>
+        <!-- 8. Knowledge bases -->
+        <section id="knowledge-bases" class="deck-dense" data-x="1159" data-y="2138">
+          <p class="uvalib-slide__kicker">~3.2 million documents</p>
+          <h2>Knowledge Bases: Searching by Meaning</h2>
+          <p class="deck-lead">Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
+          <div class="deck-grid deck-grid--4">
+            <div class="deck-card">
+              <p class="deck-num">8,515</p>
+              <h3>Library website pages</h3>
+              <p>9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</p>
             </div>
-
-            <div class="triple-view">
-                <div class="info-box" style="padding: 18px;">
-                    <h3 style="font-size: 1.05rem;"><i class="fa-solid fa-plug-circle-check"></i> Like USB-C for AI</h3>
-                    <p class="plain">Build the connection once, and any assistant that speaks MCP can plug in — not just ours.</p>
-                </div>
-                <div class="info-box" style="padding: 18px; border-color: rgba(168,85,247,0.35);">
-                    <h3 style="font-size: 1.05rem; color: var(--accent-violet);"><i class="fa-solid fa-book-open"></i> It describes itself</h3>
-                    <p class="plain">The server hands the AI a menu in plain words: "this looks up hours for a library on a date." The AI reads it and decides.</p>
-                </div>
-                <div class="info-box" style="padding: 18px; border-color: rgba(16,185,129,0.35);">
-                    <h3 style="font-size: 1.05rem; color: var(--accent-emerald);"><i class="fa-solid fa-lock"></i> We stay in control</h3>
-                    <p class="plain">The AI never touches our databases directly. It can only ask for what the menu offers, and our code does the work.</p>
-                </div>
+            <div class="deck-card">
+              <p class="deck-num">45,231</p>
+              <h3>Digital images</h3>
+              <p>Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</p>
             </div>
-        </div>
-
-        <!-- ==================== 5. WHAT MCP PROVIDES ==================== -->
-        <div id="mcp-provides" class="step" data-x="5600" data-y="0" data-z="0">
-            <h2>
-                <i class="fa-solid fa-layer-group" style="color: var(--accent-violet);"></i>
-                What an MCP Server Offers
-                <span class="badge live-badge" data-live-status><i class="fa-solid fa-circle"></i> <span>checking gateway…</span></span>
-            </h2>
-
-            <p class="lead" style="margin-bottom: 16px;">Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
-
-            <div class="primitive-grid">
-                <div class="primitive-card" style="--c: var(--accent-cyan);">
-                    <div class="primitive-head"><i class="fa-solid fa-wrench"></i> Tools <span class="primitive-count" data-live-count="tools">39</span></div>
-                    <div class="primitive-what">Actions and lookups the AI can call.</div>
-                    <div class="primitive-eg">"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</div>
-                </div>
-                <div class="primitive-card" style="--c: var(--accent-emerald);">
-                    <div class="primitive-head"><i class="fa-solid fa-file-lines"></i> Resources <span class="primitive-count" data-live-count="resources">1</span></div>
-                    <div class="primitive-what">Reference material the AI can read.</div>
-                    <div class="primitive-eg">The Central Grounds accessibility (ADA) map</div>
-                </div>
-                <div class="primitive-card" style="--c: var(--accent-violet);">
-                    <div class="primitive-head"><i class="fa-solid fa-scroll"></i> Prompt templates <span class="primitive-count" data-live-count="prompts">7</span></div>
-                    <div class="primitive-what">Recipes: our staff know-how, written down as steps.</div>
-                    <div class="primitive-eg">"To compare two libraries: check hours first, then traffic, then peaks…"</div>
-                </div>
-                <div class="primitive-card" style="--c: var(--accent-amber);">
-                    <div class="primitive-head"><i class="fa-solid fa-window-maximize"></i> Apps <span class="primitive-count soon">next</span></div>
-                    <div class="primitive-what">Small interactive screens shown inside the chat.</div>
-                    <div class="primitive-eg">Ideas: a room picker on a floor plan, a live bus map, a gate-count chart you can explore</div>
-                </div>
+            <div class="deck-card">
+              <p class="deck-num">2.95 M</p>
+              <h3>Catalog item suggestions</h3>
+              <p>Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</p>
             </div>
-
-            <p style="margin-top: 16px; font-size: 0.95rem; color: var(--text-muted); text-align: center;">
-                Tools do the heavy lifting today. Templates and resources make answers more consistent. Apps are where this is heading.
-            </p>
-        </div>
-
-        <!-- ==================== 6. THE TOOLBOX ==================== -->
-        <div id="toolbox" class="step" data-x="0" data-y="950" data-z="0">
-            <h2>
-                <i class="fa-solid fa-toolbox" style="color: var(--accent-amber);"></i>
-                The Library's Toolbox
-                <span class="badge">4 servers · 1 front door</span>
-            </h2>
-
-            <p class="lead" style="margin-bottom: 14px;">Four small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
-
-            <div class="toolbox-grid" id="toolboxGroups">
-                <!-- filled by js/presentation.js from the live tool list; static copy below is the fallback -->
+            <div class="deck-card">
+              <p class="deck-num">207 K</p>
+              <h3>Author suggestions</h3>
+              <p>Names from the catalog, so a half-remembered author still gets a match.</p>
             </div>
+          </div>
+          <p class="deck-foot">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.</p>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Some tools search an index we built instead of asking a live system. About 3.2 million documents in four knowledge bases.</li>
+              <li>"By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.</li>
+              <li>Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.</li>
+              <li>Images: 45,231 photos, searched by what's in the picture.</li>
+              <li>Catalog suggestions (2.95 M records) and author names (207 K) help with fuzzy "books like…" questions.</li>
+              <li>Stored cheaply in S3 Vectors; Amazon Bedrock does the search.</li>
+            </ul>
+          </aside>
+        </section>
 
-            <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); text-align: center;" id="toolboxFoot">
-                Tool names shown are exactly what the AI sees.
-            </p>
-        </div>
-
-        <!-- ==================== KNOWLEDGE BASES ==================== -->
-        <div id="knowledge-bases" class="step" data-x="700" data-y="1425" data-z="0">
-            <h2>
-                <i class="fa-solid fa-brain" style="color: var(--accent-violet);"></i>
-                Knowledge Bases: Searching by Meaning
-                <span class="badge">~3.2 million documents</span>
-            </h2>
-
-            <p class="lead" style="margin-bottom: 16px;">Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
-
-            <div class="kb-grid">
-                <div class="kb-card" style="--c: var(--accent-cyan);">
-                    <div class="kb-num">8,515</div>
-                    <div class="kb-name"><i class="fa-solid fa-globe"></i> Library website pages</div>
-                    <div class="kb-desc">9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</div>
-                </div>
-                <div class="kb-card" style="--c: var(--accent-blue);">
-                    <div class="kb-num">45,231</div>
-                    <div class="kb-name"><i class="fa-solid fa-images"></i> Digital images</div>
-                    <div class="kb-desc">Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</div>
-                </div>
-                <div class="kb-card" style="--c: var(--accent-emerald);">
-                    <div class="kb-num">2.95 M</div>
-                    <div class="kb-name"><i class="fa-solid fa-book"></i> Catalog item suggestions</div>
-                    <div class="kb-desc">Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</div>
-                </div>
-                <div class="kb-card" style="--c: var(--accent-amber);">
-                    <div class="kb-num">207 K</div>
-                    <div class="kb-name"><i class="fa-solid fa-user-pen"></i> Author suggestions</div>
-                    <div class="kb-desc">Names from the catalog, so a half-remembered author still gets a match.</div>
-                </div>
+        <!-- 9. Try it: what the AI sees -->
+        <section id="ask-sandbox" data-x="2317" data-y="1425">
+          <p class="uvalib-slide__kicker">Live calls</p>
+          <h2>Try It: What the AI Sees</h2>
+          <div class="deck-ask__presets" id="askPresets" role="group" aria-label="Sample questions">
+            <!-- buttons generated by js/deck.js -->
+          </div>
+          <div class="deck-ask">
+            <div class="deck-ask__col">
+              <h3 class="deck-ask__label">1 · The question</h3>
+              <p class="deck-ask__question" id="askQuestion">Pick a question above.</p>
+              <h3 class="deck-ask__label">2 · What the AI asks the server for</h3>
+              <div class="deck-ask__call" id="askCall"></div>
+              <div class="deck-ask__actions">
+                <button type="button" id="askRun" class="deck-button">Ask the gateway</button>
+                <label class="deck-ask__raw-toggle"><input type="checkbox" id="askRawToggle" /> show the raw message</label>
+              </div>
+              <pre class="deck-ask__raw" id="askRaw" hidden></pre>
             </div>
-
-            <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
-                Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.
-            </p>
-        </div>
-
-        <!-- ==================== 7. LIVE SANDBOX ==================== -->
-        <div id="ask-sandbox" class="step" data-x="1400" data-y="950" data-z="0">
-            <h2>
-                <i class="fa-solid fa-flask" style="color: var(--accent-cyan);"></i>
-                Try It: What the AI Sees
-                <span class="badge">Live calls</span>
-            </h2>
-
-            <div class="ask-presets" id="askPresets">
-                <!-- buttons generated by js/presentation.js -->
+            <div class="deck-ask__col">
+              <h3 class="deck-ask__label">3 · What comes back <span id="askSource" class="deck-ask__source"></span></h3>
+              <div class="deck-ask__result" id="askResult" aria-live="polite">
+                <p>The server's answer appears here. This is the raw material the AI writes its reply from.</p>
+              </div>
             </div>
+          </div>
+          <aside class="notes">
+            <p>2:30 (live)</p>
+            <ul>
+              <li>Click <strong>Hours</strong>, then <strong>Ask the gateway</strong>. That's the whole exchange. No AI is involved yet; this is what the AI would get back.</li>
+              <li>Then <strong>Buses</strong>: live arrival times and how full each bus is.</li>
+              <li>Then <strong>Gate counts</strong>: last week, computed for today's date.</li>
+              <li>Optionally tick "show the raw message" for anyone curious. Otherwise skip it.</li>
+              <li>Then <strong>Template</strong>: it returns instructions, not data. That's the difference between a recipe and a tool.</li>
+              <li>If the Wi-Fi fails, the result shows "offline · recorded 2026-10-19". Carry on; the content is real.</li>
+            </ul>
+          </aside>
+        </section>
 
-            <div class="ask-panel">
-                <div class="ask-left">
-                    <div class="ask-label">1 · The question</div>
-                    <div class="ask-question" id="askQuestion">Pick a question above.</div>
+        <!-- 10. MCP without AI (embedded site) -->
+        <section id="not-just-ai" class="deck-embed" data-x="4634" data-y="1425">
+          <h2>MCP without AI: the occupancy site uses the same tools</h2>
+          <p>No AI in the loop. <a href="https://occupancy.library.virginia.edu" target="_blank" rel="noopener">Open the occupancy site (new tab)</a></p>
+          <iframe src="https://occupancy.library.virginia.edu" title="UVA Library occupancy site" loading="lazy"></iframe>
+          <aside class="notes">
+            <p>1:00 (embedded site)</p>
+            <ul>
+              <li>occupancy.library.virginia.edu is built from the same gate-count tools, and no AI is involved at all.</li>
+              <li>One fix to the counting logic improves both the website and the bot.</li>
+            </ul>
+          </aside>
+        </section>
 
-                    <div class="ask-label">2 · What the AI asks the server for</div>
-                    <div class="ask-call" id="askCall"></div>
-
-                    <div class="ask-actions">
-                        <button id="askRun" class="btn-mcp"><i class="fa-solid fa-play"></i> Ask the gateway</button>
-                        <label class="ask-raw-toggle"><input type="checkbox" id="askRawToggle"> show the raw message</label>
-                    </div>
-                    <pre class="ask-raw" id="askRaw" hidden></pre>
-                </div>
-
-                <div class="ask-right">
-                    <div class="ask-label">3 · What comes back <span id="askSource" class="ask-source"></span></div>
-                    <div class="ask-result" id="askResult">
-                        <p style="color: var(--text-muted);">The server's answer appears here. This is the raw material the AI writes its reply from.</p>
-                    </div>
-                </div>
+        <!-- 11. Meet Hoo Helper -->
+        <section id="meet-hoo-helper" class="uvalib-slide--two-column" data-x="6952" data-y="1425">
+          <p class="uvalib-slide__kicker">A test drive for the toolbox</p>
+          <h2>Meet Hoo Helper</h2>
+          <div class="deck-stack">
+            <p>An assistant in the Library's Slack that answers questions using the MCP toolbox. It exists mostly to <strong>put the servers through their paces</strong> with real questions from real people.</p>
+            <div class="deck-card">
+              <h3>How to talk to it</h3>
+              <ul>
+                <li><strong>@Hoo Helper</strong> in any channel it's in, or send it a direct message.</li>
+                <li>Keep going in the thread; no need to @mention again.</li>
+                <li>Ask like you'd ask a colleague: "how busy was Clemons last Tuesday?"</li>
+              </ul>
             </div>
-        </div>
+          </div>
+          <div>
+            <h3 class="visually-hidden">What it can answer</h3>
+            <ul class="deck-grid deck-grid--2 deck-can">
+              <li>Hours &amp; closures</li>
+              <li>Free rooms &amp; equipment</li>
+              <li>Events &amp; workshops</li>
+              <li>Catalog: where is it, is it in?</li>
+              <li>Policies &amp; how-tos from our sites</li>
+              <li>Historic photos</li>
+              <li>Gate counts, charts, Excel</li>
+              <li>Buses &amp; walking directions</li>
+              <li>Our Slack history (public channels)</li>
+              <li>Knows who's asking</li>
+            </ul>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Be honest: it's a test drive for the toolbox. Real questions from real people show us which tools are missing or wrong.</li>
+              <li>How to use it:
+                <ul>
+                  <li>@mention it in a channel, or DM it.</li>
+                  <li>Follow-ups in the same thread don't need the @.</li>
+                </ul>
+              </li>
+              <li>New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 8. NOT JUST AI: OCCUPANCY SITE (IFRAME) ==================== -->
-        <div id="not-just-ai" class="step live-search-step" data-x="2800" data-y="950" data-z="0">
-            <div class="live-search-header">
-                <div class="live-search-title">
-                    <i class="fa-solid fa-chart-line" style="color: var(--accent-emerald);"></i>
-                    MCP without AI: the occupancy site uses the same tools
-                </div>
-                <div class="live-search-actions">
-                    <span class="tag emerald"><i class="fa-solid fa-bolt"></i> no AI in the loop</span>
-                    <a href="https://occupancy.library.virginia.edu" target="_blank" class="btn-link cyan" style="padding: 5px 12px; font-size: 0.78rem;">
-                        <i class="fa-solid fa-external-link"></i> Open in new tab
-                    </a>
-                </div>
+        <!-- 12. What happens when you ask -->
+        <section id="how-it-works" data-x="9269" data-y="1425">
+          <p class="uvalib-slide__kicker">Behind the scenes</p>
+          <h2>What Happens When You Ask</h2>
+          <ol class="deck-flow" id="howFlow">
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">You ask</span><span class="deck-flow__desc">Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</span></button></li>
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It reads the menu</span><span class="deck-flow__desc">The AI model gets your question plus the toolbox menu from the gateway.</span></button></li>
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It picks tools</span><span class="deck-flow__desc">"I need hours for Shannon, then free rooms at 3 PM, then a bus trip." Often several, one after another.</span></button></li>
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">Servers fetch facts</span><span class="deck-flow__desc">Our MCP servers call LibCal, Virgo, the counters, the bus feed, and send back plain text.</span></button></li>
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It writes the answer</span><span class="deck-flow__desc">The model writes from those results. If it skipped a lookup for a factual question, it's sent back to check.</span></button></li>
+            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">Slack reply</span><span class="deck-flow__desc">Tables, charts, photo carousels, an Excel file when you ask, with links checked against the real results.</span></button></li>
+          </ol>
+          <div class="deck-callout">
+            <h3>The key idea</h3>
+            <p>The AI is the <strong>switchboard operator</strong>, not the encyclopedia. It decides <em>who to call</em>; the facts come from library systems.</p>
+          </div>
+          <aside class="notes">
+            <p>2:00</p>
+            <ul>
+              <li>The steps light up one at a time; click a step to stop on it.</li>
+              <li>Key line: <strong>the AI is the switchboard operator, not the encyclopedia.</strong></li>
+              <li>Step 5 matters: if the model tries to answer a factual question from memory, it gets sent back to look it up.</li>
+              <li><em>Optional live demo:</em> ask Hoo Helper in Slack, "is Clemons open late tonight?", and point out the 🧠 reaction.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 13. Example: three systems, one answer -->
+        <section id="example-room" class="deck-dense" data-y="2850" data-x="0">
+          <p class="uvalib-slide__kicker">Real conversation</p>
+          <h2>Example: Three Systems, One Answer</h2>
+          <div class="deck-chat">
+            <p class="deck-chat__header"># library-assistant · Hoo Helper</p>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+              <div>
+                <p class="deck-chat__author">Staff member <span class="deck-chat__time">3:00 PM</span></p>
+                <p>find a space for 4 today at 3pm for an hour in or near shannon and get me some pictures of the building, along with some accessible directions from the central car park</p>
+              </div>
             </div>
-            <div class="live-iframe-wrapper">
-                <iframe src="https://occupancy.library.virginia.edu" class="live-search-frame" title="UVA Library occupancy site" loading="lazy"></iframe>
-            </div>
-        </div>
-
-        <!-- ==================== 9. MEET HOO HELPER ==================== -->
-        <div id="meet-hoo-helper" class="step" data-x="4200" data-y="950" data-z="0">
-            <h2>
-                <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
-                Meet Hoo Helper
-                <span class="badge">A test drive for the toolbox</span>
-            </h2>
-
-            <div class="split-view" style="align-items: start;">
-                <div>
-                    <p class="lead" style="margin-bottom: 14px;">An assistant in the Library's Slack that answers questions using the MCP toolbox. It exists mostly to <strong style="color: #fff;">put the servers through their paces</strong> with real questions from real people.</p>
-
-                    <div class="info-box" style="padding: 18px;">
-                        <h3 style="font-size: 1.05rem;"><i class="fa-solid fa-comments"></i> How to talk to it</h3>
-                        <ul style="font-size: 0.95rem;">
-                            <li><strong>@Hoo Helper</strong> in any channel it's in, or send it a direct message.</li>
-                            <li>Keep going in the thread — no need to @mention again.</li>
-                            <li>Ask like you'd ask a colleague: "how busy was Clemons last Tuesday?"</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="can-grid">
-                    <div class="can-card"><i class="fa-solid fa-clock" style="color: var(--accent-amber);"></i> Hours &amp; closures</div>
-                    <div class="can-card"><i class="fa-solid fa-door-open" style="color: var(--accent-amber);"></i> Free rooms &amp; equipment</div>
-                    <div class="can-card"><i class="fa-solid fa-calendar-check" style="color: var(--accent-amber);"></i> Events &amp; workshops</div>
-                    <div class="can-card"><i class="fa-solid fa-book" style="color: var(--accent-cyan);"></i> Catalog: where is it, is it in?</div>
-                    <div class="can-card"><i class="fa-solid fa-globe" style="color: var(--accent-violet);"></i> Policies &amp; how-tos from our sites</div>
-                    <div class="can-card"><i class="fa-solid fa-images" style="color: var(--accent-blue);"></i> Historic photos</div>
-                    <div class="can-card"><i class="fa-solid fa-chart-column" style="color: var(--accent-emerald);"></i> Gate counts, charts, Excel</div>
-                    <div class="can-card"><i class="fa-solid fa-bus" style="color: var(--accent-rose);"></i> Buses &amp; walking directions</div>
-                    <div class="can-card"><i class="fa-brands fa-slack" style="color: #e01e5a;"></i> Our Slack history (public channels)</div>
-                    <div class="can-card"><i class="fa-solid fa-id-badge" style="color: var(--accent-cyan);"></i> Knows who's asking</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== 10. HOW IT WORKS ==================== -->
-        <div id="how-it-works" class="step" data-x="5600" data-y="950" data-z="0">
-            <h2>
-                <i class="fa-solid fa-route" style="color: var(--accent-cyan);"></i>
-                What Happens When You Ask
-                <span class="badge">Behind the scenes</span>
-            </h2>
-
-            <div class="flow" id="howFlow">
-                <div class="flow-step" data-step="1">
-                    <div class="flow-num">1</div>
-                    <div class="flow-title"><i class="fa-brands fa-slack"></i> You ask</div>
-                    <div class="flow-desc">Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</div>
-                </div>
-                <div class="flow-step" data-step="2">
-                    <div class="flow-num">2</div>
-                    <div class="flow-title"><i class="fa-solid fa-list-check"></i> It reads the menu</div>
-                    <div class="flow-desc">The AI model gets your question plus the toolbox menu from the gateway.</div>
-                </div>
-                <div class="flow-step" data-step="3">
-                    <div class="flow-num">3</div>
-                    <div class="flow-title"><i class="fa-solid fa-hand-pointer"></i> It picks tools</div>
-                    <div class="flow-desc">"I need hours for Shannon, then free rooms at 3 PM, then a bus trip." Often several, one after another.</div>
-                </div>
-                <div class="flow-step" data-step="4">
-                    <div class="flow-num">4</div>
-                    <div class="flow-title"><i class="fa-solid fa-server"></i> Servers fetch facts</div>
-                    <div class="flow-desc">Our MCP servers call LibCal, Virgo, the counters, the bus feed — and send back plain text.</div>
-                </div>
-                <div class="flow-step" data-step="5">
-                    <div class="flow-num">5</div>
-                    <div class="flow-title"><i class="fa-solid fa-pen"></i> It writes the answer</div>
-                    <div class="flow-desc">The model writes from those results. If it skipped a lookup for a factual question, it's sent back to check.</div>
-                </div>
-                <div class="flow-step" data-step="6">
-                    <div class="flow-num">6</div>
-                    <div class="flow-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Slack reply</div>
-                    <div class="flow-desc">Tables, charts, photo carousels, an Excel file when you ask — with links checked against the real results.</div>
-                </div>
-            </div>
-
-            <div class="gotcha-card cyan" style="margin-top: 22px;">
-                <div class="gotcha-title"><i class="fa-solid fa-lightbulb"></i> The key idea</div>
-                <div class="gotcha-desc">The AI is the <strong>switchboard operator</strong>, not the encyclopedia. It decides <em>who to call</em>; the facts come from library systems.</div>
-            </div>
-        </div>
-
-        <!-- ==================== 11. EXAMPLE: ROOM + PHOTOS + DIRECTIONS ==================== -->
-        <div id="example-room" class="step" data-x="0" data-y="1900" data-z="0">
-            <h2>
-                <i class="fa-solid fa-diagram-project" style="color: var(--accent-cyan);"></i>
-                Example: Three Systems, One Answer
-                <span class="badge">Real conversation</span>
-            </h2>
-
-            <div class="slack-container">
-                <div class="slack-header">
-                    <i class="fa-solid fa-hashtag"></i> library-assistant &nbsp;|&nbsp; <span>Hoo Helper</span>
-                </div>
-
-                <div class="slack-body">
-                    <div class="slack-msg user">
-                        <div class="slack-avatar user">U</div>
-                        <div class="slack-content">
-                            <div class="slack-author">Staff member <span class="slack-time">3:00 PM</span></div>
-                            <div class="slack-text prompt">
-                                find a space for 4 today at 3pm for an hour in or near shannon and get me some pictures of the building, along with some accessible directions from the central car park
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="slack-msg bot">
-                        <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
-                        <div class="slack-content">
-                            <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span> <span class="slack-time">3:00 PM</span></div>
-                            <div class="slack-text response">
-                                <div style="display: flex; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
-                                    <span class="tag amber" style="font-size: 0.72rem;"><i class="fa-solid fa-calendar-days"></i> LibCal: free rooms</span>
-                                    <span class="tag violet" style="font-size: 0.72rem;"><i class="fa-solid fa-images"></i> Digital collections: photos</span>
-                                    <span class="tag cyan" style="font-size: 0.72rem;"><i class="fa-solid fa-person-walking"></i> Walking directions</span>
-                                </div>
-
-                                <div class="slack-section">
-                                    <div class="slack-sec-title">📅 Study room for 4 — Shannon Library (Today 3:00–4:00 PM)</div>
-                                    <p style="color: #cbd5e1; font-size: 0.78rem;">Available rooms (capacity 6): <strong>Room 318 L</strong>, <strong>Room 318 I</strong>, <strong>Room 318 D</strong>, <strong>Room 318 F</strong>. Book in LibCal: <a href="https://cal.lib.virginia.edu/space/1076" target="_blank" style="color: var(--accent-cyan);">cal.lib.virginia.edu</a></p>
-                                </div>
-
-                                <div class="slack-section">
-                                    <div class="slack-sec-title">🖼️ Shannon (formerly Alderman) Library in our digital collections</div>
-                                    <div class="slack-image-grid">
-                                        <div class="slack-img-card">
-                                            <img src="img/alderman_2162721.jpg" alt="Alderman Library">
-                                            <div class="slack-img-label">uva-lib:2162721</div>
-                                        </div>
-                                        <div class="slack-img-card">
-                                            <img src="img/alderman_2162394.jpg" alt="Alderman Library">
-                                            <div class="slack-img-label">uva-lib:2162394</div>
-                                        </div>
-                                        <div class="slack-img-card">
-                                            <img src="img/alderman_2162396.jpg" alt="Alderman Library">
-                                            <div class="slack-img-label">uva-lib:2162396</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="slack-section">
-                                    <div class="slack-sec-title">🚶 Accessible directions: Central Grounds Garage → Shannon</div>
-                                    <p style="font-size: 0.76rem; color: #e2e8f0;">Take the garage elevator to the 4th floor, walk toward Newcomb Hall, take the Newcomb elevator to the 3rd floor, and cross the courtyard shared with Special Collections. Shannon's entrance is straight ahead.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== 12. EXAMPLE: BUS + GATE COUNTS + EXCEL ==================== -->
-        <div id="example-bus-excel" class="step" data-x="1400" data-y="1900" data-z="0">
-            <h2>
-                <i class="fa-solid fa-bus" style="color: var(--accent-rose);"></i>
-                Example: Live Buses and Gate Counts
-                <span class="badge">Built from real tool output, Oct 19</span>
-            </h2>
-
-            <div class="split-view" style="align-items: start; gap: 20px;">
-                <div class="slack-container" style="margin: 0;">
-                    <div class="slack-header"><i class="fa-solid fa-lock"></i> Direct message &nbsp;|&nbsp; <span>Hoo Helper</span></div>
-                    <div class="slack-body">
-                        <div class="slack-msg user">
-                            <div class="slack-avatar user">U</div>
-                            <div class="slack-content">
-                                <div class="slack-author">Staff member <span class="slack-time">7:32 AM</span></div>
-                                <div class="slack-text prompt">I'm at Shannon, how do I get to Darden by bus?</div>
-                            </div>
-                        </div>
-                        <div class="slack-msg bot">
-                            <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
-                            <div class="slack-content">
-                                <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span></div>
-                                <div class="slack-text response">
-                                    <div class="slack-section">
-                                        <div class="slack-sec-title">🚌 Gold Line</div>
-                                        <p style="font-size: 0.78rem; color: #cbd5e1;">Board at <strong>Emmet St @ Central Grounds Garage</strong>, ride 11 stops (about 8 min) to <strong>Massie Rd @ Law School</strong>.</p>
-                                        <ul class="slack-list">
-                                            <li>• 7:32 AM — arriving now · plenty of room</li>
-                                            <li>• 7:36 AM — in 4 min · 11 of 50 riders</li>
-                                            <li>• 7:49 AM — in 17 min · plenty of room</li>
-                                        </ul>
-                                        <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;">Live data from UTS · map: uva.transloc.com</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="slack-container" style="margin: 0;">
-                    <div class="slack-header"><i class="fa-solid fa-hashtag"></i> assessment &nbsp;|&nbsp; <span>Hoo Helper</span></div>
-                    <div class="slack-body">
-                        <div class="slack-msg user">
-                            <div class="slack-avatar user">U</div>
-                            <div class="slack-content">
-                                <div class="slack-author">Staff member</div>
-                                <div class="slack-text prompt">@Hoo Helper Shannon entries by day last week, as a spreadsheet</div>
-                            </div>
-                        </div>
-                        <div class="slack-msg bot">
-                            <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
-                            <div class="slack-content">
-                                <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span></div>
-                                <div class="slack-text response">
-                                    <table class="slack-table">
-                                        <thead><tr><th>Day</th><th>Entries</th><th>Exits</th></tr></thead>
-                                        <tbody>
-                                            <tr><td>Mon 10/12</td><td>4,389</td><td>3,775</td></tr>
-                                            <tr><td>Tue 10/13</td><td>3,841</td><td>3,808</td></tr>
-                                            <tr><td>Wed 10/14</td><td>3,681</td><td>3,480</td></tr>
-                                            <tr><td>Thu 10/15</td><td>2,866</td><td>2,959</td></tr>
-                                            <tr><td>Fri 10/16</td><td>2,328</td><td>2,295</td></tr>
-                                            <tr><td>Sat 10/17</td><td>1,594</td><td>1,454</td></tr>
-                                            <tr><td>Sun 10/18</td><td>2,752</td><td>2,255</td></tr>
-                                            <tr class="total"><td>Total</td><td>21,451</td><td>20,026</td></tr>
-                                        </tbody>
-                                    </table>
-                                    <div class="slack-file">
-                                        <i class="fa-solid fa-file-excel"></i>
-                                        <div><strong>traffic-by-day-shannon-2026-10-12-to-2026-10-18.xlsx</strong><br><span>Excel spreadsheet</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== 13. LIVE BUS MAP (IFRAME) ==================== -->
-        <div id="live-buses" class="step live-search-step" data-x="2800" data-y="1900" data-z="0">
-            <div class="live-search-header">
-                <div class="live-search-title">
-                    <i class="fa-solid fa-satellite-dish" style="color: var(--accent-rose);"></i>
-                    The live feed behind the bus tools
-                </div>
-                <div class="live-search-actions">
-                    <span class="tag rose"><i class="fa-solid fa-bus"></i> UVATransit server</span>
-                    <a href="https://uva.transloc.com" target="_blank" class="btn-link rose" style="padding: 5px 12px; font-size: 0.78rem;">
-                        <i class="fa-solid fa-external-link"></i> Open in new tab
-                    </a>
-                </div>
-            </div>
-            <div class="live-iframe-wrapper">
-                <iframe src="https://uva.transloc.com/" class="live-search-frame" title="UVA TransLoc live bus map" loading="lazy"></iframe>
-            </div>
-        </div>
-
-        <!-- ==================== 14. GROUP THREADS ==================== -->
-        <div id="group-threads" class="step" data-x="4200" data-y="1900" data-z="0">
-            <h2>
-                <i class="fa-solid fa-user-group" style="color: var(--accent-violet);"></i>
-                Good Manners in Group Threads
-                <span class="badge">New this month</span>
-            </h2>
-
-            <div class="split-view" style="align-items: start; gap: 22px;">
-                <div>
-                    <p class="lead" style="font-size: 1.08rem; margin-bottom: 12px;">Early on, Hoo Helper answered <em>every</em> message in a thread it had joined — even when two people were just talking to each other. Now:</p>
-                    <div class="rule-list">
-                        <div class="rule"><span class="rule-yes">Replies</span> when it's just you and Hoo Helper</div>
-                        <div class="rule"><span class="rule-yes">Replies</span> when someone @mentions it or says "Hoo Helper…"</div>
-                        <div class="rule"><span class="rule-yes">Replies</span> when the person it just answered follows up</div>
-                        <div class="rule"><span class="rule-maybe">Asks itself</span> otherwise: "Is this aimed at me, or an unanswered library question?" A small, fast model decides</div>
-                        <div class="rule"><span class="rule-no">Stays quiet</span> for chit-chat, thanks, and anything it's unsure about</div>
-                    </div>
-                </div>
-
-                <div class="slack-container" style="margin: 0;">
-                    <div class="slack-header"><i class="fa-solid fa-hashtag"></i> events-team &nbsp;|&nbsp; <span>thread · illustration</span></div>
-                    <div class="slack-body">
-                        <div class="slack-msg user"><div class="slack-avatar user">A</div><div class="slack-content"><div class="slack-author">Alex</div><div class="slack-text prompt">@Hoo Helper is the Shannon Rotunda Room free Thursday afternoon?</div></div></div>
-                        <div class="slack-msg bot"><div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div><div class="slack-content"><div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span></div><div class="slack-text response" style="font-size: 0.8rem;">It's open 1:00–5:00 PM Thursday…</div></div></div>
-                        <div class="slack-msg user"><div class="slack-avatar user">B</div><div class="slack-content"><div class="slack-author">Blair</div><div class="slack-text prompt">nice, want to grab it for the workshop?</div><div class="quiet-note"><i class="fa-solid fa-volume-xmark"></i> people talking to each other — stays quiet</div></div></div>
-                        <div class="slack-msg user"><div class="slack-avatar user">A</div><div class="slack-content"><div class="slack-author">Alex</div><div class="slack-text prompt">yes! does it have a projector?</div><div class="speak-note"><i class="fa-solid fa-comment"></i> follow-up to its answer — replies</div></div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== 15. SEARCHING OUR OWN SLACK ==================== -->
-        <div id="slack-search" class="step" data-x="5600" data-y="1900" data-z="0">
-            <h2>
-                <i class="fa-brands fa-slack" style="color: #e01e5a;"></i>
-                Searching Our Own Slack
-                <span class="badge">New this week</span>
-            </h2>
-
-            <div class="split-view" style="align-items: start; gap: 22px;">
-                <div class="slack-container" style="margin: 0;">
-                    <div class="slack-header"><i class="fa-solid fa-hashtag"></i> web-team &nbsp;|&nbsp; <span>thread · illustration</span></div>
-                    <div class="slack-body">
-                        <div class="slack-msg user">
-                            <div class="slack-avatar user">S</div>
-                            <div class="slack-content">
-                                <div class="slack-author">Sam</div>
-                                <div class="slack-text prompt">@Hoo Helper what did we decide about the LibCal hours change?</div>
-                            </div>
-                        </div>
-                        <div class="slack-msg bot">
-                            <div class="slack-avatar bot"><i class="fa-solid fa-robot"></i></div>
-                            <div class="slack-content">
-                                <div class="slack-author">Hoo Helper <span class="slack-bot-badge">APP</span></div>
-                                <div class="slack-text response">
-                                    <div class="slack-section">
-                                        <ul class="slack-list">
-                                            <li>• <strong>Decision</strong> — Pat in #web-team (Oct 6): website hours come from LibCal only; the old hours page redirects. <span style="color: var(--accent-cyan);">View message</span></li>
-                                            <li>• <strong>Follow-up</strong> — Jordan in #web-team (Oct 7): redirect is live; branches enter their own holiday closures. <span style="color: var(--accent-cyan);">View message</span></li>
-                                        </ul>
-                                        <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;"><em>These are Slack discussions, not official policy.</em></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slack-msg user">
-                            <div class="slack-avatar user">S</div>
-                            <div class="slack-content">
-                                <div class="slack-author">Sam</div>
-                                <div class="slack-text prompt">did I say anything about it?</div>
-                                <div class="speak-note"><i class="fa-solid fa-magnifying-glass"></i> searches again, only Sam's messages</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="rule-list">
-                        <div class="rule"><span class="rule-yes">Public</span> Searches public channels only, never private channels or DMs</div>
-                        <div class="rule"><span class="rule-yes">Meaning</span> Ask it a question; Slack finds matches by meaning, not only keywords</div>
-                        <div class="rule"><span class="rule-yes">Who</span> Knows who's asking, so "my messages" and "Jordan's message" work</div>
-                        <div class="rule"><span class="rule-maybe">@mention</span> Slack hands Hoo Helper a search key when you @mention it; it reuses that key in the thread for a while, then asks for a fresh @mention</div>
-                    </div>
-                    <div class="gotcha-card cyan" style="margin-top: 14px;">
-                        <div class="gotcha-title"><i class="fa-solid fa-lightbulb"></i> Not everything should be MCP</div>
-                        <div class="gotcha-desc">Slack search lives inside Hoo Helper, not on the MCP gateway: the key Slack hands out belongs to <em>this</em> conversation, so only the bot answering it can use it.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== 16. KEEPING IT HONEST ==================== -->
-        <div id="keeping-honest" class="step" data-x="0" data-y="2850" data-z="0">
-            <h2>
-                <i class="fa-solid fa-shield-halved" style="color: var(--accent-emerald);"></i>
-                Keeping It Honest
-                <span class="badge">Trust, but verify</span>
-            </h2>
-
-            <div class="honest-grid">
-                <div class="honest-card">
-                    <i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-cyan);"></i>
-                    <strong>Look it up, don't remember it</strong>
-                    <span>Factual questions (hours, counts, holdings) must go through a tool. If the model tries to answer from memory, it's sent back.</span>
-                </div>
-                <div class="honest-card">
-                    <i class="fa-solid fa-link" style="color: var(--accent-violet);"></i>
-                    <strong>Links are checked</strong>
-                    <span>Every link in a reply must have come from a real tool result. Made-up links are removed.</span>
-                </div>
-                <div class="honest-card">
-                    <i class="fa-solid fa-vial-circle-check" style="color: var(--accent-emerald);"></i>
-                    <strong>Tested before every update</strong>
-                    <span>49 real past questions are replayed before each release. If answers break, the release stops.</span>
-                </div>
-                <div class="honest-card">
-                    <i class="fa-solid fa-clipboard-list" style="color: var(--accent-amber);"></i>
-                    <strong>Every conversation is reviewable</strong>
-                    <span>We log which tools were called and what came back, so a wrong answer can be traced to its cause and fixed.</span>
-                </div>
-            </div>
-
-            <div class="split-view" style="margin-top: 18px; gap: 18px; align-items: stretch;">
-                <div class="info-box" style="padding: 16px 20px; border-color: rgba(244,63,94,0.35);">
-                    <h3 style="font-size: 1.02rem; color: var(--accent-rose);"><i class="fa-solid fa-triangle-exclamation"></i> What it can't do (yet)</h3>
-                    <ul style="font-size: 0.88rem;">
-                        <li>Book rooms, place holds, or change anything — it only looks things up.</li>
-                        <li>See anything private: no patron records, no personal accounts, and in Slack only public channels.</li>
-                        <li>Be right every time. Double-check anything important.</li>
+            <div class="deck-chat__msg deck-chat__msg--bot">
+              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span> <span class="deck-chat__time">3:00 PM</span></p>
+                <ul class="deck-chat__sources" aria-label="Systems used">
+                  <li>LibCal: free rooms</li>
+                  <li>Digital collections: photos</li>
+                  <li>Walking directions</li>
+                </ul>
+                <div class="deck-room">
+                  <div>
+                    <h3>📅 Study room for 4: Shannon Library (Today 3:00–4:00 PM)</h3>
+                    <p>Available rooms (capacity 6): <strong>Room 318 L</strong>, <strong>Room 318 I</strong>, <strong>Room 318 D</strong>, <strong>Room 318 F</strong>. Book in LibCal: <a href="https://cal.lib.virginia.edu/space/1076" target="_blank" rel="noopener">cal.lib.virginia.edu (new tab)</a></p>
+                    <h3>🚶 Accessible directions: Central Grounds Garage → Shannon</h3>
+                    <p>Take the garage elevator to the 4th floor, walk toward Newcomb Hall, take the Newcomb elevator to the 3rd floor, and cross the courtyard shared with Special Collections. Shannon's entrance is straight ahead.</p>
+                  </div>
+                  <div>
+                    <h3>🖼️ Shannon (formerly Alderman) Library in our digital collections</h3>
+                    <ul class="deck-photos">
+                      <li><figure><img src="img/alderman_2162721.jpg" width="800" height="651" alt="Architect's pencil drawing of the Alderman Library addition: a tall, plain block of stacks beside the older wing, framed by pine trees" /><figcaption>uva-lib:2162721</figcaption></figure></li>
+                      <li><figure><img src="img/alderman_2162394.jpg" width="800" height="588" alt="Hand-tinted postcard of Alderman Library from across the lawn: a long colonnaded brick front, a person walking in the foreground" /><figcaption>uva-lib:2162394</figcaption></figure></li>
+                      <li><figure><img src="img/alderman_2162396.jpg" width="801" height="552" alt="Sepia photograph of Alderman Library's columned front on a winter day, bare trees and a curving stone path across the lawn" /><figcaption>uva-lib:2162396</figcaption></figure></li>
                     </ul>
+                  </div>
                 </div>
-                <div class="info-box" style="padding: 16px 20px; border-color: rgba(16,185,129,0.35);">
-                    <h3 style="font-size: 1.02rem; color: var(--accent-emerald);"><i class="fa-solid fa-arrows-rotate"></i> How it gets better</h3>
-                    <ul style="font-size: 0.88rem;">
-                        <li>A wrong answer usually means a tool needs fixing — and fixing the tool helps <em>every</em> assistant.</li>
-                        <li>Your odd questions this week become next week's test cases.</li>
-                    </ul>
-                </div>
+              </div>
             </div>
-        </div>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>One request touched LibCal rooms, digital-collection photos and walking directions.</li>
+              <li>Shannon used to be Alderman, so the historic photos are labelled Alderman. The knowledge base knew that.</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== MODEL CHOICE ==================== -->
-        <div id="model-choice" class="step" data-x="2100" data-y="2375" data-z="0">
-            <h2>
-                <i class="fa-solid fa-scale-balanced" style="color: var(--accent-amber);"></i>
-                Choosing Models: The Right Size for Each Job
-                <span class="badge">Quality · reasoning · price · speed</span>
-            </h2>
-
-            <div class="split-view" style="align-items: start; gap: 20px; grid-template-columns: 1.25fr 1fr;">
-                <table class="model-table">
-                    <thead><tr><th>Job</th><th>Model</th><th>Why</th></tr></thead>
-                    <tbody>
-                        <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
-                        <tr><td>Should I speak up in a group thread?</td><td><strong>Claude Haiku 5.5</strong></td><td>A one-word YES/NO: small, fast (~1 s), "thinking" turned off so it doesn't spend tokens</td></tr>
-                        <tr><td>Lay out the Slack reply</td><td><strong>No model</strong></td><td>A second model (Gemma) collapsed long answers; plain code does tables, charts and cards for free</td></tr>
-                        <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
-                    </tbody>
+        <!-- 14. Example: buses and gate counts -->
+        <section id="example-bus-excel" class="uvalib-slide--two-column deck-dense" data-x="2317" data-y="2850">
+          <p class="uvalib-slide__kicker">Built from real tool output, Oct 19</p>
+          <h2>Example: Live Buses and Gate Counts</h2>
+          <div class="deck-chat">
+            <p class="deck-chat__header">Direct message · Hoo Helper</p>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+              <div>
+                <p class="deck-chat__author">Staff member <span class="deck-chat__time">7:32 AM</span></p>
+                <p>I'm at Shannon, how do I get to Darden by bus?</p>
+              </div>
+            </div>
+            <div class="deck-chat__msg deck-chat__msg--bot">
+              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
+                <h3>🚌 Gold Line</h3>
+                <p>Board at <strong>Emmet St @ Central Grounds Garage</strong>, ride 11 stops (about 8 min) to <strong>Massie Rd @ Law School</strong>.</p>
+                <ul>
+                  <li>7:32 AM: arriving now · plenty of room</li>
+                  <li>7:36 AM: in 4 min · 11 of 50 riders</li>
+                  <li>7:49 AM: in 17 min · plenty of room</li>
+                </ul>
+                <p class="deck-chat__small">Live data from UTS · map: uva.transloc.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="deck-chat">
+            <p class="deck-chat__header"># assessment · Hoo Helper</p>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+              <div>
+                <p class="deck-chat__author">Staff member</p>
+                <p>@Hoo Helper Shannon entries by day last week, as a spreadsheet</p>
+              </div>
+            </div>
+            <div class="deck-chat__msg deck-chat__msg--bot">
+              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
+                <table class="deck-table">
+                  <caption class="visually-hidden">Shannon entries and exits by day, October 12 to 18</caption>
+                  <thead><tr><th scope="col">Day</th><th scope="col">Entries</th><th scope="col">Exits</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mon 10/12</td><td>4,389</td><td>3,775</td></tr>
+                    <tr><td>Tue 10/13</td><td>3,841</td><td>3,808</td></tr>
+                    <tr><td>Wed 10/14</td><td>3,681</td><td>3,480</td></tr>
+                    <tr><td>Thu 10/15</td><td>2,866</td><td>2,959</td></tr>
+                    <tr><td>Fri 10/16</td><td>2,328</td><td>2,295</td></tr>
+                    <tr><td>Sat 10/17</td><td>1,594</td><td>1,454</td></tr>
+                    <tr><td>Sun 10/18</td><td>2,752</td><td>2,255</td></tr>
+                  </tbody>
+                  <tfoot><tr><th scope="row">Total</th><td>21,451</td><td>20,026</td></tr></tfoot>
                 </table>
-
-                <div>
-                    <div class="token-stat">
-                        <div class="token-big">~16,000 → ~220</div>
-                        <div class="token-label">tokens in → out, per agent call (last 7 days)</div>
-                    </div>
-                    <p class="plain" style="margin: 10px 0 12px;">About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
-                    <div class="rule-list">
-                        <div class="rule"><span class="rule-yes">Lever</span> Tighter tool descriptions and a smaller menu per question</div>
-                        <div class="rule"><span class="rule-yes">Lever</span> Trim long tool results before the model reads them</div>
-                        <div class="rule"><span class="rule-maybe">Next</span> Run our 49 test questions on each candidate model and compare quality per dollar</div>
-                    </div>
-                </div>
+                <p class="deck-chat__file"><strong>traffic-by-day-shannon-2026-10-12-to-2026-10-18.xlsx</strong> Excel spreadsheet</p>
+              </div>
             </div>
-        </div>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Left: live UTS data with how crowded each bus is.</li>
+              <li>Right: a table in Slack, plus a real Excel file when you ask for a spreadsheet.</li>
+              <li>The numbers are this morning's real tool output (Oct 12–18).</li>
+            </ul>
+          </aside>
+        </section>
 
-        <!-- ==================== 17. WHAT'S NEXT ==================== -->
-        <div id="whats-next" class="step" data-x="1400" data-y="2850" data-z="0">
-            <h2>
-                <i class="fa-solid fa-rocket" style="color: var(--accent-violet);"></i>
-                Where This Could Go
-                <span class="badge">Ideas, not promises</span>
-            </h2>
+        <!-- 15. The live bus feed (embedded site) -->
+        <section id="live-buses" class="deck-embed" data-x="4634" data-y="2850">
+          <h2>The live feed behind the bus tools</h2>
+          <p>Read by the UVATransit server. <a href="https://uva.transloc.com" target="_blank" rel="noopener">Open the live bus map (new tab)</a></p>
+          <iframe src="https://uva.transloc.com/" title="UVA TransLoc live bus map" loading="lazy"></iframe>
+          <aside class="notes">
+            <p>0:30 (embedded site)</p>
+            <ul>
+              <li>This is the public feed the transit tools read. Just show it and move on.</li>
+            </ul>
+          </aside>
+        </section>
 
-            <div class="triple-view" style="margin-top: 6px;">
-                <div class="info-box" style="border-top: 3px solid var(--accent-cyan); padding: 20px;">
-                    <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-plug-circle-plus"></i> More assistants, same toolbox</h3>
-                    <ul style="font-size: 1rem;">
-                        <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
-                        <li>More sources: Confluence and Jira (designed; waiting on access).</li>
-                    </ul>
-                </div>
-                <div class="info-box" style="border-top: 3px solid var(--accent-amber); padding: 20px;">
-                    <h3 style="font-size: 1.1rem; color: var(--accent-amber);"><i class="fa-solid fa-window-maximize"></i> MCP Apps</h3>
-                    <ul style="font-size: 1rem;">
-                        <li>Pick a room on a floor plan, right in the chat.</li>
-                        <li>A live bus map or an interactive gate-count chart.</li>
-                    </ul>
-                </div>
-                <div class="info-box" style="border-top: 3px solid var(--accent-rose); padding: 20px;">
-                    <h3 style="font-size: 1.1rem; color: var(--accent-rose);"><i class="fa-solid fa-user-shield"></i> Acting on your behalf</h3>
-                    <ul style="font-size: 1rem;">
-                        <li>With NetBadge sign-in: book the room, place the hold, request the item.</li>
-                        <li>Needs careful policy and privacy work first.</li>
-                    </ul>
-                </div>
+        <!-- 16. Good manners in group threads -->
+        <section id="group-threads" class="uvalib-slide--two-column" data-x="6952" data-y="2850">
+          <p class="uvalib-slide__kicker">New this month</p>
+          <h2>Good Manners in Group Threads</h2>
+          <div class="deck-stack">
+            <p>Early on, Hoo Helper answered <em>every</em> message in a thread it had joined, even when two people were just talking to each other. Now:</p>
+            <ul class="deck-rules">
+              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when it's just you and Hoo Helper</li>
+              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when someone @mentions it or says "Hoo Helper…"</li>
+              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when the person it just answered follows up</li>
+              <li><strong class="deck-rule deck-rule--maybe">Asks itself</strong> otherwise: "Is this aimed at me, or an unanswered library question?" A small, fast model decides</li>
+              <li><strong class="deck-rule deck-rule--no">Stays quiet</strong> for chit-chat, thanks, and anything it's unsure about</li>
+            </ul>
+          </div>
+          <div class="deck-chat">
+            <p class="deck-chat__header"># events-team · thread · illustration</p>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">A</span>
+              <div><p class="deck-chat__author">Alex</p><p>@Hoo Helper is the Shannon Rotunda Room free Thursday afternoon?</p></div>
             </div>
-
-            <div class="gotcha-card cyan" style="margin-top: 22px;">
-                <div class="gotcha-title"><i class="fa-solid fa-comments"></i> We'd love your input</div>
-                <div class="gotcha-desc">Which questions do patrons ask you every day that a tool could answer? Which systems are missing from the toolbox?</div>
+            <div class="deck-chat__msg deck-chat__msg--bot">
+              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+              <div><p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p><p>It's open 1:00–5:00 PM Thursday…</p></div>
             </div>
-        </div>
-
-        <!-- ==================== 18. TRY IT + Q&A ==================== -->
-        <div id="try-it-qa" class="step" data-x="2800" data-y="2850" data-z="0">
-            <h2>
-                <i class="fa-solid fa-comments" style="color: var(--accent-cyan);"></i>
-                Your Turn: Try Hoo Helper This Week
-                <span class="badge">Questions?</span>
-            </h2>
-
-            <div class="split-view hoo-split">
-                <div>
-                    <h3 style="color: var(--accent-cyan); font-size: 0.98rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-brands fa-slack" style="color: #e01e5a;"></i> Questions to try (click to copy)
-                    </h3>
-
-                    <div class="hoo-queries-container">
-                        <div class="hoo-query-card" style="border-left: 3px solid #e01e5a;" data-query="@Hoo Helper what did we decide in Slack about the gate-count corrections?">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: #f472b6;"><i class="fa-brands fa-slack"></i> Our Slack history</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">Public channels</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper what did we decide in Slack about the gate-count corrections?</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                            <div class="hoo-query-followup"><i class="fa-solid fa-reply fa-rotate-180"></i> Then in the thread: <code>did I say anything about it?</code></div>
-                        </div>
-
-                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-amber);" data-query="@Hoo Helper is Clemons open late tonight?">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: var(--accent-amber);"><i class="fa-solid fa-clock"></i> Hours, then a follow-up</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">LibCal</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper is Clemons open late tonight?</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                            <div class="hoo-query-followup"><i class="fa-solid fa-reply fa-rotate-180"></i> Then in the thread: <code>what about Fine Arts this weekend?</code></div>
-                        </div>
-
-                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-emerald);" data-query="@Hoo Helper compare Shannon and Clemons gate counts by week this month, as a spreadsheet">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: var(--accent-emerald);"><i class="fa-solid fa-chart-column"></i> Gate counts &amp; Excel</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">Door counters</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper compare Shannon and Clemons gate counts by week this month, as a spreadsheet</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                        </div>
-
-                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-rose);" data-query="@Hoo Helper when's the next bus from the Law School to Shannon, and how full is it?">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: var(--accent-rose);"><i class="fa-solid fa-bus"></i> Buses</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">UTS live</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper when's the next bus from the Law School to Shannon, and how full is it?</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                        </div>
-
-                        <div class="hoo-query-card" style="border-left: 3px solid var(--accent-violet);" data-query="@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it">
-                            <div class="hoo-query-header">
-                                <span class="hoo-query-title" style="color: var(--accent-violet);"><i class="fa-solid fa-images"></i> Photos + catalog</span>
-                                <div class="hoo-query-tags"><span class="hoo-query-tag">Collections</span><span class="hoo-query-tag">Virgo</span></div>
-                            </div>
-                            <div class="hoo-query-text"><span>@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it</span><span class="copy-hint"><i class="fa-regular fa-copy"></i> Click to copy</span></div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="discussion-col">
-                    <div class="discussion-info-box" style="border-top: 3px solid var(--accent-rose);">
-                        <h3 style="color: var(--accent-rose); font-size: 0.98rem; margin-bottom: 8px;"><i class="fa-solid fa-bug"></i> Please try to break it</h3>
-                        <ul style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; padding-left: 16px; margin: 0;">
-                            <li style="margin-bottom: 6px;">Ask the questions patrons ask <em>you</em>.</li>
-                            <li style="margin-bottom: 6px;">Try follow-ups in the same thread.</li>
-                            <li style="margin-bottom: 6px;">Got a wrong answer? Reply in the thread saying so, or send me the link.</li>
-                            <li>End of the week: we review every conversation and turn the misses into fixes and tests.</li>
-                        </ul>
-                    </div>
-
-                    <div class="discussion-info-box" style="border-top: 3px solid var(--accent-cyan);">
-                        <h3 style="color: var(--accent-cyan); font-size: 0.98rem; margin-bottom: 8px;"><i class="fa-solid fa-circle-question"></i> To talk about</h3>
-                        <ul style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; padding-left: 16px; margin: 0;">
-                            <li style="margin-bottom: 6px;">Where would this help your work most?</li>
-                            <li style="margin-bottom: 6px;">What should an assistant <em>never</em> answer on our behalf?</li>
-                            <li>Which systems or data should join the toolbox next?</li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">B</span>
+              <div><p class="deck-chat__author">Blair</p><p>nice, want to grab it for the workshop?</p><p class="deck-chat__note">People talking to each other: stays quiet</p></div>
             </div>
-        </div>
-
-        <!-- ==================== 19. OVERVIEW ==================== -->
-        <div id="overview" class="step overview" data-x="2800" data-y="1425" data-z="4400" data-scale="5.2">
-            <div style="text-align: center; background: rgba(8, 12, 20, 0.94); padding: 40px; border-radius: 32px; border: 1px solid var(--border-highlight);">
-                <h1 style="font-size: 2.8rem;">Hoo Helper &amp; the Library's MCP Servers</h1>
-                <p class="lead" style="max-width: 820px; margin: 0 auto 24px;">
-                    MCP is an API for AI agents. Our toolbox gives any assistant real library data; Hoo Helper is how we test it.
-                </p>
-                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-                    <a href="#title" class="btn-link cyan" style="width: auto; padding: 10px 20px;"><i class="fa-solid fa-house"></i> Back to title</a>
-                    <a href="#ask-sandbox" class="btn-link rose" style="width: auto; padding: 10px 20px;"><i class="fa-solid fa-flask"></i> Live sandbox</a>
-                    <a href="#how-it-works" class="btn-link cyan" style="width: auto; padding: 10px 20px;"><i class="fa-solid fa-route"></i> How it works</a>
-                    <a href="#try-it-qa" class="btn-link cyan" style="width: auto; padding: 10px 20px;"><i class="fa-solid fa-comments"></i> Try it &amp; Q&amp;A</a>
-                </div>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">A</span>
+              <div><p class="deck-chat__author">Alex</p><p>yes! does it have a projector?</p><p class="deck-chat__note deck-chat__note--speak">Follow-up to its answer: replies</p></div>
             </div>
-        </div>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>The story: it used to answer every message in a thread, even when two people were just talking to each other. We fixed that this month.</li>
+              <li>Walk through the rules.</li>
+              <li>The "asks itself" rule uses a small, fast model. When unsure, it stays quiet.</li>
+              <li>The thread on the right is an illustration, not a real conversation.</li>
+            </ul>
+          </aside>
+        </section>
 
-    </div>
-
-    <!-- Navigation Control Overlay with Smart Auto-Pacer HUD -->
-    <div id="impress-nav">
-        <button id="navPrev" class="nav-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="nav-counter">
-            <span id="navCurrent">1</span> / <span id="navTotal">22</span>
-        </div>
-        <div class="nav-progress">
-            <div id="navProgressBar" class="nav-progress-bar"></div>
-        </div>
-        <button id="navNext" class="nav-btn" title="Next Slide (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
-        <button id="navOverview" class="nav-btn" title="Overview Map" style="margin-right: 6px;"><i class="fa-solid fa-expand"></i></button>
-
-        <div class="nav-divider"></div>
-
-        <div id="pacerWidget" class="pacer-widget">
-            <button id="pacerToggleBtn" class="pacer-btn" title="Toggle Auto-Pacer / Auto-Advance (Press 'P')">
-                <i class="fa-solid fa-play" id="pacerIcon"></i>
-                <span id="pacerBtnText">Auto Pacer</span>
-            </button>
-
-            <div id="pacerSlideTimer" class="pacer-slide-timer" title="Slide Timer: Full to Empty">
-                <div class="pacer-bar-track">
-                    <div id="pacerSlideBar" class="pacer-slide-bar"></div>
-                </div>
+        <!-- 17. Searching our own Slack -->
+        <section id="slack-search" class="uvalib-slide--two-column deck-dense" data-x="9269" data-y="2850">
+          <p class="uvalib-slide__kicker">New this week</p>
+          <h2>Searching Our Own Slack</h2>
+          <div class="deck-chat">
+            <p class="deck-chat__header"># web-team · thread · illustration</p>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">S</span>
+              <div><p class="deck-chat__author">Sam</p><p>@Hoo Helper what did we decide about the LibCal hours change?</p></div>
             </div>
-
-            <div id="pacerStatusPill" class="pacer-status-pill on-track" title="Presentation Pace Indicator">
-                <i class="fa-solid fa-gauge-high"></i> <span id="pacerStatusText">30m Pace</span>
+            <div class="deck-chat__msg deck-chat__msg--bot">
+              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
+                <ul>
+                  <li><strong>Decision</strong>: Pat in #web-team (Oct 6): website hours come from LibCal only; the old hours page redirects. <span class="deck-chat__link">View message</span></li>
+                  <li><strong>Follow-up</strong>: Jordan in #web-team (Oct 7): redirect is live; branches enter their own holiday closures. <span class="deck-chat__link">View message</span></li>
+                </ul>
+                <p class="deck-chat__small"><em>These are Slack discussions, not official policy.</em></p>
+              </div>
             </div>
+            <div class="deck-chat__msg">
+              <span class="deck-chat__avatar" aria-hidden="true">S</span>
+              <div><p class="deck-chat__author">Sam</p><p>did I say anything about it?</p><p class="deck-chat__note deck-chat__note--speak">Searches again, only Sam's messages</p></div>
+            </div>
+          </div>
+          <div class="deck-stack">
+            <ul class="deck-rules">
+              <li><strong class="deck-rule deck-rule--yes">Public</strong> Searches public channels only, never private channels or DMs</li>
+              <li><strong class="deck-rule deck-rule--yes">Meaning</strong> Ask it a question; Slack finds matches by meaning, not only keywords</li>
+              <li><strong class="deck-rule deck-rule--yes">Who</strong> Knows who's asking, so "my messages" and "Jordan's message" work</li>
+              <li><strong class="deck-rule deck-rule--maybe">@mention</strong> Slack hands Hoo Helper a search key when you @mention it; it reuses that key in the thread for a while, then asks for a fresh @mention</li>
+            </ul>
+            <div class="deck-callout">
+              <h3>Not everything should be MCP</h3>
+              <p>Slack search lives inside Hoo Helper, not on the MCP gateway: the key Slack hands out belongs to <em>this</em> conversation, so only the bot answering it can use it.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Ask it what was decided, and it finds the Slack messages, with channel, author and a link.</li>
+              <li>It searches by meaning, so phrase it as a question.</li>
+              <li>It knows who's asking, so "did I say anything about it?" searches only your messages.</li>
+              <li>Public channels only. Never private channels or DMs.</li>
+              <li>The @mention detail: Slack gives Hoo Helper a search key when you @mention it. It reuses that key in the thread for a while, then asks for a fresh @mention.</li>
+              <li>Teaching point: this one isn't an MCP server. The key belongs to <em>this</em> conversation, so only the bot answering it can use it. MCP fits shared tools; not everything is one.</li>
+              <li>The conversation on the slide is an illustration, not a real one.</li>
+              <li><em>Optional live demo:</em> "@Hoo Helper what did we decide in Slack about …?" on a topic you know was discussed.</li>
+            </ul>
+          </aside>
+        </section>
 
-            <select id="pacerDurationSelect" class="pacer-duration-select" title="Change Total Allotted Presentation Time">
-                <option value="1200">20 min</option>
-                <option value="1500">25 min</option>
-                <option value="1800" selected>30 min</option>
-                <option value="2100">35 min</option>
-                <option value="2400">40 min</option>
-            </select>
-        </div>
-    </div>
+        <!-- 18. Keeping it honest -->
+        <section id="keeping-honest" data-y="4275" data-x="0">
+          <p class="uvalib-slide__kicker">Trust, but verify</p>
+          <h2>Keeping It Honest</h2>
+          <div class="deck-grid deck-grid--4">
+            <div class="deck-card">
+              <h3>Look it up, don't remember it</h3>
+              <p>Factual questions (hours, counts, holdings) must go through a tool. If the model tries to answer from memory, it's sent back.</p>
+            </div>
+            <div class="deck-card">
+              <h3>Links are checked</h3>
+              <p>Every link in a reply must have come from a real tool result. Made-up links are removed.</p>
+            </div>
+            <div class="deck-card">
+              <h3>Tested before every update</h3>
+              <p>49 real past questions are replayed before each release. If answers break, the release stops.</p>
+            </div>
+            <div class="deck-card">
+              <h3>Every conversation is reviewable</h3>
+              <p>We log which tools were called and what came back, so a wrong answer can be traced to its cause and fixed.</p>
+            </div>
+          </div>
+          <div class="deck-grid deck-grid--2">
+            <div class="deck-callout">
+              <h3>What it can't do (yet)</h3>
+              <ul>
+                <li>Book rooms, place holds, or change anything: it only looks things up.</li>
+                <li>See anything private: no patron records, no personal accounts, and in Slack only public channels.</li>
+                <li>Be right every time. Double-check anything important.</li>
+              </ul>
+            </div>
+            <div class="deck-callout">
+              <h3>How it gets better</h3>
+              <ul>
+                <li>A wrong answer usually means a tool needs fixing, and fixing the tool helps <em>every</em> assistant.</li>
+                <li>Your odd questions this week become next week's test cases.</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            <p>2:00</p>
+            <ul>
+              <li>Four safeguards:
+                <ul>
+                  <li>look things up rather than remember them;</li>
+                  <li>check links;</li>
+                  <li>replay 49 real questions before each release;</li>
+                  <li>log every conversation so it can be reviewed.</li>
+                </ul>
+              </li>
+              <li>Limits: it's read-only, it sees nothing private (in Slack, only public channels), and it can be wrong.</li>
+              <li>Fixing a tool fixes it for every assistant, not just this bot.</li>
+            </ul>
+          </aside>
+        </section>
 
-    <!-- Scripts -->
-    <script src="js/impress.js"></script>
+        <!-- 19. Choosing models -->
+        <section id="model-choice" class="uvalib-slide--two-column deck-wide-left deck-dense" data-x="3476" data-y="3563">
+          <p class="uvalib-slide__kicker">Quality · reasoning · price · speed</p>
+          <h2>Choosing Models: The Right Size for Each Job</h2>
+          <table class="deck-table">
+            <caption class="visually-hidden">Which model does each job, and why</caption>
+            <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
+              <tr><td>Should I speak up in a group thread?</td><td><strong>Claude Haiku 5.5</strong></td><td>A one-word YES/NO: small, fast (~1 s), "thinking" turned off so it doesn't spend tokens</td></tr>
+              <tr><td>Lay out the Slack reply</td><td><strong>No model</strong></td><td>A second model (Gemma) collapsed long answers; plain code does tables, charts and cards for free</td></tr>
+              <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
+            </tbody>
+          </table>
+          <div class="deck-stack">
+            <p class="deck-stat"><span class="deck-num">~16,000 → ~220</span> tokens in → out, per agent call (last 7 days)</p>
+            <p>About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
+            <ul class="deck-rules">
+              <li><strong class="deck-rule deck-rule--yes">Lever</strong> Tighter tool descriptions and a smaller menu per question</li>
+              <li><strong class="deck-rule deck-rule--yes">Lever</strong> Trim long tool results before the model reads them</li>
+              <li><strong class="deck-rule deck-rule--maybe">Next</strong> Run our 49 test questions on each candidate model and compare quality per dollar</li>
+            </ul>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>No single model does everything. Each job gets the smallest one that does it well.</li>
+              <li>The agent: MiniMax M2.5. We started on Claude Sonnet; MiniMax does tool use and reasoning well at a far lower per-token price.</li>
+              <li>The "should I speak up?" check: Claude Haiku. One word, about a second, "thinking" switched off.</li>
+              <li>Formatting: no model at all. A second model kept collapsing long answers; code does it better and for free.</li>
+              <li>The surprising number: each agent call reads about 16,000 tokens and writes about 220. Nearly all the cost is reading the instructions and tool menu, so the savings are in sending less, not in shorter answers.</li>
+              <li>Next: run the 49 test questions on each candidate model and compare quality per dollar.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 20. Where this could go -->
+        <section id="whats-next" data-x="2317" data-y="4275">
+          <p class="uvalib-slide__kicker">Ideas, not promises</p>
+          <h2>Where This Could Go</h2>
+          <div class="deck-grid deck-grid--3">
+            <div class="deck-card">
+              <h3>More assistants, same toolbox</h3>
+              <ul>
+                <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
+                <li>More sources: Confluence and Jira (designed; waiting on access).</li>
+              </ul>
+            </div>
+            <div class="deck-card">
+              <h3>MCP Apps</h3>
+              <ul>
+                <li>Pick a room on a floor plan, right in the chat.</li>
+                <li>A live bus map or an interactive gate-count chart.</li>
+              </ul>
+            </div>
+            <div class="deck-card">
+              <h3>Acting on your behalf</h3>
+              <ul>
+                <li>With NetBadge sign-in: book the room, place the hold, request the item.</li>
+                <li>Needs careful policy and privacy work first.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="deck-callout">
+            <h3>We'd love your input</h3>
+            <p>Which questions do patrons ask you every day that a tool could answer? Which systems are missing from the toolbox?</p>
+          </div>
+          <aside class="notes">
+            <p>1:30</p>
+            <ul>
+              <li>Other assistants (Claude, ChatGPT, Copilot) can use the same servers.</li>
+              <li>Confluence and Jira: designed, waiting on access.</li>
+              <li>MCP Apps.</li>
+              <li>Acting on someone's behalf with NetBadge sign-in, which needs policy work first.</li>
+              <li>Invite answers to the two questions in the box.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 21. Your turn -->
+        <section id="try-it-qa" class="uvalib-slide--two-column deck-wide-left deck-dense" data-x="4634" data-y="4275">
+          <p class="uvalib-slide__kicker">Questions?</p>
+          <h2>Your Turn: Try Hoo Helper This Week</h2>
+          <div class="deck-stack">
+            <h3>Questions to try (click to copy)</h3>
+            <ul class="deck-queries">
+              <li>
+                <button type="button" class="deck-query" data-query="@Hoo Helper what did we decide in Slack about the gate-count corrections?"><span class="deck-query__title">Our Slack history · Public channels</span><span class="deck-query__text">@Hoo Helper what did we decide in Slack about the gate-count corrections?</span></button>
+                <p class="deck-query__followup">Then in the thread: <code>did I say anything about it?</code></p>
+              </li>
+              <li>
+                <button type="button" class="deck-query" data-query="@Hoo Helper is Clemons open late tonight?"><span class="deck-query__title">Hours, then a follow-up · LibCal</span><span class="deck-query__text">@Hoo Helper is Clemons open late tonight?</span></button>
+                <p class="deck-query__followup">Then in the thread: <code>what about Fine Arts this weekend?</code></p>
+              </li>
+              <li>
+                <button type="button" class="deck-query" data-query="@Hoo Helper compare Shannon and Clemons gate counts by week this month, as a spreadsheet"><span class="deck-query__title">Gate counts &amp; Excel · Door counters</span><span class="deck-query__text">@Hoo Helper compare Shannon and Clemons gate counts by week this month, as a spreadsheet</span></button>
+              </li>
+              <li>
+                <button type="button" class="deck-query" data-query="@Hoo Helper when's the next bus from the Law School to Shannon, and how full is it?"><span class="deck-query__title">Buses · UTS live</span><span class="deck-query__text">@Hoo Helper when's the next bus from the Law School to Shannon, and how full is it?</span></button>
+              </li>
+              <li>
+                <button type="button" class="deck-query" data-query="@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it"><span class="deck-query__title">Photos + catalog · Collections, Virgo</span><span class="deck-query__text">@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it</span></button>
+              </li>
+            </ul>
+            <p class="visually-hidden" role="status" id="copyStatus"></p>
+          </div>
+          <div class="deck-stack">
+            <div class="deck-callout">
+              <h3>Please try to break it</h3>
+              <ul>
+                <li>Ask the questions patrons ask <em>you</em>.</li>
+                <li>Try follow-ups in the same thread.</li>
+                <li>Got a wrong answer? Reply in the thread saying so, or send me the link.</li>
+                <li>End of the week: we review every conversation and turn the misses into fixes and tests.</li>
+              </ul>
+            </div>
+            <div class="deck-callout">
+              <h3>To talk about</h3>
+              <ul>
+                <li>Where would this help your work most?</li>
+                <li>What should an assistant <em>never</em> answer on our behalf?</li>
+                <li>Which systems or data should join the toolbox next?</li>
+              </ul>
+            </div>
+          </div>
+          <p class="uvalib-slide__footer">Jump back to: <a href="#title">Title</a> · <a href="#ask-sandbox">Live sandbox</a> · <a href="#how-it-works">How it works</a></p>
+          <aside class="notes">
+            <p>3:00+</p>
+            <ul>
+              <li>Click a card to copy a sample question.</li>
+              <li>Ask people to try to break it this week.</li>
+              <li>At the end of the week we review the traces and turn the misses into fixes and test cases.</li>
+            </ul>
+          </aside>
+        </section>
+
+      </uvalib-slides>
+    </main>
+
     <script src="js/recorded-responses.js"></script>
-    <script src="js/presentation.js"></script>
-</body>
+    <script src="js/deck.js"></script>
+  </body>
 </html>
