@@ -59,11 +59,13 @@
 - The biggest group is LibCal plus the door counters, because that's where most patron questions land.
 
 ## 8. Knowledge bases: searching by meaning (1:30)
-- Some tools search an index we built instead of asking a live system. About 3.2 million documents in four knowledge bases.
+- Some tools search an index we built instead of asking a live system. About 3.4 million documents in six knowledge bases.
 - "By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.
 - Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.
 - Images: 45,231 photos, searched by what's in the picture.
 - Catalog suggestions (2.95 M records) and author names (207 K) help with fuzzy "books like…" questions.
+- Courses: 5,656 course descriptions, re-indexed nightly, so a topic finds the right classes.
+- Archives: 154 K finding-aid records from four repositories; every hit is re-checked against the live, published record.
 - Stored cheaply in S3 Vectors; Amazon Bedrock does the search.
 
 ## 9. Try it: what the AI sees (2:30) *(live)*

@@ -295,10 +295,10 @@
 
         <!-- 8. Knowledge bases -->
         <section id="knowledge-bases" class="uvalib-slide--dense" data-x="1159" data-y="2138">
-          <p class="uvalib-slide__kicker">~3.2 million documents</p>
+          <p class="uvalib-slide__kicker">~3.4 million documents</p>
           <h2>Knowledge Bases: Searching by Meaning</h2>
           <p>Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
-          <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
+          <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
             <li class="uvalib-slide__card">
               <h3 class="uvalib-slide__stat"><strong>8,515</strong> Library website pages</h3>
               <p>9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</p>
@@ -315,16 +315,26 @@
               <h3 class="uvalib-slide__stat"><strong>207 K</strong> Author suggestions</h3>
               <p>Names from the catalog, so a half-remembered author still gets a match.</p>
             </li>
+            <li class="uvalib-slide__card">
+              <h3 class="uvalib-slide__stat"><strong>5,656</strong> UVA course descriptions</h3>
+              <p>The course catalog, re-indexed nightly, so "a class about climate policy" finds courses by topic.</p>
+            </li>
+            <li class="uvalib-slide__card">
+              <h3 class="uvalib-slide__stat"><strong>154 K</strong> Archival records</h3>
+              <p>Finding aids from Special Collections, Law, Health Sciences and Nursing history, for questions like "letters describing an epidemic". Every hit is re-checked live.</p>
+            </li>
           </ul>
-          <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website results are reordered by a reranking model (Amazon Rerank), and search can be limited to one site, e.g. just the Law guides.</p>
+          <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size); website results are reordered by Amazon Rerank.</p>
           <aside class="notes">
             <p>1:30</p>
             <ul>
-              <li>Some tools search an index we built instead of asking a live system. About 3.2 million documents in four knowledge bases.</li>
+              <li>Some tools search an index we built instead of asking a live system. About 3.4 million documents in six knowledge bases.</li>
               <li>"By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.</li>
               <li>Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.</li>
               <li>Images: 45,231 photos, searched by what's in the picture.</li>
               <li>Catalog suggestions (2.95 M records) and author names (207 K) help with fuzzy "books like…" questions.</li>
+              <li>Courses: 5,656 course descriptions, re-indexed nightly, so a topic finds the right classes.</li>
+              <li>Archives: 154 K finding-aid records from four repositories; every hit is re-checked against the live, published record.</li>
               <li>Stored cheaply in S3 Vectors; Amazon Bedrock does the search.</li>
             </ul>
           </aside>
