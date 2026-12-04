@@ -1,0 +1,4 @@
+# GitHub Pages: publish the deck only. SPEAKER-NOTES.md stays in the repo,
+# but a raw Markdown file can't carry a noindex tag, so it isn't served.
+exclude:
+  - SPEAKER-NOTES.md
