@@ -1,63 +1,18 @@
-/* deck.css: what is this deck's own. Everything else is slides.css (1.15.0):
-   cards, callouts, steps, labelled lists, chats, dense slides, nested margins
-   and uvalib-visually-hidden (base.css) came in with uvalib/reusable-web-library
-   #47 to #50. Sizes are in em of the slide (1em = 32px on the 1920×1080 stage);
-   colours come only from the --uvalib-slide-* variables, so the navy theme and
-   the reader view both work. */
+/* deck.css: only what is this deck's own. Every layout, the labels, the
+   numbers, the embeds and print come from slides.css 1.15.1 (with
+   uvalib-visually-hidden from base.css); uvalib/reusable-web-library #46 to
+   #61 moved the rest there. Sizes are in em of the slide (1em = 32px on the
+   1920×1080 stage); colours come only from the --uvalib-slide-* variables,
+   so the navy theme and the reader view both work. */
 
-/* ---------- title slide: the four topics as labels in a row (uvalib/reusable-web-library#60) ---------- */
-uvalib-slides > section ul.deck-topics {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.6em;
-  padding: 0;
-  list-style: none;
-}
-uvalib-slides > section .deck-topics > li {
-  font-size: 0.95em;
-}
-
-/* ---------- numbers: a count after a card heading, a big stat (slides 6, 7, 8, 19; uvalib/reusable-web-library#59) ---------- */
-.deck-count {
-  margin-inline-start: 0.3em;
-  padding: 0 0.35em;
-  border-radius: 0.3em;
-  background: var(--uvalib-slide-accent-text);
-  color: var(--uvalib-slide-bg);
-  font-variant-numeric: tabular-nums;
-}
-.deck-count--soon {
-  border: 0.06em dashed var(--uvalib-slide-accent-text);
+/* ---------- slide 6: a count for something not built yet ----------
+   uvalib-slide__count has no "not yet" look; this outlines it, dashed,
+   instead of filling it. */
+.uvalib-slide__count.deck-count--soon {
+  border-style: dashed;
   background: none;
   color: var(--uvalib-slide-accent-text);
   font-weight: 400;
-}
-uvalib-slides > section .deck-stat {
-  color: var(--uvalib-slide-accent-text);
-  font-size: 1.75em;
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-uvalib-slides > section p > .deck-stat {
-  display: block;
-  font-size: 1.6em;
-}
-
-/* ---------- slide 5: an exchange, not a sequence (uvalib/reusable-web-library#58) ----------
-   uvalib-slide__steps markup without the numbers, with two-way arrows,
-   centred, the middle box (MCP) outlined. */
-uvalib-slides > section .deck-pipeline > li {
-  text-align: center;
-}
-uvalib-slides > section .deck-pipeline > li::before {
-  content: none;
-}
-uvalib-slides > section .deck-pipeline > li:not(:last-child)::after {
-  content: '\2194' / '';
-}
-uvalib-slides > section .deck-pipeline__hub {
-  border-color: var(--uvalib-slide-accent);
 }
 
 /* ---------- slide 12 demo: the step being explained ---------- */
@@ -77,23 +32,13 @@ uvalib-slides > section .deck-flow > li.is-lit {
   border-color: var(--uvalib-slide-accent);
   color: var(--uvalib-slide-text);
 }
-uvalib-slides > section .deck-flow > li:has([aria-current='step']) {
-  box-shadow: inset 0 0.15em 0 var(--uvalib-slide-accent);
-}
 @media (prefers-reduced-motion: no-preference) {
   .deck-flow > li {
     transition: border-color 0.3s, color 0.3s;
   }
 }
 
-/* ---------- slide 13: the systems used (uvalib/reusable-web-library#60), and three photos ---------- */
-uvalib-slides > section ul.deck-sources {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.4em;
-  padding: 0;
-  list-style: none;
-}
+/* ---------- slide 13: three photos cropped to one shape ---------- */
 .deck-photos figure {
   display: flex;
   flex-direction: column;
@@ -266,19 +211,6 @@ uvalib-slides > section .deck-ask__result .deck-md-h {
 .deck-md-gap { block-size: 0.3em; }
 
 
-/* ---------- embedded sites (slides 10, 15; uvalib/reusable-web-library#61) ---------- */
-.deck-embed iframe {
-  flex: 1 1 auto;
-  inline-size: 100%;
-  min-block-size: 0;
-  border: 0.04em solid var(--uvalib-slide-rule);
-  background: #ffffff;
-}
-uvalib-slides > section.deck-embed h2 {
-  font-size: 1.6em;
-}
-
-
 /* ---------- copy cards (slide 21) ---------- */
 .deck-queries {
   font-size: 0.9em;
@@ -331,30 +263,6 @@ uvalib-slides > section .deck-query__followup {
 }
 #try-it-qa h3 {
   font-size: 1.1em;
-}
-
-/* ---------- waiting on library fixes: remove each when slides.css covers it ---------- */
-/* uvalib/reusable-web-library#54: a heading inside a chat message keeps the slide's h3 size (1.375em). */
-uvalib-slides > section .uvalib-slide__chat :is(h3, h4) {
-  font-size: 1em;
-}
-/* uvalib/reusable-web-library#53: --dense's gap replaces --two-column's 2em column gap. */
-uvalib-slides > section.uvalib-slide--two-column.uvalib-slide--dense {
-  column-gap: 2em;
-}
-/* uvalib/reusable-web-library#55: a table on a dense slide keeps full-size text and row padding. */
-uvalib-slides > section.uvalib-slide--dense table :is(td, th) {
-  padding-block: 0.15em;
-  font-size: 0.9em;
-}
-
-@media print {
-  /* uvalib/reusable-web-library#52: the element's print reset (background: none) is in
-     @layer uvalib, so slides.css's unlayered letterbox background wins and
-     the notes print dark on dark. */
-  uvalib-slides {
-    background: none;
-  }
 }
 
 /* ---------- reader view on a narrow screen: the demos' own grids reflow ---------- */

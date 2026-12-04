@@ -190,7 +190,7 @@
       var tools = byServer[s.prefix] || [];
       return (
         '<li class="uvalib-slide__card">' +
-        '<h3>' + escapeHtml(s.label) + ' <span class="deck-count">' + tools.length + '</span></h3>' +
+        '<h3>' + escapeHtml(s.label) + ' <span class="uvalib-slide__count">' + tools.length + '</span></h3>' +
         '<p>' + escapeHtml(s.source) + '</p>' +
         '<ul class="deck-toolbox__tools" role="list">' +
         tools.map(function (t) {
@@ -374,9 +374,9 @@
     function light(n) {
       steps.forEach(function (s, i) {
         s.classList.toggle('is-lit', i < n);
-        var b = s.querySelector('button');
-        if (i === n - 1) b.setAttribute('aria-current', 'step');
-        else b.removeAttribute('aria-current');
+        // slides.css draws a step with aria-current="step" like uvalib-slide__step--focus.
+        if (i === n - 1) s.setAttribute('aria-current', 'step');
+        else s.removeAttribute('aria-current');
       });
     }
 

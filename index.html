@@ -13,20 +13,20 @@
       if (location.hash.startsWith('#/')) history.replaceState(null, '', '#' + location.hash.slice(2));
     </script>
     <link rel="stylesheet" href="https://use.typekit.net/oym8nvz.css" />
-    <!-- @uvalib/web-components 1.15.0, from `npx @uvalib/web-components@1.15.0 sri 1.15.0 base.css slides.css uvalib-slides` -->
+    <!-- @uvalib/web-components 1.15.1, from `npx @uvalib/web-components@1.15.1 sri 1.15.1 base.css slides.css uvalib-slides` -->
     <script type="importmap">
     {
       "integrity": {
-        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/UvalibElement-pGONDAwB.js": "sha384-MNrbLDMY7QoUf6dJweVbnxeofL/BWp3TNRdx9DAHemXxxRX0CWCLjxnMzXX85hl/",
-        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/analytics-DTTihuBD.js": "sha384-rpsq+8GrZ6k/ZUid6gAJgw7cuusN6G1EzteRMmz3WzfX1lg+mG9IMOycydSEwW9v",
-        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/stage-CanUQL-0.js": "sha384-6/t3KbicTKnz88i/J5K1b4z94zu18Mv5hMUHzLQlc9D0VoSDPaBTgllDZj/SxMaS"
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/chunks/UvalibElement-pGONDAwB.js": "sha384-MNrbLDMY7QoUf6dJweVbnxeofL/BWp3TNRdx9DAHemXxxRX0CWCLjxnMzXX85hl/",
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/chunks/analytics-DTTihuBD.js": "sha384-rpsq+8GrZ6k/ZUid6gAJgw7cuusN6G1EzteRMmz3WzfX1lg+mG9IMOycydSEwW9v",
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/chunks/stage-CanUQL-0.js": "sha384-6/t3KbicTKnz88i/J5K1b4z94zu18Mv5hMUHzLQlc9D0VoSDPaBTgllDZj/SxMaS"
       }
     }
     </script>
-    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/base.css" integrity="sha384-GthebDwu4yncxji8QcDLHjX87JPR0wqT1oNaYvxFCaLB3ZBQQ//qJI00z/iEy/5C" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/slides.css" integrity="sha384-uGvBLY11S4yK73pQCHMbbkgN/l4wDBQVwxQJXw+/+YxmBgGvYR4yZ13v3wGy6j0b" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/base.css" integrity="sha384-GthebDwu4yncxji8QcDLHjX87JPR0wqT1oNaYvxFCaLB3ZBQQ//qJI00z/iEy/5C" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/slides.css" integrity="sha384-ZDVgp+tuNiXoxmWo9dZ1ck6JxCvxHFUOG1j6GWCwWXLdg8+xhzJE0+wqizsE0Q39" crossorigin="anonymous">
     <link rel="stylesheet" href="css/deck.css" />
-    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/uvalib-slides.js" integrity="sha384-IhVAiOv2RUggZODAbWLZSPv7+JgS+GsZeIijRimuhCCb4uTqD1dfUPNgmgUroBDx" crossorigin="anonymous"></script>
+    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/uvalib-slides.js" integrity="sha384-Br5cOkMCpohSHIV9n+ZE+xTitO+wJJ3QZrwB0TaJxOcBUnOqzYE45q2phqWNgJjA" crossorigin="anonymous"></script>
   </head>
   <body>
     <main>
@@ -37,11 +37,11 @@
           <p class="uvalib-slide__kicker">UVA Library staff presentation · October 2026</p>
           <h1>Hoo Helper &amp; the Library's MCP Servers</h1>
           <p class="uvalib-slide__lede">How an AI assistant in Slack gets <em>real</em> answers from library systems, and why the plumbing behind it matters more than the bot</p>
-          <ul class="deck-topics" role="list">
-            <li class="uvalib-slide__label">What MCP is</li>
-            <li class="uvalib-slide__label">The library's toolbox</li>
-            <li class="uvalib-slide__label">Meet Hoo Helper</li>
-            <li class="uvalib-slide__label">Try it live</li>
+          <ul class="uvalib-slide__labels" role="list">
+            <li><span class="uvalib-slide__label">What MCP is</span></li>
+            <li><span class="uvalib-slide__label">The library's toolbox</span></li>
+            <li><span class="uvalib-slide__label">Meet Hoo Helper</span></li>
+            <li><span class="uvalib-slide__label">Try it live</span></li>
           </ul>
           <p class="uvalib-slide__footer">Doug Chestnut · 30 minutes, questions welcome</p>
           <aside class="notes">
@@ -77,9 +77,8 @@
           <p class="uvalib-slide__kicker">Disclosure</p>
           <h2>How AI Was Used Here</h2>
           <p>Following UVA ITS guidance on generative AI: what helped build this talk and the software, and which models run when you ask Hoo Helper a question. <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&amp;sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" rel="noopener">UVA policy: Using AI at UVA (new tab)</a></p>
-          <!-- <div> cards, not <li>: lists inside an <li> card get hollow markers (uvalib/reusable-web-library#57). -->
-          <div class="uvalib-slide__grid uvalib-slide__grid--3">
-            <div class="uvalib-slide__card">
+          <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
+            <li class="uvalib-slide__card">
               <h3>1. These slides</h3>
               <ul>
                 <li><strong>Tools</strong>: Antigravity IDE, Gemini and Claude for the original deck; Claude Code for this staff version.</li>
@@ -87,8 +86,8 @@
                 <li><strong>Checked by</strong>: every statement reviewed and delivered by <strong>Doug Chestnut</strong>.</li>
               </ul>
               <p><span class="uvalib-slide__label">Assisted authoring</span></p>
-            </div>
-            <div class="uvalib-slide__card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>2. The software</h3>
               <ul>
                 <li><strong>Tools</strong>: AI coding assistants (Claude Code, GitHub Copilot, Antigravity).</li>
@@ -96,8 +95,8 @@
                 <li><strong>Checked by</strong>: design, security review, testing and deployment by Library developers.</li>
               </ul>
               <p><span class="uvalib-slide__label">Human-reviewed</span></p>
-            </div>
-            <div class="uvalib-slide__card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>3. When Hoo Helper answers</h3>
               <ul>
                 <li><strong>MiniMax M2.5</strong> reads your question, picks tools, writes the answer.</li>
@@ -105,8 +104,8 @@
                 <li>All run in the Library's AWS account (Amazon Bedrock); facts come from library systems, not the model's memory.</li>
               </ul>
               <p><span class="uvalib-slide__label">Grounded in library data</span></p>
-            </div>
-          </div>
+            </li>
+          </ul>
           <div class="uvalib-slide__callout">
             <p><strong>Responsibility stays with people:</strong> the presenter and development team are accountable for the content and code. No confidential or FERPA-protected records were given to AI tools.</p>
           </div>
@@ -186,13 +185,13 @@
           <p class="uvalib-slide__kicker">Model Context Protocol</p>
           <h2>What Is MCP?</h2>
           <p><strong>MCP is an API for AI agents.</strong> A shared, open standard for how an AI assistant discovers what a system can do, and then asks it to do it.</p>
-          <!-- An exchange, not a sequence: steps markup without numbers and with two-way arrows (deck.css). -->
-          <ol class="uvalib-slide__steps deck-pipeline" role="list">
+          <!-- An exchange, not a sequence: linked boxes, no numbers, two-way arrows. -->
+          <ul class="uvalib-slide__steps uvalib-slide__steps--flow" role="list">
             <li>
               <h3>AI assistants</h3>
               <p>Hoo Helper · Claude · ChatGPT · Copilot</p>
             </li>
-            <li class="deck-pipeline__hub">
+            <li class="uvalib-slide__step--focus">
               <h3>MCP</h3>
               <p>"What can you do?" → menu<br />"Do this one" → result</p>
             </li>
@@ -200,7 +199,7 @@
               <h3>Library systems</h3>
               <p>LibCal · Virgo · websites · counters · buses</p>
             </li>
-          </ol>
+          </ul>
           <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
             <li class="uvalib-slide__card">
               <h3>Like USB-C for AI</h3>
@@ -239,22 +238,22 @@
           <p>Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
           <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
             <li class="uvalib-slide__card">
-              <h3>Tools <span class="deck-count" data-live-count="tools">39</span></h3>
+              <h3>Tools <span class="uvalib-slide__count" data-live-count="tools">39</span></h3>
               <p>Actions and lookups the AI can call.</p>
               <p>"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</p>
             </li>
             <li class="uvalib-slide__card">
-              <h3>Resources <span class="deck-count" data-live-count="resources">1</span></h3>
+              <h3>Resources <span class="uvalib-slide__count" data-live-count="resources">1</span></h3>
               <p>Reference material the AI can read.</p>
               <p>The Central Grounds accessibility (ADA) map</p>
             </li>
             <li class="uvalib-slide__card">
-              <h3>Prompt templates <span class="deck-count" data-live-count="prompts">7</span></h3>
+              <h3>Prompt templates <span class="uvalib-slide__count" data-live-count="prompts">7</span></h3>
               <p>Recipes: our staff know-how, written down as steps.</p>
               <p>"To compare two libraries: check hours first, then traffic, then peaks…"</p>
             </li>
             <li class="uvalib-slide__card">
-              <h3>Apps <span class="deck-count deck-count--soon">next</span></h3>
+              <h3>Apps <span class="uvalib-slide__count deck-count--soon">next</span></h3>
               <p>Small interactive screens shown inside the chat.</p>
               <p>Ideas: a room picker on a floor plan, a live bus map, a gate-count chart you can explore</p>
             </li>
@@ -298,23 +297,19 @@
           <p>Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
           <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
             <li class="uvalib-slide__card">
-              <p class="deck-stat">8,515</p>
-              <h3>Library website pages</h3>
+              <h3 class="uvalib-slide__stat"><strong>8,515</strong> Library website pages</h3>
               <p>9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</p>
             </li>
             <li class="uvalib-slide__card">
-              <p class="deck-stat">45,231</p>
-              <h3>Digital images</h3>
+              <h3 class="uvalib-slide__stat"><strong>45,231</strong> Digital images</h3>
               <p>Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</p>
             </li>
             <li class="uvalib-slide__card">
-              <p class="deck-stat">2.95 M</p>
-              <h3>Catalog item suggestions</h3>
+              <h3 class="uvalib-slide__stat"><strong>2.95 M</strong> Catalog item suggestions</h3>
               <p>Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</p>
             </li>
             <li class="uvalib-slide__card">
-              <p class="deck-stat">207 K</p>
-              <h3>Author suggestions</h3>
+              <h3 class="uvalib-slide__stat"><strong>207 K</strong> Author suggestions</h3>
               <p>Names from the catalog, so a half-remembered author still gets a match.</p>
             </li>
           </ul>
@@ -372,9 +367,9 @@
         </section>
 
         <!-- 10. MCP without AI (embedded site) -->
-        <section id="not-just-ai" class="deck-embed" data-x="4634" data-y="1425">
+        <section id="not-just-ai" class="uvalib-slide--embed" data-x="4634" data-y="1425">
           <h2>MCP without AI: the occupancy site uses the same tools</h2>
-          <p>No AI in the loop. <a href="https://occupancy.library.virginia.edu" target="_blank" rel="noopener">Open the occupancy site (new tab)</a></p>
+          <p class="uvalib-slide__lede">No AI in the loop. <a href="https://occupancy.library.virginia.edu" target="_blank" rel="noopener">Open the occupancy site (new tab)</a></p>
           <iframe src="https://occupancy.library.virginia.edu" title="UVA Library occupancy site" loading="lazy"></iframe>
           <aside class="notes">
             <p>1:00 (embedded site)</p>
@@ -475,10 +470,10 @@
               <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
               <div>
                 <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span> <span class="uvalib-slide__chat-time">3:00 PM</span></p>
-                <ul class="deck-sources" role="list" aria-label="Systems used">
-                  <li class="uvalib-slide__label">LibCal: free rooms</li>
-                  <li class="uvalib-slide__label">Digital collections: photos</li>
-                  <li class="uvalib-slide__label">Walking directions</li>
+                <ul class="uvalib-slide__labels" role="list" aria-label="Systems used">
+                  <li><span class="uvalib-slide__label">LibCal: free rooms</span></li>
+                  <li><span class="uvalib-slide__label">Digital collections: photos</span></li>
+                  <li><span class="uvalib-slide__label">Walking directions</span></li>
                 </ul>
                 <div class="uvalib-slide__grid uvalib-slide__grid--2">
                   <div class="uvalib-slide__stack">
@@ -578,9 +573,9 @@
         </section>
 
         <!-- 15. The live bus feed (embedded site) -->
-        <section id="live-buses" class="deck-embed" data-x="4634" data-y="2850">
+        <section id="live-buses" class="uvalib-slide--embed" data-x="4634" data-y="2850">
           <h2>The live feed behind the bus tools</h2>
-          <p>Read by the UVATransit server. <a href="https://uva.transloc.com" target="_blank" rel="noopener">Open the live bus map (new tab)</a></p>
+          <p class="uvalib-slide__lede">Read by the UVATransit server. <a href="https://uva.transloc.com" target="_blank" rel="noopener">Open the live bus map (new tab)</a></p>
           <iframe src="https://uva.transloc.com/" title="UVA TransLoc live bus map" loading="lazy"></iframe>
           <aside class="notes">
             <p>0:30 (embedded site)</p>
@@ -768,8 +763,9 @@
         <section id="model-choice" class="uvalib-slide--two-column uvalib-slide--dense" data-x="3476" data-y="3563">
           <p class="uvalib-slide__kicker">Quality · reasoning · price · speed</p>
           <h2>Choosing Models: The Right Size for Each Job</h2>
+          <div class="uvalib-table-scroll" role="region" tabindex="0" aria-labelledby="model-choice-caption">
           <table>
-            <caption class="uvalib-visually-hidden">Which model does each job, and why</caption>
+            <caption id="model-choice-caption" class="uvalib-visually-hidden">Which model does each job, and why</caption>
             <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Why</th></tr></thead>
             <tbody>
               <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
@@ -778,8 +774,9 @@
               <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
             </tbody>
           </table>
+          </div>
           <div>
-            <p><span class="deck-stat">~16,000 → ~220</span> tokens in → out, per agent call (last 7 days)</p>
+            <p class="uvalib-slide__stat"><strong>~16,000 → ~220</strong> tokens in → out, per agent call (last 7 days)</p>
             <p>About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
             <ul class="uvalib-slide__rules" role="list">
               <li><strong class="uvalib-slide__label">Lever</strong> Tighter tool descriptions and a smaller menu per question</li>
@@ -804,30 +801,29 @@
         <section id="whats-next" data-x="2317" data-y="4275">
           <p class="uvalib-slide__kicker">Ideas, not promises</p>
           <h2>Where This Could Go</h2>
-          <!-- <div> cards, not <li>: lists inside an <li> card get hollow markers (uvalib/reusable-web-library#57). -->
-          <div class="uvalib-slide__grid uvalib-slide__grid--3">
-            <div class="uvalib-slide__card">
+          <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
+            <li class="uvalib-slide__card">
               <h3>More assistants, same toolbox</h3>
               <ul>
                 <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
                 <li>More sources: Confluence and Jira (designed; waiting on access).</li>
               </ul>
-            </div>
-            <div class="uvalib-slide__card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>MCP Apps</h3>
               <ul>
                 <li>Pick a room on a floor plan, right in the chat.</li>
                 <li>A live bus map or an interactive gate-count chart.</li>
               </ul>
-            </div>
-            <div class="uvalib-slide__card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Acting on your behalf</h3>
               <ul>
                 <li>With NetBadge sign-in: book the room, place the hold, request the item.</li>
                 <li>Needs careful policy and privacy work first.</li>
               </ul>
-            </div>
-          </div>
+            </li>
+          </ul>
           <div class="uvalib-slide__callout">
             <h3>We'd love your input</h3>
             <p>Which questions do patrons ask you every day that a tool could answer? Which systems are missing from the toolbox?</p>
