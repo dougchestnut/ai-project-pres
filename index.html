@@ -13,25 +13,35 @@
       if (location.hash.startsWith('#/')) history.replaceState(null, '', '#' + location.hash.slice(2));
     </script>
     <link rel="stylesheet" href="https://use.typekit.net/oym8nvz.css" />
-    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/base.css" />
-    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/slides.css" />
+    <!-- @uvalib/web-components 1.15.0, from `npx @uvalib/web-components@1.15.0 sri 1.15.0 base.css slides.css uvalib-slides` -->
+    <script type="importmap">
+    {
+      "integrity": {
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/UvalibElement-pGONDAwB.js": "sha384-MNrbLDMY7QoUf6dJweVbnxeofL/BWp3TNRdx9DAHemXxxRX0CWCLjxnMzXX85hl/",
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/analytics-DTTihuBD.js": "sha384-rpsq+8GrZ6k/ZUid6gAJgw7cuusN6G1EzteRMmz3WzfX1lg+mG9IMOycydSEwW9v",
+        "https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/chunks/stage-CanUQL-0.js": "sha384-6/t3KbicTKnz88i/J5K1b4z94zu18Mv5hMUHzLQlc9D0VoSDPaBTgllDZj/SxMaS"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/base.css" integrity="sha384-GthebDwu4yncxji8QcDLHjX87JPR0wqT1oNaYvxFCaLB3ZBQQ//qJI00z/iEy/5C" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/slides.css" integrity="sha384-uGvBLY11S4yK73pQCHMbbkgN/l4wDBQVwxQJXw+/+YxmBgGvYR4yZ13v3wGy6j0b" crossorigin="anonymous">
     <link rel="stylesheet" href="css/deck.css" />
-    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.14.0/uvalib-slides.js"></script>
+    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.0/uvalib-slides.js" integrity="sha384-IhVAiOv2RUggZODAbWLZSPv7+JgS+GsZeIijRimuhCCb4uTqD1dfUPNgmgUroBDx" crossorigin="anonymous"></script>
   </head>
   <body>
     <main>
       <uvalib-slides theme="navy" effects="stage" pacer="30m">
 
         <!-- 1. Title -->
-        <section id="title" class="uvalib-slide--title" data-x="0" data-y="0">
+        <section id="title" class="uvalib-slide--title">
           <p class="uvalib-slide__kicker">UVA Library staff presentation · October 2026</p>
           <h1>Hoo Helper &amp; the Library's MCP Servers</h1>
           <p class="uvalib-slide__lede">How an AI assistant in Slack gets <em>real</em> answers from library systems, and why the plumbing behind it matters more than the bot</p>
-          <ul class="deck-topics">
-            <li>What MCP is</li>
-            <li>The library's toolbox</li>
-            <li>Meet Hoo Helper</li>
-            <li>Try it live</li>
+          <ul class="deck-topics" role="list">
+            <li class="uvalib-slide__label">What MCP is</li>
+            <li class="uvalib-slide__label">The library's toolbox</li>
+            <li class="uvalib-slide__label">Meet Hoo Helper</li>
+            <li class="uvalib-slide__label">Try it live</li>
           </ul>
           <p class="uvalib-slide__footer">Doug Chestnut · 30 minutes, questions welcome</p>
           <aside class="notes">
@@ -63,40 +73,42 @@
         </section>
 
         <!-- 2. AI disclosure -->
-        <section id="ai-disclosure" class="deck-dense" data-x="2317" data-y="0">
+        <section id="ai-disclosure" class="uvalib-slide--dense" data-x="2317">
           <p class="uvalib-slide__kicker">Disclosure</p>
           <h2>How AI Was Used Here</h2>
-          <p class="deck-lead">Following UVA ITS guidance on generative AI: what helped build this talk and the software, and which models run when you ask Hoo Helper a question. <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&amp;sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" rel="noopener">UVA policy: Using AI at UVA (new tab)</a></p>
-          <div class="deck-grid deck-grid--3">
-            <div class="deck-card">
+          <p>Following UVA ITS guidance on generative AI: what helped build this talk and the software, and which models run when you ask Hoo Helper a question. <a href="https://virginia.service-now.com/its/?id=itsweb_kb_article&amp;sys_id=8a0050d847fac610bb2b9c7b116d4317" target="_blank" rel="noopener">UVA policy: Using AI at UVA (new tab)</a></p>
+          <div class="uvalib-slide__grid uvalib-slide__grid--3">
+            <div class="uvalib-slide__card">
               <h3>1. These slides</h3>
               <ul>
                 <li><strong>Tools</strong>: Antigravity IDE, Gemini and Claude for the original deck; Claude Code for this staff version.</li>
                 <li><strong>Help with</strong>: slide structure, layout, and the interactive demos.</li>
                 <li><strong>Checked by</strong>: every statement reviewed and delivered by <strong>Doug Chestnut</strong>.</li>
               </ul>
-              <p class="deck-tag">Assisted authoring</p>
+              <p><span class="uvalib-slide__label">Assisted authoring</span></p>
             </div>
-            <div class="deck-card">
+            <div class="uvalib-slide__card">
               <h3>2. The software</h3>
               <ul>
                 <li><strong>Tools</strong>: AI coding assistants (Claude Code, GitHub Copilot, Antigravity).</li>
                 <li><strong>Help with</strong>: drafting code, tests, and documentation.</li>
                 <li><strong>Checked by</strong>: design, security review, testing and deployment by Library developers.</li>
               </ul>
-              <p class="deck-tag">Human-reviewed</p>
+              <p><span class="uvalib-slide__label">Human-reviewed</span></p>
             </div>
-            <div class="deck-card">
+            <div class="uvalib-slide__card">
               <h3>3. When Hoo Helper answers</h3>
               <ul>
                 <li><strong>MiniMax M2.5</strong> reads your question, picks tools, writes the answer.</li>
                 <li><strong>Claude Haiku</strong> decides whether to speak up in group threads; <strong>Gemma</strong> lays out Slack cards.</li>
                 <li>All run in the Library's AWS account (Amazon Bedrock); facts come from library systems, not the model's memory.</li>
               </ul>
-              <p class="deck-tag">Grounded in library data</p>
+              <p><span class="uvalib-slide__label">Grounded in library data</span></p>
             </div>
           </div>
-          <p class="deck-foot"><strong>Responsibility stays with people:</strong> the presenter and development team are accountable for the content and code. No confidential or FERPA-protected records were given to AI tools.</p>
+          <div class="uvalib-slide__callout">
+            <p><strong>Responsibility stays with people:</strong> the presenter and development team are accountable for the content and code. No confidential or FERPA-protected records were given to AI tools.</p>
+          </div>
           <aside class="notes">
             <p>0:45</p>
             <ul>
@@ -110,7 +122,7 @@
         <section id="how-it-started" data-x="3476" data-y="-1425">
           <p class="uvalib-slide__kicker">One question, then another</p>
           <h2>How This Started</h2>
-          <ol class="deck-story">
+          <ol class="uvalib-slide__steps" role="list">
             <li>
               <h3>"Can AI agents use our catalog?"</h3>
               <p>Mike asked me to look into making Virgo usable by AI agents.</p>
@@ -128,7 +140,7 @@
               <p>Hours, rooms, gate counts, events, buses… other library services were just as useful to an agent.</p>
             </li>
           </ol>
-          <div class="deck-callout">
+          <div class="uvalib-slide__callout">
             <h3>And here we are</h3>
             <p>Four MCP servers with about 40 tools, plus Slack search built into Hoo Helper. Each new tool started as a question someone asked.</p>
           </div>
@@ -145,20 +157,20 @@
         </section>
 
         <!-- 4. One question, six systems -->
-        <section id="the-question" data-x="4634" data-y="0">
+        <section id="the-question" data-x="4634">
           <p class="uvalib-slide__kicker">Why this matters</p>
           <h2>One Question, Six Systems</h2>
-          <blockquote class="deck-quote"><p>"I'm at Darden. Is there a room for 4 near Shannon at 3, how do I get there by bus, and how busy does Shannon get on Mondays?"</p></blockquote>
+          <blockquote><p>"I'm at Darden. Is there a room for 4 near Shannon at 3, how do I get there by bus, and how busy does Shannon get on Mondays?"</p></blockquote>
           <p>Answering that today means visiting a handful of separate systems, each with its own screens, logins and quirks:</p>
-          <ul class="deck-grid deck-grid--6 deck-systems">
-            <li><strong>LibCal</strong> hours, rooms, equipment, events</li>
-            <li><strong>Virgo</strong> the catalog</li>
-            <li><strong>Library websites</strong> policies, guides, FAQs</li>
-            <li><strong>Digital collections</strong> historic photos</li>
-            <li><strong>Door counters</strong> gate counts by hour</li>
-            <li><strong>UTS buses</strong> live arrivals &amp; crowding</li>
+          <ul class="uvalib-slide__grid uvalib-slide__grid--6" role="list">
+            <li class="uvalib-slide__card"><h3>LibCal</h3><p>hours, rooms, equipment, events</p></li>
+            <li class="uvalib-slide__card"><h3>Virgo</h3><p>the catalog</p></li>
+            <li class="uvalib-slide__card"><h3>Library websites</h3><p>policies, guides, FAQs</p></li>
+            <li class="uvalib-slide__card"><h3>Digital collections</h3><p>historic photos</p></li>
+            <li class="uvalib-slide__card"><h3>Door counters</h3><p>gate counts by hour</p></li>
+            <li class="uvalib-slide__card"><h3>UTS buses</h3><p>live arrivals &amp; crowding</p></li>
           </ul>
-          <p class="deck-foot">The goal: let an assistant use all of them <em>for</em> you, and give back real data, not a confident guess.</p>
+          <p>The goal: let an assistant use all of them <em>for</em> you, and give back real data, not a confident guess.</p>
           <aside class="notes">
             <p>1:00</p>
             <ul>
@@ -169,11 +181,12 @@
         </section>
 
         <!-- 5. What is MCP? -->
-        <section id="what-is-mcp" data-x="6952" data-y="0">
+        <section id="what-is-mcp" data-x="6952">
           <p class="uvalib-slide__kicker">Model Context Protocol</p>
           <h2>What Is MCP?</h2>
-          <p class="deck-lead"><strong>MCP is an API for AI agents.</strong> A shared, open standard for how an AI assistant discovers what a system can do, and then asks it to do it.</p>
-          <ol class="deck-pipeline">
+          <p><strong>MCP is an API for AI agents.</strong> A shared, open standard for how an AI assistant discovers what a system can do, and then asks it to do it.</p>
+          <!-- An exchange, not a sequence: steps markup without numbers and with two-way arrows (deck.css). -->
+          <ol class="uvalib-slide__steps deck-pipeline" role="list">
             <li>
               <h3>AI assistants</h3>
               <p>Hoo Helper · Claude · ChatGPT · Copilot</p>
@@ -187,20 +200,20 @@
               <p>LibCal · Virgo · websites · counters · buses</p>
             </li>
           </ol>
-          <div class="deck-grid deck-grid--3">
-            <div class="deck-card">
+          <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
+            <li class="uvalib-slide__card">
               <h3>Like USB-C for AI</h3>
               <p>Build the connection once, and any assistant that speaks MCP can plug in, not just ours.</p>
-            </div>
-            <div class="deck-card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>It describes itself</h3>
               <p>The server hands the AI a menu in plain words: "this looks up hours for a library on a date." The AI reads it and decides.</p>
-            </div>
-            <div class="deck-card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>We stay in control</h3>
               <p>The AI never touches our databases directly. It can only ask for what the menu offers, and our code does the work.</p>
-            </div>
-          </div>
+            </li>
+          </ul>
           <aside class="notes">
             <p>2:00</p>
             <ul>
@@ -219,33 +232,33 @@
         </section>
 
         <!-- 6. What an MCP server offers -->
-        <section id="mcp-provides" data-x="9269" data-y="0">
-          <p class="uvalib-slide__kicker">Live counts <span class="deck-live" data-live-status aria-live="polite"><span>checking gateway…</span></span></p>
+        <section id="mcp-provides" data-x="9269">
+          <p class="uvalib-slide__kicker">Live counts <span class="uvalib-slide__label" data-live-status aria-live="polite">checking gateway…</span></p>
           <h2>What an MCP Server Offers</h2>
-          <p class="deck-lead">Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
-          <div class="deck-grid deck-grid--4">
-            <div class="deck-card">
+          <p>Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
+          <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
+            <li class="uvalib-slide__card">
               <h3>Tools <span class="deck-count" data-live-count="tools">39</span></h3>
               <p>Actions and lookups the AI can call.</p>
-              <p class="deck-eg">"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</p>
-            </div>
-            <div class="deck-card">
+              <p>"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</p>
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Resources <span class="deck-count" data-live-count="resources">1</span></h3>
               <p>Reference material the AI can read.</p>
-              <p class="deck-eg">The Central Grounds accessibility (ADA) map</p>
-            </div>
-            <div class="deck-card">
+              <p>The Central Grounds accessibility (ADA) map</p>
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Prompt templates <span class="deck-count" data-live-count="prompts">7</span></h3>
               <p>Recipes: our staff know-how, written down as steps.</p>
-              <p class="deck-eg">"To compare two libraries: check hours first, then traffic, then peaks…"</p>
-            </div>
-            <div class="deck-card">
+              <p>"To compare two libraries: check hours first, then traffic, then peaks…"</p>
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Apps <span class="deck-count deck-count--soon">next</span></h3>
               <p>Small interactive screens shown inside the chat.</p>
-              <p class="deck-eg">Ideas: a room picker on a floor plan, a live bus map, a gate-count chart you can explore</p>
-            </div>
-          </div>
-          <p class="deck-foot">Tools do the heavy lifting today. Templates and resources make answers more consistent. Apps are where this is heading.</p>
+              <p>Ideas: a room picker on a floor plan, a live bus map, a gate-count chart you can explore</p>
+            </li>
+          </ul>
+          <p>Tools do the heavy lifting today. Templates and resources make answers more consistent. Apps are where this is heading.</p>
           <aside class="notes">
             <p>2:00</p>
             <ul>
@@ -259,14 +272,14 @@
         </section>
 
         <!-- 7. The toolbox -->
-        <section id="toolbox" class="deck-dense" data-y="1425" data-x="0">
+        <section id="toolbox" class="uvalib-slide--dense" data-y="1425">
           <p class="uvalib-slide__kicker">4 servers · 1 front door</p>
           <h2>The Library's Toolbox</h2>
-          <p class="deck-lead">Four small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
-          <div class="deck-grid deck-grid--4 deck-toolbox" id="toolboxGroups">
+          <p>Four small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
+          <ul class="uvalib-slide__grid deck-toolbox" id="toolboxGroups" role="list">
             <!-- filled by js/deck.js from the live tool list, or the recorded one -->
-          </div>
-          <p class="deck-foot" id="toolboxFoot">Tool names shown are exactly what the AI sees.</p>
+          </ul>
+          <p class="uvalib-slide__footer" id="toolboxFoot">Tool names shown are exactly what the AI sees.</p>
           <aside class="notes">
             <p>1:30</p>
             <ul>
@@ -278,33 +291,33 @@
         </section>
 
         <!-- 8. Knowledge bases -->
-        <section id="knowledge-bases" class="deck-dense" data-x="1159" data-y="2138">
+        <section id="knowledge-bases" class="uvalib-slide--dense" data-x="1159" data-y="2138">
           <p class="uvalib-slide__kicker">~3.2 million documents</p>
           <h2>Knowledge Bases: Searching by Meaning</h2>
-          <p class="deck-lead">Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
-          <div class="deck-grid deck-grid--4">
-            <div class="deck-card">
-              <p class="deck-num">8,515</p>
+          <p>Some tools don't ask a live system; they search an index we built. Every page, photo and record is turned into numbers that capture its <em>meaning</em>, so "dogs" finds photos of dogs even when the catalog record never says "dog".</p>
+          <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
+            <li class="uvalib-slide__card">
+              <p class="deck-stat">8,515</p>
               <h3>Library website pages</h3>
               <p>9 sites: library.virginia.edu, research guides, FAQ (Answers), Law, Health Sciences and Darden guides, Scholars' Lab, Small Special Collections blog, Board of Visitors minutes. Re-crawled regularly (last: Oct 19).</p>
-            </div>
-            <div class="deck-card">
-              <p class="deck-num">45,231</p>
+            </li>
+            <li class="uvalib-slide__card">
+              <p class="deck-stat">45,231</p>
               <h3>Digital images</h3>
               <p>Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</p>
-            </div>
-            <div class="deck-card">
-              <p class="deck-num">2.95 M</p>
+            </li>
+            <li class="uvalib-slide__card">
+              <p class="deck-stat">2.95 M</p>
               <h3>Catalog item suggestions</h3>
               <p>Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</p>
-            </div>
-            <div class="deck-card">
-              <p class="deck-num">207 K</p>
+            </li>
+            <li class="uvalib-slide__card">
+              <p class="deck-stat">207 K</p>
               <h3>Author suggestions</h3>
               <p>Names from the catalog, so a half-remembered author still gets a match.</p>
-            </div>
-          </div>
-          <p class="deck-foot">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.</p>
+            </li>
+          </ul>
+          <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.</p>
           <aside class="notes">
             <p>1:30</p>
             <ul>
@@ -372,12 +385,12 @@
         </section>
 
         <!-- 11. Meet Hoo Helper -->
-        <section id="meet-hoo-helper" class="uvalib-slide--two-column" data-x="6952" data-y="1425">
+        <section id="meet-hoo-helper" class="uvalib-slide--two-column uvalib-slide--dense" data-x="6952" data-y="1425">
           <p class="uvalib-slide__kicker">A test drive for the toolbox</p>
           <h2>Meet Hoo Helper</h2>
-          <div class="deck-stack">
+          <div>
             <p>An assistant in the Library's Slack that answers questions using the MCP toolbox. It exists mostly to <strong>put the servers through their paces</strong> with real questions from real people.</p>
-            <div class="deck-card">
+            <div class="uvalib-slide__card">
               <h3>How to talk to it</h3>
               <ul>
                 <li><strong>@Hoo Helper</strong> in any channel it's in, or send it a direct message.</li>
@@ -387,18 +400,18 @@
             </div>
           </div>
           <div>
-            <h3 class="visually-hidden">What it can answer</h3>
-            <ul class="deck-grid deck-grid--2 deck-can">
-              <li>Hours &amp; closures</li>
-              <li>Free rooms &amp; equipment</li>
-              <li>Events &amp; workshops</li>
-              <li>Catalog: where is it, is it in?</li>
-              <li>Policies &amp; how-tos from our sites</li>
-              <li>Historic photos</li>
-              <li>Gate counts, charts, Excel</li>
-              <li>Buses &amp; walking directions</li>
-              <li>Our Slack history (public channels)</li>
-              <li>Knows who's asking</li>
+            <h3 class="uvalib-visually-hidden">What it can answer</h3>
+            <ul class="uvalib-slide__grid uvalib-slide__grid--2" role="list">
+              <li class="uvalib-slide__callout">Hours &amp; closures</li>
+              <li class="uvalib-slide__callout">Free rooms &amp; equipment</li>
+              <li class="uvalib-slide__callout">Events &amp; workshops</li>
+              <li class="uvalib-slide__callout">Catalog: where is it, is it in?</li>
+              <li class="uvalib-slide__callout">Policies &amp; how-tos from our sites</li>
+              <li class="uvalib-slide__callout">Historic photos</li>
+              <li class="uvalib-slide__callout">Gate counts, charts, Excel</li>
+              <li class="uvalib-slide__callout">Buses &amp; walking directions</li>
+              <li class="uvalib-slide__callout">Our Slack history (public channels)</li>
+              <li class="uvalib-slide__callout">Knows who's asking</li>
             </ul>
           </div>
           <aside class="notes">
@@ -417,18 +430,19 @@
         </section>
 
         <!-- 12. What happens when you ask -->
-        <section id="how-it-works" data-x="9269" data-y="1425">
+        <section id="how-it-works" class="uvalib-slide--dense" data-x="9269" data-y="1425">
           <p class="uvalib-slide__kicker">Behind the scenes</p>
           <h2>What Happens When You Ask</h2>
-          <ol class="deck-flow" id="howFlow">
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">You ask</span><span class="deck-flow__desc">Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</span></button></li>
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It reads the menu</span><span class="deck-flow__desc">The AI model gets your question plus the toolbox menu from the gateway.</span></button></li>
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It picks tools</span><span class="deck-flow__desc">"I need hours for Shannon, then free rooms at 3 PM, then a bus trip." Often several, one after another.</span></button></li>
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">Servers fetch facts</span><span class="deck-flow__desc">Our MCP servers call LibCal, Virgo, the counters, the bus feed, and send back plain text.</span></button></li>
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">It writes the answer</span><span class="deck-flow__desc">The model writes from those results. If it skipped a lookup for a factual question, it's sent back to check.</span></button></li>
-            <li><button type="button" class="deck-flow__step"><span class="deck-flow__title">Slack reply</span><span class="deck-flow__desc">Tables, charts, photo carousels, an Excel file when you ask, with links checked against the real results.</span></button></li>
+          <!-- Demo: js/deck.js lights the steps one by one; a step's button stops it there. -->
+          <ol class="uvalib-slide__steps uvalib-slide__grid--3 deck-flow" id="howFlow" role="list">
+            <li><h3><button type="button">You ask</button></h3><p>Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</p></li>
+            <li><h3><button type="button">It reads the menu</button></h3><p>The AI model gets your question plus the toolbox menu from the gateway.</p></li>
+            <li><h3><button type="button">It picks tools</button></h3><p>"I need hours for Shannon, then free rooms at 3 PM, then a bus trip." Often several, one after another.</p></li>
+            <li><h3><button type="button">Servers fetch facts</button></h3><p>Our MCP servers call LibCal, Virgo, the counters, the bus feed, and send back plain text.</p></li>
+            <li><h3><button type="button">It writes the answer</button></h3><p>The model writes from those results. If it skipped a lookup for a factual question, it's sent back to check.</p></li>
+            <li><h3><button type="button">Slack reply</button></h3><p>Tables, charts, photo carousels, an Excel file when you ask, with links checked against the real results.</p></li>
           </ol>
-          <div class="deck-callout">
+          <div class="uvalib-slide__callout">
             <h3>The key idea</h3>
             <p>The AI is the <strong>switchboard operator</strong>, not the encyclopedia. It decides <em>who to call</em>; the facts come from library systems.</p>
           </div>
@@ -444,40 +458,40 @@
         </section>
 
         <!-- 13. Example: three systems, one answer -->
-        <section id="example-room" class="deck-dense" data-y="2850" data-x="0">
+        <section id="example-room" class="uvalib-slide--dense" data-y="2850">
           <p class="uvalib-slide__kicker">Real conversation</p>
           <h2>Example: Three Systems, One Answer</h2>
-          <div class="deck-chat">
-            <p class="deck-chat__header"># library-assistant · Hoo Helper</p>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+          <div class="uvalib-slide__chat">
+            <p class="uvalib-slide__chat-header"># library-assistant · Hoo Helper</p>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">U</span>
               <div>
-                <p class="deck-chat__author">Staff member <span class="deck-chat__time">3:00 PM</span></p>
+                <p class="uvalib-slide__chat-author">Staff member <span class="uvalib-slide__chat-time">3:00 PM</span></p>
                 <p>find a space for 4 today at 3pm for an hour in or near shannon and get me some pictures of the building, along with some accessible directions from the central car park</p>
               </div>
             </div>
-            <div class="deck-chat__msg deck-chat__msg--bot">
-              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+            <div class="uvalib-slide__chat-msg uvalib-slide__chat-msg--bot">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
               <div>
-                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span> <span class="deck-chat__time">3:00 PM</span></p>
-                <ul class="deck-chat__sources" aria-label="Systems used">
-                  <li>LibCal: free rooms</li>
-                  <li>Digital collections: photos</li>
-                  <li>Walking directions</li>
+                <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span> <span class="uvalib-slide__chat-time">3:00 PM</span></p>
+                <ul class="deck-sources" role="list" aria-label="Systems used">
+                  <li class="uvalib-slide__label">LibCal: free rooms</li>
+                  <li class="uvalib-slide__label">Digital collections: photos</li>
+                  <li class="uvalib-slide__label">Walking directions</li>
                 </ul>
-                <div class="deck-room">
-                  <div>
+                <div class="uvalib-slide__grid uvalib-slide__grid--2">
+                  <div class="uvalib-slide__stack">
                     <h3>📅 Study room for 4: Shannon Library (Today 3:00–4:00 PM)</h3>
                     <p>Available rooms (capacity 6): <strong>Room 318 L</strong>, <strong>Room 318 I</strong>, <strong>Room 318 D</strong>, <strong>Room 318 F</strong>. Book in LibCal: <a href="https://cal.lib.virginia.edu/space/1076" target="_blank" rel="noopener">cal.lib.virginia.edu (new tab)</a></p>
                     <h3>🚶 Accessible directions: Central Grounds Garage → Shannon</h3>
                     <p>Take the garage elevator to the 4th floor, walk toward Newcomb Hall, take the Newcomb elevator to the 3rd floor, and cross the courtyard shared with Special Collections. Shannon's entrance is straight ahead.</p>
                   </div>
-                  <div>
+                  <div class="uvalib-slide__stack">
                     <h3>🖼️ Shannon (formerly Alderman) Library in our digital collections</h3>
-                    <ul class="deck-photos">
-                      <li><figure><img src="img/alderman_2162721.jpg" width="800" height="651" alt="Architect's pencil drawing of the Alderman Library addition: a tall, plain block of stacks beside the older wing, framed by pine trees" /><figcaption>uva-lib:2162721</figcaption></figure></li>
-                      <li><figure><img src="img/alderman_2162394.jpg" width="800" height="588" alt="Hand-tinted postcard of Alderman Library from across the lawn: a long colonnaded brick front, a person walking in the foreground" /><figcaption>uva-lib:2162394</figcaption></figure></li>
-                      <li><figure><img src="img/alderman_2162396.jpg" width="801" height="552" alt="Sepia photograph of Alderman Library's columned front on a winter day, bare trees and a curving stone path across the lawn" /><figcaption>uva-lib:2162396</figcaption></figure></li>
+                    <ul class="uvalib-slide__grid uvalib-slide__grid--3 deck-photos" role="list">
+                      <li><figure><img src="img/alderman_2162721.jpg" width="800" height="651" alt="Architect's pencil drawing of the Alderman Library addition: a tall, plain block of stacks beside the older wing, framed by pine trees" /><figcaption class="uvalib-slide__credit">uva-lib:2162721</figcaption></figure></li>
+                      <li><figure><img src="img/alderman_2162394.jpg" width="800" height="588" alt="Hand-tinted postcard of Alderman Library from across the lawn: a long colonnaded brick front, a person walking in the foreground" /><figcaption class="uvalib-slide__credit">uva-lib:2162394</figcaption></figure></li>
+                      <li><figure><img src="img/alderman_2162396.jpg" width="801" height="552" alt="Sepia photograph of Alderman Library's columned front on a winter day, bare trees and a curving stone path across the lawn" /><figcaption class="uvalib-slide__credit">uva-lib:2162396</figcaption></figure></li>
                     </ul>
                   </div>
                 </div>
@@ -494,22 +508,22 @@
         </section>
 
         <!-- 14. Example: buses and gate counts -->
-        <section id="example-bus-excel" class="uvalib-slide--two-column deck-dense" data-x="2317" data-y="2850">
+        <section id="example-bus-excel" class="uvalib-slide--two-column uvalib-slide--dense" data-x="2317" data-y="2850">
           <p class="uvalib-slide__kicker">Built from real tool output, Oct 19</p>
           <h2>Example: Live Buses and Gate Counts</h2>
-          <div class="deck-chat">
-            <p class="deck-chat__header">Direct message · Hoo Helper</p>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+          <div class="uvalib-slide__chat">
+            <p class="uvalib-slide__chat-header">Direct message · Hoo Helper</p>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">U</span>
               <div>
-                <p class="deck-chat__author">Staff member <span class="deck-chat__time">7:32 AM</span></p>
+                <p class="uvalib-slide__chat-author">Staff member <span class="uvalib-slide__chat-time">7:32 AM</span></p>
                 <p>I'm at Shannon, how do I get to Darden by bus?</p>
               </div>
             </div>
-            <div class="deck-chat__msg deck-chat__msg--bot">
-              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+            <div class="uvalib-slide__chat-msg uvalib-slide__chat-msg--bot">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
               <div>
-                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
+                <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span></p>
                 <h3>🚌 Gold Line</h3>
                 <p>Board at <strong>Emmet St @ Central Grounds Garage</strong>, ride 11 stops (about 8 min) to <strong>Massie Rd @ Law School</strong>.</p>
                 <ul>
@@ -517,25 +531,25 @@
                   <li>7:36 AM: in 4 min · 11 of 50 riders</li>
                   <li>7:49 AM: in 17 min · plenty of room</li>
                 </ul>
-                <p class="deck-chat__small">Live data from UTS · map: uva.transloc.com</p>
+                <p class="uvalib-slide__credit">Live data from UTS · map: uva.transloc.com</p>
               </div>
             </div>
           </div>
-          <div class="deck-chat">
-            <p class="deck-chat__header"># assessment · Hoo Helper</p>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">U</span>
+          <div class="uvalib-slide__chat">
+            <p class="uvalib-slide__chat-header"># assessment · Hoo Helper</p>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">U</span>
               <div>
-                <p class="deck-chat__author">Staff member</p>
+                <p class="uvalib-slide__chat-author">Staff member</p>
                 <p>@Hoo Helper Shannon entries by day last week, as a spreadsheet</p>
               </div>
             </div>
-            <div class="deck-chat__msg deck-chat__msg--bot">
-              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+            <div class="uvalib-slide__chat-msg uvalib-slide__chat-msg--bot">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
               <div>
-                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
-                <table class="deck-table">
-                  <caption class="visually-hidden">Shannon entries and exits by day, October 12 to 18</caption>
+                <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span></p>
+                <table>
+                  <caption class="uvalib-visually-hidden">Shannon entries and exits by day, October 12 to 18</caption>
                   <thead><tr><th scope="col">Day</th><th scope="col">Entries</th><th scope="col">Exits</th></tr></thead>
                   <tbody>
                     <tr><td>Mon 10/12</td><td>4,389</td><td>3,775</td></tr>
@@ -548,7 +562,7 @@
                   </tbody>
                   <tfoot><tr><th scope="row">Total</th><td>21,451</td><td>20,026</td></tr></tfoot>
                 </table>
-                <p class="deck-chat__file"><strong>traffic-by-day-shannon-2026-10-12-to-2026-10-18.xlsx</strong> Excel spreadsheet</p>
+                <p class="uvalib-slide__credit"><strong>traffic-by-day-shannon-2026-10-12-to-2026-10-18.xlsx</strong> Excel spreadsheet</p>
               </div>
             </div>
           </div>
@@ -579,33 +593,47 @@
         <section id="group-threads" class="uvalib-slide--two-column" data-x="6952" data-y="2850">
           <p class="uvalib-slide__kicker">New this month</p>
           <h2>Good Manners in Group Threads</h2>
-          <div class="deck-stack">
+          <div>
             <p>Early on, Hoo Helper answered <em>every</em> message in a thread it had joined, even when two people were just talking to each other. Now:</p>
-            <ul class="deck-rules">
-              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when it's just you and Hoo Helper</li>
-              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when someone @mentions it or says "Hoo Helper…"</li>
-              <li><strong class="deck-rule deck-rule--yes">Replies</strong> when the person it just answered follows up</li>
-              <li><strong class="deck-rule deck-rule--maybe">Asks itself</strong> otherwise: "Is this aimed at me, or an unanswered library question?" A small, fast model decides</li>
-              <li><strong class="deck-rule deck-rule--no">Stays quiet</strong> for chit-chat, thanks, and anything it's unsure about</li>
+            <ul class="uvalib-slide__rules" role="list">
+              <li><strong class="uvalib-slide__label">Replies</strong> when it's just you and Hoo Helper</li>
+              <li><strong class="uvalib-slide__label">Replies</strong> when someone @mentions it or says "Hoo Helper…"</li>
+              <li><strong class="uvalib-slide__label">Replies</strong> when the person it just answered follows up</li>
+              <li><strong class="uvalib-slide__label">Asks itself</strong> otherwise: "Is this aimed at me, or an unanswered library question?" A small, fast model decides</li>
+              <li><strong class="uvalib-slide__label">Stays quiet</strong> for chit-chat, thanks, and anything it's unsure about</li>
             </ul>
           </div>
-          <div class="deck-chat">
-            <p class="deck-chat__header"># events-team · thread · illustration</p>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">A</span>
-              <div><p class="deck-chat__author">Alex</p><p>@Hoo Helper is the Shannon Rotunda Room free Thursday afternoon?</p></div>
+          <div class="uvalib-slide__chat">
+            <p class="uvalib-slide__chat-header"># events-team · thread · illustration</p>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">A</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Alex</p>
+                <p>@Hoo Helper is the Shannon Rotunda Room free Thursday afternoon?</p>
+              </div>
             </div>
-            <div class="deck-chat__msg deck-chat__msg--bot">
-              <span class="deck-chat__avatar" aria-hidden="true">H</span>
-              <div><p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p><p>It's open 1:00–5:00 PM Thursday…</p></div>
+            <div class="uvalib-slide__chat-msg uvalib-slide__chat-msg--bot">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span></p>
+                <p>It's open 1:00–5:00 PM Thursday…</p>
+              </div>
             </div>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">B</span>
-              <div><p class="deck-chat__author">Blair</p><p>nice, want to grab it for the workshop?</p><p class="deck-chat__note">People talking to each other: stays quiet</p></div>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">B</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Blair</p>
+                <p>nice, want to grab it for the workshop?</p>
+                <p class="uvalib-slide__chat-note">People talking to each other: stays quiet</p>
+              </div>
             </div>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">A</span>
-              <div><p class="deck-chat__author">Alex</p><p>yes! does it have a projector?</p><p class="deck-chat__note deck-chat__note--speak">Follow-up to its answer: replies</p></div>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">A</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Alex</p>
+                <p>yes! does it have a projector?</p>
+                <p class="uvalib-slide__chat-note">Follow-up to its answer: replies</p>
+              </div>
             </div>
           </div>
           <aside class="notes">
@@ -620,39 +648,46 @@
         </section>
 
         <!-- 17. Searching our own Slack -->
-        <section id="slack-search" class="uvalib-slide--two-column deck-dense" data-x="9269" data-y="2850">
+        <section id="slack-search" class="uvalib-slide--two-column uvalib-slide--dense" data-x="9269" data-y="2850">
           <p class="uvalib-slide__kicker">New this week</p>
           <h2>Searching Our Own Slack</h2>
-          <div class="deck-chat">
-            <p class="deck-chat__header"># web-team · thread · illustration</p>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">S</span>
-              <div><p class="deck-chat__author">Sam</p><p>@Hoo Helper what did we decide about the LibCal hours change?</p></div>
-            </div>
-            <div class="deck-chat__msg deck-chat__msg--bot">
-              <span class="deck-chat__avatar" aria-hidden="true">H</span>
+          <div class="uvalib-slide__chat">
+            <p class="uvalib-slide__chat-header"># web-team · thread · illustration</p>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">S</span>
               <div>
-                <p class="deck-chat__author">Hoo Helper <span class="deck-chat__app">APP</span></p>
-                <ul>
-                  <li><strong>Decision</strong>: Pat in #web-team (Oct 6): website hours come from LibCal only; the old hours page redirects. <span class="deck-chat__link">View message</span></li>
-                  <li><strong>Follow-up</strong>: Jordan in #web-team (Oct 7): redirect is live; branches enter their own holiday closures. <span class="deck-chat__link">View message</span></li>
-                </ul>
-                <p class="deck-chat__small"><em>These are Slack discussions, not official policy.</em></p>
+                <p class="uvalib-slide__chat-author">Sam</p>
+                <p>@Hoo Helper what did we decide about the LibCal hours change?</p>
               </div>
             </div>
-            <div class="deck-chat__msg">
-              <span class="deck-chat__avatar" aria-hidden="true">S</span>
-              <div><p class="deck-chat__author">Sam</p><p>did I say anything about it?</p><p class="deck-chat__note deck-chat__note--speak">Searches again, only Sam's messages</p></div>
+            <div class="uvalib-slide__chat-msg uvalib-slide__chat-msg--bot">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">H</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Hoo Helper <span class="uvalib-slide__chat-badge">APP</span></p>
+                <ul>
+                  <li><strong>Decision</strong>: Pat in #web-team (Oct 6): website hours come from LibCal only; the old hours page redirects. (View message)</li>
+                  <li><strong>Follow-up</strong>: Jordan in #web-team (Oct 7): redirect is live; branches enter their own holiday closures. (View message)</li>
+                </ul>
+                <p class="uvalib-slide__credit"><em>These are Slack discussions, not official policy.</em></p>
+              </div>
+            </div>
+            <div class="uvalib-slide__chat-msg">
+              <span class="uvalib-slide__chat-avatar" aria-hidden="true">S</span>
+              <div>
+                <p class="uvalib-slide__chat-author">Sam</p>
+                <p>did I say anything about it?</p>
+                <p class="uvalib-slide__chat-note">Searches again, only Sam's messages</p>
+              </div>
             </div>
           </div>
-          <div class="deck-stack">
-            <ul class="deck-rules">
-              <li><strong class="deck-rule deck-rule--yes">Public</strong> Searches public channels only, never private channels or DMs</li>
-              <li><strong class="deck-rule deck-rule--yes">Meaning</strong> Ask it a question; Slack finds matches by meaning, not only keywords</li>
-              <li><strong class="deck-rule deck-rule--yes">Who</strong> Knows who's asking, so "my messages" and "Jordan's message" work</li>
-              <li><strong class="deck-rule deck-rule--maybe">@mention</strong> Slack hands Hoo Helper a search key when you @mention it; it reuses that key in the thread for a while, then asks for a fresh @mention</li>
+          <div>
+            <ul class="uvalib-slide__rules" role="list">
+              <li><strong class="uvalib-slide__label">Public</strong> Searches public channels only, never private channels or DMs</li>
+              <li><strong class="uvalib-slide__label">Meaning</strong> Ask it a question; Slack finds matches by meaning, not only keywords</li>
+              <li><strong class="uvalib-slide__label">Who</strong> Knows who's asking, so "my messages" and "Jordan's message" work</li>
+              <li><strong class="uvalib-slide__label">@mention</strong> Slack hands Hoo Helper a search key when you @mention it; it reuses that key in the thread for a while, then asks for a fresh @mention</li>
             </ul>
-            <div class="deck-callout">
+            <div class="uvalib-slide__callout">
               <h3>Not everything should be MCP</h3>
               <p>Slack search lives inside Hoo Helper, not on the MCP gateway: the key Slack hands out belongs to <em>this</em> conversation, so only the bot answering it can use it.</p>
             </div>
@@ -673,29 +708,29 @@
         </section>
 
         <!-- 18. Keeping it honest -->
-        <section id="keeping-honest" data-y="4275" data-x="0">
+        <section id="keeping-honest" class="uvalib-slide--dense" data-y="4275">
           <p class="uvalib-slide__kicker">Trust, but verify</p>
           <h2>Keeping It Honest</h2>
-          <div class="deck-grid deck-grid--4">
-            <div class="deck-card">
+          <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
+            <li class="uvalib-slide__card">
               <h3>Look it up, don't remember it</h3>
               <p>Factual questions (hours, counts, holdings) must go through a tool. If the model tries to answer from memory, it's sent back.</p>
-            </div>
-            <div class="deck-card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Links are checked</h3>
               <p>Every link in a reply must have come from a real tool result. Made-up links are removed.</p>
-            </div>
-            <div class="deck-card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Tested before every update</h3>
               <p>49 real past questions are replayed before each release. If answers break, the release stops.</p>
-            </div>
-            <div class="deck-card">
+            </li>
+            <li class="uvalib-slide__card">
               <h3>Every conversation is reviewable</h3>
               <p>We log which tools were called and what came back, so a wrong answer can be traced to its cause and fixed.</p>
-            </div>
-          </div>
-          <div class="deck-grid deck-grid--2">
-            <div class="deck-callout">
+            </li>
+          </ul>
+          <div class="uvalib-slide__grid uvalib-slide__grid--2">
+            <div class="uvalib-slide__callout">
               <h3>What it can't do (yet)</h3>
               <ul>
                 <li>Book rooms, place holds, or change anything: it only looks things up.</li>
@@ -703,7 +738,7 @@
                 <li>Be right every time. Double-check anything important.</li>
               </ul>
             </div>
-            <div class="deck-callout">
+            <div class="uvalib-slide__callout">
               <h3>How it gets better</h3>
               <ul>
                 <li>A wrong answer usually means a tool needs fixing, and fixing the tool helps <em>every</em> assistant.</li>
@@ -729,11 +764,11 @@
         </section>
 
         <!-- 19. Choosing models -->
-        <section id="model-choice" class="uvalib-slide--two-column deck-wide-left deck-dense" data-x="3476" data-y="3563">
+        <section id="model-choice" class="uvalib-slide--two-column uvalib-slide--dense" data-x="3476" data-y="3563">
           <p class="uvalib-slide__kicker">Quality · reasoning · price · speed</p>
           <h2>Choosing Models: The Right Size for Each Job</h2>
-          <table class="deck-table">
-            <caption class="visually-hidden">Which model does each job, and why</caption>
+          <table>
+            <caption class="uvalib-visually-hidden">Which model does each job, and why</caption>
             <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Why</th></tr></thead>
             <tbody>
               <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
@@ -742,13 +777,13 @@
               <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
             </tbody>
           </table>
-          <div class="deck-stack">
-            <p class="deck-stat"><span class="deck-num">~16,000 → ~220</span> tokens in → out, per agent call (last 7 days)</p>
+          <div>
+            <p><span class="deck-stat">~16,000 → ~220</span> tokens in → out, per agent call (last 7 days)</p>
             <p>About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
-            <ul class="deck-rules">
-              <li><strong class="deck-rule deck-rule--yes">Lever</strong> Tighter tool descriptions and a smaller menu per question</li>
-              <li><strong class="deck-rule deck-rule--yes">Lever</strong> Trim long tool results before the model reads them</li>
-              <li><strong class="deck-rule deck-rule--maybe">Next</strong> Run our 49 test questions on each candidate model and compare quality per dollar</li>
+            <ul class="uvalib-slide__rules" role="list">
+              <li><strong class="uvalib-slide__label">Lever</strong> Tighter tool descriptions and a smaller menu per question</li>
+              <li><strong class="uvalib-slide__label">Lever</strong> Trim long tool results before the model reads them</li>
+              <li><strong class="uvalib-slide__label">Next</strong> Run our 49 test questions on each candidate model and compare quality per dollar</li>
             </ul>
           </div>
           <aside class="notes">
@@ -768,22 +803,22 @@
         <section id="whats-next" data-x="2317" data-y="4275">
           <p class="uvalib-slide__kicker">Ideas, not promises</p>
           <h2>Where This Could Go</h2>
-          <div class="deck-grid deck-grid--3">
-            <div class="deck-card">
+          <div class="uvalib-slide__grid uvalib-slide__grid--3">
+            <div class="uvalib-slide__card">
               <h3>More assistants, same toolbox</h3>
               <ul>
                 <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
                 <li>More sources: Confluence and Jira (designed; waiting on access).</li>
               </ul>
             </div>
-            <div class="deck-card">
+            <div class="uvalib-slide__card">
               <h3>MCP Apps</h3>
               <ul>
                 <li>Pick a room on a floor plan, right in the chat.</li>
                 <li>A live bus map or an interactive gate-count chart.</li>
               </ul>
             </div>
-            <div class="deck-card">
+            <div class="uvalib-slide__card">
               <h3>Acting on your behalf</h3>
               <ul>
                 <li>With NetBadge sign-in: book the room, place the hold, request the item.</li>
@@ -791,7 +826,7 @@
               </ul>
             </div>
           </div>
-          <div class="deck-callout">
+          <div class="uvalib-slide__callout">
             <h3>We'd love your input</h3>
             <p>Which questions do patrons ask you every day that a tool could answer? Which systems are missing from the toolbox?</p>
           </div>
@@ -808,10 +843,10 @@
         </section>
 
         <!-- 21. Your turn -->
-        <section id="try-it-qa" class="uvalib-slide--two-column deck-wide-left deck-dense" data-x="4634" data-y="4275">
+        <section id="try-it-qa" class="uvalib-slide--two-column uvalib-slide--dense" data-x="4634" data-y="4275">
           <p class="uvalib-slide__kicker">Questions?</p>
           <h2>Your Turn: Try Hoo Helper This Week</h2>
-          <div class="deck-stack">
+          <div>
             <h3>Questions to try (click to copy)</h3>
             <ul class="deck-queries">
               <li>
@@ -832,10 +867,10 @@
                 <button type="button" class="deck-query" data-query="@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it"><span class="deck-query__title">Photos + catalog · Collections, Virgo</span><span class="deck-query__text">@Hoo Helper find historic photos of the Rotunda fire, and any books we have about it</span></button>
               </li>
             </ul>
-            <p class="visually-hidden" role="status" id="copyStatus"></p>
+            <p class="uvalib-visually-hidden" role="status" id="copyStatus"></p>
           </div>
-          <div class="deck-stack">
-            <div class="deck-callout">
+          <div>
+            <div class="uvalib-slide__callout">
               <h3>Please try to break it</h3>
               <ul>
                 <li>Ask the questions patrons ask <em>you</em>.</li>
@@ -844,7 +879,7 @@
                 <li>End of the week: we review every conversation and turn the misses into fixes and tests.</li>
               </ul>
             </div>
-            <div class="deck-callout">
+            <div class="uvalib-slide__callout">
               <h3>To talk about</h3>
               <ul>
                 <li>Where would this help your work most?</li>

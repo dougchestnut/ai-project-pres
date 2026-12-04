@@ -189,14 +189,14 @@
     grid.innerHTML = TOOLBOX_SERVERS.map(function (s) {
       var tools = byServer[s.prefix] || [];
       return (
-        '<div class="deck-card">' +
+        '<li class="uvalib-slide__card">' +
         '<h3>' + escapeHtml(s.label) + ' <span class="deck-count">' + tools.length + '</span></h3>' +
-        '<p class="deck-eg">' + escapeHtml(s.source) + '</p>' +
-        '<ul class="deck-toolbox__tools">' +
+        '<p>' + escapeHtml(s.source) + '</p>' +
+        '<ul class="deck-toolbox__tools" role="list">' +
         tools.map(function (t) {
           return '<li><code>' + escapeHtml(t) + '</code></li>';
         }).join('') +
-        '</ul></div>'
+        '</ul></li>'
       );
     }).join('');
     var foot = document.getElementById('toolboxFoot');
@@ -212,15 +212,14 @@
     var badge = document.querySelector('[data-live-status]');
     var loading = false;
 
+    var live = false;
     function setBadge(ok, text) {
-      if (!badge) return;
-      badge.classList.toggle('is-ok', ok);
-      badge.classList.toggle('is-offline', !ok);
-      badge.querySelector('span').textContent = text;
+      live = ok;
+      if (badge) badge.textContent = (ok ? '✓ ' : '⚠ ') + text;
     }
 
     function load() {
-      if (loading || (badge && badge.classList.contains('is-ok'))) return;
+      if (loading || live) return;
       loading = true;
       Promise.all([
         gatewayList('tools/list', 'tools'),
@@ -369,14 +368,15 @@
   function initHowFlow() {
     var flow = document.getElementById('howFlow');
     if (!flow) return;
-    var steps = Array.prototype.slice.call(flow.querySelectorAll('.deck-flow__step'));
+    var steps = Array.prototype.slice.call(flow.children);
     var timer = null;
 
     function light(n) {
       steps.forEach(function (s, i) {
         s.classList.toggle('is-lit', i < n);
-        if (i === n - 1) s.setAttribute('aria-current', 'step');
-        else s.removeAttribute('aria-current');
+        var b = s.querySelector('button');
+        if (i === n - 1) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
       });
     }
 
@@ -396,7 +396,7 @@
     }
 
     steps.forEach(function (s, i) {
-      s.addEventListener('click', function () {
+      s.querySelector('button').addEventListener('click', function () {
         clearInterval(timer);
         light(i + 1);
       });
