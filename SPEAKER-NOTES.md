@@ -15,7 +15,7 @@
 - Open Slack in a second window, with a DM to Hoo Helper ready.
 - Check Wi-Fi.
   - The sandbox (slide 9) and the live counts (slides 6 and 7) call the real gateway.
-  - Without a connection they fall back to responses recorded on 2026-10-19, and a yellow "recorded" badge shows.
+  - Without a connection they fall back to responses recorded on 2026-12-04, and a yellow "recorded" badge shows.
   - The two embedded websites (slides 10 and 15) need a connection.
 - Pacer: press **P** to start the auto-pacer, or just watch the "30m Pace" pill.
 
@@ -24,14 +24,14 @@
 
 ## 2. How AI was used here (0:45)
 - Required disclosure, so keep it quick.
-- Point at card 3: three models run behind Hoo Helper, all inside our AWS account.
+- Point at card 3: two models run behind Hoo Helper, all inside our AWS account.
 
 ## 3. How this started (1:00)
 - Mike asked me to look into making our catalog, Virgo, usable by AI agents.
 - MCP looked like the right fit: an open standard for exactly that. So I built a catalog MCP server.
 - An MCP server needs an agent to try it with, so I built one where we already work: Hoo Helper in Slack.
 - People immediately asked it about more than books: hours, rooms, gate counts, events, buses. Each of those became a tool.
-- "And here we are": four MCP servers, about 40 tools, plus Slack search built into the bot.
+- "And here we are": six MCP servers, 28 tools, plus Slack search built into the bot.
 
 ## 4. One question, six systems (1:00)
 - Read the quote aloud. Ask: "How many tabs would you open to answer this?"
@@ -48,13 +48,13 @@
 
 ## 6. What an MCP server offers (2:00)
 - The badge turns green ("live from gateway") once the counts load. They're real numbers from this morning.
-- **Tools** do the work: about 39 of them.
+- **Tools** do the work: 28 of them.
 - **Resources** are reference documents. Today that's one, the accessibility map.
 - **Prompt templates** are written-down staff know-how. Example: to compare two libraries, check hours first so a holiday closure doesn't look like a quiet day.
 - **Apps** are small interactive screens inside the chat. We don't have one yet; this is where MCP is heading.
 
 ## 7. The toolbox (1:30)
-- Four servers behind one front door, the gateway.
+- Six servers behind one front door, the gateway.
 - The lists are live, and these names are literally what the AI reads, along with a sentence describing each one.
 - The biggest group is LibCal plus the door counters, because that's where most patron questions land.
 
@@ -72,7 +72,7 @@
 - Then **Gate counts**: last week, computed for today's date.
 - Optionally tick "show the raw message" for anyone curious. Otherwise skip it.
 - Then **Template**: it returns instructions, not data. That's the difference between a recipe and a tool.
-- If the Wi-Fi fails, the result shows "offline · recorded 2026-10-19". Carry on; the content is real.
+- If the Wi-Fi fails, the result shows "offline · recorded 2026-12-04". Carry on; the content is real.
 
 ## 10. MCP without AI (1:00) *(embedded site)*
 - occupancy.library.virginia.edu is built from the same gate-count tools, and no AI is involved at all.
@@ -83,7 +83,7 @@
 - How to use it:
   - @mention it in a channel, or DM it.
   - Follow-ups in the same thread don't need the @.
-- New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).
+- Since October: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).
 
 ## 12. What happens when you ask (2:00)
 - The steps light up one at a time; click a step to stop on it.
@@ -123,22 +123,22 @@
 - Four safeguards:
   - look things up rather than remember them;
   - check links;
-  - replay 49 real questions before each release;
+  - replay 126 real questions before each release;
   - log every conversation so it can be reviewed.
 - Limits: it's read-only, it sees nothing private (in Slack, only public channels), and it can be wrong.
 - Fixing a tool fixes it for every assistant, not just this bot.
 
 ## 19. Choosing models (1:30)
 - No single model does everything. Each job gets the smallest one that does it well.
-- The agent: MiniMax M2.5. We started on Claude Sonnet; MiniMax does tool use and reasoning well at a far lower per-token price.
-- The "should I speak up?" check: Claude Haiku. One word, about a second, "thinking" switched off.
+- The agent: Claude Sonnet 5.5. We moved to MiniMax M2.5 for its price, then tested both on 26 live questions: Sonnet passed all 26 and was faster, so it's back since December 1.
+- The "should I speak up?" check: Gemma 3, a small open model. One word; it matched Claude Haiku on 30 of 30 test cases in about a fifth of a second.
 - Formatting: no model at all. A second model kept collapsing long answers; code does it better and for free.
-- The surprising number: each agent call reads about 16,000 tokens and writes about 220. Nearly all the cost is reading the instructions and tool menu, so the savings are in sending less, not in shorter answers.
-- Next: run the 49 test questions on each candidate model and compare quality per dollar.
+- The surprising number: each question reads about 27,000 tokens and writes about 500. Nearly all of it is reading the instructions and tool menu; most of that is now cached, so a question costs about 3 cents.
+- Done: we ran the live tests on Sonnet 5.5, MiniMax M2.5 and Amazon Ergo. At our volume every option costs under $5 a month, so quality decides.
 
 ## 20. Where this could go (1:30)
 - Other assistants (Claude, ChatGPT, Copilot) can use the same servers.
-- Confluence and Jira: designed, waiting on access.
+- The same tools are also plain web pages for agents that can't use MCP. (Confluence and Jira are connected now.)
 - MCP Apps.
 - Acting on someone's behalf with NetBadge sign-in, which needs policy work first.
 - Invite answers to the two questions in the box.

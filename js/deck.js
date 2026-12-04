@@ -31,7 +31,7 @@
 
   /* ==================== gateway helpers ==================== */
   var GATEWAY_URL =
-    'https://occupancy-reporting-gateway-mohw8c1jug.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp';
+    'https://uvalib-mcp-lbfsinhgdo.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp';
 
   function gatewayCall(method, params, timeoutMs) {
     var controller = new AbortController();
@@ -169,18 +169,27 @@
 
   /* ==================== live counts + toolbox (slides 6 and 7) ==================== */
   var TOOLBOX_SERVERS = [
-    { prefix: 'OccupancyReportingRuntime', label: 'Hours, rooms, events & gate counts', source: 'LibCal + door counters' },
-    { prefix: 'VirgoCatalogRuntime', label: 'Catalog', source: 'Virgo' },
-    { prefix: 'BedrockKBRuntime', label: 'Websites & digital images', source: 'Library sites + collections, searched by meaning' },
-    { prefix: 'UVATransitRuntime', label: 'Buses', source: 'UTS live feed' },
+    { prefix: 'Library', label: 'Hours, rooms, events & gate counts', source: 'LibCal + door counters' },
+    { prefix: 'Catalog', label: 'Catalog', source: 'Virgo' },
+    { prefix: 'Collections', label: 'Special collections', source: 'ArchivesSpace finding aids' },
+    { prefix: 'Courses', label: 'Courses & classes', source: 'Course catalog + SIS' },
+    { prefix: 'Site', label: 'Websites & digital images', source: 'Library sites + collections, searched by meaning' },
+    { prefix: 'Transit', label: 'Buses', source: 'UTS live feed' },
   ];
 
-  /* Recorded 2026-10-19 so the slide still works offline. */
+  /* The gateway's own built-in search tool isn't one of our servers' tools. */
+  function isOurTool(t) {
+    return t.name.indexOf('x_amz_') !== 0;
+  }
+
+  /* Recorded 2026-12-04 so the slide still works offline. */
   var RECORDED_TOOLS = {
-    OccupancyReportingRuntime: ['get_library_hours', 'get_libraries', 'search_space_availability', 'list_space_items', 'get_space_item', 'get_space_categories', 'get_space_search_filters', 'list_space_seats', 'get_space_seat', 'get_equipment_categories', 'get_equipment_category', 'list_equipment_items', 'get_equipment_item', 'list_events', 'search_events', 'get_event', 'list_event_calendars', 'get_foot_traffic', 'get_traffic_by_period', 'get_occupancy_report', 'get_entrance_traffic', 'list_library_entrances', 'get_walking_directions', 'get_accessible_routes_map'],
-    VirgoCatalogRuntime: ['search_catalog', 'search_by_field', 'get_item_details'],
-    BedrockKBRuntime: ['search_uvalib_web', 'search_virgo_image_suggestions', 'search_virgo_item_suggestions', 'search_virgo_suggestions', 'retrieve_knowledge_base'],
-    UVATransitRuntime: ['find_bus_trip', 'get_next_buses', 'find_bus_stops', 'get_bus_locations', 'get_bus_route', 'list_bus_routes'],
+    Library: ['get_libraries', 'get_library_hours', 'find_spaces', 'get_space', 'find_equipment', 'get_equipment', 'find_events', 'get_event', 'get_traffic', 'get_directions'],
+    Catalog: ['search_catalog', 'find_title', 'browse_shelf', 'get_item_details', 'get_citations', 'get_course_reserves', 'list_image_collections'],
+    Collections: ['search_archives', 'get_archival_record'],
+    Courses: ['find_courses', 'search_classes', 'get_course'],
+    Site: ['search_site', 'get_suggestions'],
+    Transit: ['find_bus_trip', 'find_bus_stops', 'get_next_buses', 'get_bus_routes'],
   };
 
   function renderToolbox(byServer, live) {
@@ -227,14 +236,15 @@
         gatewayList('resources/list', 'resources'),
       ])
         .then(function (res) {
-          var counts = { tools: res[0].length, prompts: res[1].length, resources: res[2].length };
+          var ours = res[0].filter(isOurTool);
+          var counts = { tools: ours.length, prompts: res[1].length, resources: res[2].length };
           Object.keys(counts).forEach(function (k) {
             document.querySelectorAll('[data-live-count="' + k + '"]').forEach(function (el) {
               el.textContent = counts[k];
             });
           });
           var byServer = {};
-          res[0].forEach(function (t) {
+          ours.forEach(function (t) {
             var parts = t.name.split('___');
             (byServer[parts[0]] = byServer[parts[0]] || []).push(parts[1] || t.name);
           });
@@ -269,13 +279,13 @@
     var today = isoDate(new Date());
 
     var presets = [
-      { key: 'hours', label: 'Hours', question: 'When is Clemons open today?', kind: 'Tool', method: 'tools/call', name: 'OccupancyReportingRuntime___get_library_hours', args: { library: 'Clemons', start_date: today } },
-      { key: 'bus', label: 'Buses', question: 'How do I get from Shannon to Darden by bus?', kind: 'Tool', method: 'tools/call', name: 'UVATransitRuntime___find_bus_trip', args: { from_place: 'Shannon Library', to_place: 'Darden' } },
-      { key: 'traffic', label: 'Gate counts', question: 'How busy was Shannon each day last week?', kind: 'Tool', method: 'tools/call', name: 'OccupancyReportingRuntime___get_traffic_by_period', args: { library: 'Shannon', start_date: week[0], end_date: week[1], period: 'day' } },
-      { key: 'catalog', label: 'Catalog', question: "Do we have books about Jefferson's Rotunda?", kind: 'Tool', method: 'tools/call', name: 'VirgoCatalogRuntime___search_catalog', args: { query: 'Jefferson architecture Rotunda', rows: 3 } },
-      { key: 'web', label: 'Website', question: 'How do I renew a book?', kind: 'Tool', method: 'tools/call', name: 'BedrockKBRuntime___search_uvalib_web', args: { query: 'how do I renew a book', count: 2 } },
-      { key: 'events', label: 'Events', question: "What's happening at the library this week?", kind: 'Tool', method: 'tools/call', name: 'OccupancyReportingRuntime___list_events', args: { days: 7, limit: 4 } },
-      { key: 'prompt', label: 'Template', question: "Recipe: check Shannon's hours for the next week", kind: 'Prompt template', method: 'prompts/get', name: 'OccupancyReportingRuntime___operating_hours_check_template', args: { library: 'Shannon', start_date: today, end_date: isoDate(new Date(Date.now() + 6 * 86400000)) } },
+      { key: 'hours', label: 'Hours', question: 'When is Clemons open today?', kind: 'Tool', method: 'tools/call', name: 'Library___get_library_hours', args: { library: 'Clemons', start_date: today } },
+      { key: 'bus', label: 'Buses', question: 'How do I get from Shannon to Darden by bus?', kind: 'Tool', method: 'tools/call', name: 'Transit___find_bus_trip', args: { from_place: 'Shannon Library', to_place: 'Darden' } },
+      { key: 'traffic', label: 'Gate counts', question: 'How busy was Shannon each day last week?', kind: 'Tool', method: 'tools/call', name: 'Library___get_traffic', args: { library: 'Shannon', start_date: week[0], end_date: week[1], kind: 'foot', period: 'day' } },
+      { key: 'catalog', label: 'Catalog', question: "Do we have books about Jefferson's Rotunda?", kind: 'Tool', method: 'tools/call', name: 'Catalog___search_catalog', args: { query: 'Jefferson architecture Rotunda', rows: 3 } },
+      { key: 'web', label: 'Website', question: 'How do I renew a book?', kind: 'Tool', method: 'tools/call', name: 'Site___search_site', args: { query: 'how do I renew a book', count: 2 } },
+      { key: 'events', label: 'Events', question: "What's happening at the library this week?", kind: 'Tool', method: 'tools/call', name: 'Library___find_events', args: { days: 7, limit: 4 } },
+      { key: 'prompt', label: 'Template', question: "Recipe: check Shannon's hours for the next week", kind: 'Prompt template', method: 'prompts/get', name: 'Library___operating_hours_check_template', args: { library: 'Shannon', start_date: today, end_date: isoDate(new Date(Date.now() + 6 * 86400000)) } },
       { key: 'resource', label: 'Resource', question: 'Reference: the accessibility map', kind: 'Resource', method: 'resources/read', uri: 'uva://accessibility/central-grounds-ada-map' },
     ];
     var current = presets[0];
@@ -291,7 +301,7 @@
       }
       html +=
         '<p class="deck-ask__tool"><code>' + escapeHtml(p.name.split('___')[1]) + '</code>' +
-        ' <span class="deck-ask__server">on ' + escapeHtml(p.name.split('___')[0].replace('Runtime', '')) + '</span></p>';
+        ' <span class="deck-ask__server">on ' + escapeHtml(p.name.split('___')[0]) + '</span></p>';
       html +=
         '<ul class="deck-ask__args">' +
         Object.keys(p.args).map(function (k) {

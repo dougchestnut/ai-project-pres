@@ -57,7 +57,7 @@
               <li>Check Wi-Fi.
                 <ul>
                   <li>The sandbox (slide 9) and the live counts (slides 6 and 7) call the real gateway.</li>
-                  <li>Without a connection they fall back to responses recorded on 2026-10-19, and the badge says "recorded".</li>
+                  <li>Without a connection they fall back to responses recorded on 2026-12-04, and the badge says "recorded".</li>
                   <li>The two embedded websites (slides 10 and 15) need a connection.</li>
                 </ul>
               </li>
@@ -100,8 +100,8 @@
             <li class="uvalib-slide__card">
               <h3>3. When Hoo Helper answers</h3>
               <ul>
-                <li><strong>MiniMax M2.5</strong> reads your question, picks tools, writes the answer.</li>
-                <li><strong>Claude Haiku</strong> decides whether to speak up in group threads; <strong>Gemma</strong> lays out Slack cards.</li>
+                <li><strong>Claude Sonnet 5.5</strong> reads your question, picks tools, writes the answer.</li>
+                <li><strong>Gemma 3</strong>, a small fast model, decides whether to speak up in group threads; plain code lays out the Slack reply.</li>
                 <li>All run in the Library's AWS account (Amazon Bedrock); facts come from library systems, not the model's memory.</li>
               </ul>
               <p><span class="uvalib-slide__label">Grounded in library data</span></p>
@@ -114,7 +114,7 @@
             <p>0:45</p>
             <ul>
               <li>Required disclosure, so keep it quick.</li>
-              <li>Point at card 3: three models run behind Hoo Helper, all inside our AWS account.</li>
+              <li>Point at card 3: two models run behind Hoo Helper, all inside our AWS account.</li>
             </ul>
           </aside>
         </section>
@@ -143,7 +143,7 @@
           </ol>
           <div class="uvalib-slide__callout">
             <h3>And here we are</h3>
-            <p>Four MCP servers with about 40 tools, plus Slack search built into Hoo Helper. Each new tool started as a question someone asked.</p>
+            <p>Six MCP servers with 28 tools, plus Slack search built into Hoo Helper. Each new tool started as a question someone asked.</p>
           </div>
           <aside class="notes">
             <p>1:00</p>
@@ -152,7 +152,7 @@
               <li>MCP looked like the right fit: an open standard for exactly that. So I built a catalog MCP server.</li>
               <li>An MCP server needs an agent to try it with, so I built one where we already work: Hoo Helper in Slack.</li>
               <li>People immediately asked it about more than books: hours, rooms, gate counts, events, buses. Each of those became a tool.</li>
-              <li>"And here we are": four MCP servers, about 40 tools, plus Slack search built into the bot.</li>
+              <li>"And here we are": six MCP servers, 28 tools, plus Slack search built into the bot.</li>
             </ul>
           </aside>
         </section>
@@ -239,7 +239,7 @@
           <p>Four kinds of things. The counts below come live from our gateway when this slide opens.</p>
           <ul class="uvalib-slide__grid uvalib-slide__grid--4" role="list">
             <li class="uvalib-slide__card">
-              <h3>Tools <span class="uvalib-slide__count" data-live-count="tools">39</span></h3>
+              <h3>Tools <span class="uvalib-slide__count" data-live-count="tools">28</span></h3>
               <p>Actions and lookups the AI can call.</p>
               <p>"Get hours for Clemons on Monday" · "Next buses at the Law School stop" · "Search the catalog"</p>
             </li>
@@ -249,7 +249,7 @@
               <p>The Central Grounds accessibility (ADA) map</p>
             </li>
             <li class="uvalib-slide__card">
-              <h3>Prompt templates <span class="uvalib-slide__count" data-live-count="prompts">7</span></h3>
+              <h3>Prompt templates <span class="uvalib-slide__count" data-live-count="prompts">15</span></h3>
               <p>Recipes: our staff know-how, written down as steps.</p>
               <p>"To compare two libraries: check hours first, then traffic, then peaks…"</p>
             </li>
@@ -264,7 +264,7 @@
             <p>2:00</p>
             <ul>
               <li>The badge changes to "live from gateway" once the counts load. They're real numbers from this morning.</li>
-              <li><strong>Tools</strong> do the work: about 39 of them.</li>
+              <li><strong>Tools</strong> do the work: 28 of them.</li>
               <li><strong>Resources</strong> are reference documents. Today that's one, the accessibility map.</li>
               <li><strong>Prompt templates</strong> are written-down staff know-how. Example: to compare two libraries, check hours first so a holiday closure doesn't look like a quiet day.</li>
               <li><strong>Apps</strong> are small interactive screens inside the chat. We don't have one yet; this is where MCP is heading.</li>
@@ -274,9 +274,9 @@
 
         <!-- 7. The toolbox -->
         <section id="toolbox" class="uvalib-slide--dense" data-y="1425">
-          <p class="uvalib-slide__kicker">4 servers · 1 front door</p>
+          <p class="uvalib-slide__kicker">6 servers · 1 front door</p>
           <h2>The Library's Toolbox</h2>
-          <p>Four small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
+          <p>Six small MCP servers sit behind one front door (a <em>gateway</em>) on Amazon Web Services. Every assistant connects to the same address.</p>
           <ul class="uvalib-slide__grid deck-toolbox" id="toolboxGroups" role="list">
             <!-- filled by js/deck.js from the live tool list, or the recorded one -->
           </ul>
@@ -284,7 +284,7 @@
           <aside class="notes">
             <p>1:30</p>
             <ul>
-              <li>Four servers behind one front door, the gateway.</li>
+              <li>Six servers behind one front door, the gateway.</li>
               <li>The lists are live, and these names are literally what the AI reads, along with a sentence describing each one.</li>
               <li>The biggest group is LibCal plus the door counters, because that's where most patron questions land.</li>
             </ul>
@@ -314,7 +314,7 @@
               <p>Names from the catalog, so a half-remembered author still gets a match.</p>
             </li>
           </ul>
-          <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website search can be limited to one site, e.g. just the Law guides.</p>
+          <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size). Website results are reordered by a reranking model (Amazon Rerank), and search can be limited to one site, e.g. just the Law guides.</p>
           <aside class="notes">
             <p>1:30</p>
             <ul>
@@ -362,7 +362,7 @@
               <li>Then <strong>Gate counts</strong>: last week, computed for today's date.</li>
               <li>Optionally tick "show the raw message" for anyone curious. Otherwise skip it.</li>
               <li>Then <strong>Template</strong>: it returns instructions, not data. That's the difference between a recipe and a tool.</li>
-              <li>If the Wi-Fi fails, the result shows "offline · recorded 2026-10-19". Carry on; the content is real.</li>
+              <li>If the Wi-Fi fails, the result shows "offline · recorded 2026-12-04". Carry on; the content is real.</li>
             </ul>
           </aside>
         </section>
@@ -407,6 +407,9 @@
               <li class="uvalib-slide__callout">Historic photos</li>
               <li class="uvalib-slide__callout">Gate counts, charts, Excel</li>
               <li class="uvalib-slide__callout">Buses &amp; walking directions</li>
+              <li class="uvalib-slide__callout">Courses &amp; class seats</li>
+              <li class="uvalib-slide__callout">Special collections finding aids</li>
+              <li class="uvalib-slide__callout">Staff contacts, Confluence &amp; Jira</li>
               <li class="uvalib-slide__callout">Our Slack history (public channels)</li>
               <li class="uvalib-slide__callout">Knows who's asking</li>
             </ul>
@@ -421,7 +424,7 @@
                   <li>Follow-ups in the same thread don't need the @.</li>
                 </ul>
               </li>
-              <li>New this week: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).</li>
+              <li>Since October: it can search our public Slack channels, and it knows who it's talking to (name, title, pronouns if set; never email).</li>
             </ul>
           </aside>
         </section>
@@ -432,7 +435,7 @@
           <h2>What Happens When You Ask</h2>
           <!-- Demo: js/deck.js lights the steps one by one; a step's button stops it there. -->
           <ol class="uvalib-slide__steps uvalib-slide__grid--3 deck-flow" id="howFlow" role="list">
-            <li><h3><button type="button">You ask</button></h3><p>Hoo Helper adds a 🧠 reaction so you know it's working. It knows who's asking and who said what earlier in the thread.</p></li>
+            <li><h3><button type="button">You ask</button></h3><p>Hoo Helper adds a 🧠 reaction and shows each step live while it works. It knows who's asking and who said what earlier in the thread.</p></li>
             <li><h3><button type="button">It reads the menu</button></h3><p>The AI model gets your question plus the toolbox menu from the gateway.</p></li>
             <li><h3><button type="button">It picks tools</button></h3><p>"I need hours for Shannon, then free rooms at 3 PM, then a bus trip." Often several, one after another.</p></li>
             <li><h3><button type="button">Servers fetch facts</button></h3><p>Our MCP servers call LibCal, Virgo, the counters, the bus feed, and send back plain text.</p></li>
@@ -719,7 +722,7 @@
             </li>
             <li class="uvalib-slide__card">
               <h3>Tested before every update</h3>
-              <p>49 real past questions are replayed before each release. If answers break, the release stops.</p>
+              <p>126 real past questions are replayed before each release. If answers break, the release stops.</p>
             </li>
             <li class="uvalib-slide__card">
               <h3>Every conversation is reviewable</h3>
@@ -750,7 +753,7 @@
                 <ul>
                   <li>look things up rather than remember them;</li>
                   <li>check links;</li>
-                  <li>replay 49 real questions before each release;</li>
+                  <li>replay 126 real questions before each release;</li>
                   <li>log every conversation so it can be reviewed.</li>
                 </ul>
               </li>
@@ -770,31 +773,31 @@
             <caption id="model-choice-caption" class="uvalib-visually-hidden">Which model does each job, and why</caption>
             <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Why</th></tr></thead>
             <tbody>
-              <tr><td>Answer the question, pick tools</td><td><strong>MiniMax M2.5</strong></td><td>Strong tool use and reasoning at a far lower per-token price than the Claude Sonnet we started with</td></tr>
-              <tr><td>Should I speak up in a group thread?</td><td><strong>Claude Haiku 5.5</strong></td><td>A one-word YES/NO: small, fast (~1 s), "thinking" turned off so it doesn't spend tokens</td></tr>
+              <tr><td>Answer the question, pick tools</td><td><strong>Claude Sonnet 5.5</strong></td><td>Best on our live tests (26/26, fastest); we tried MiniMax M2.5 for its low price and switched back on Dec 1</td></tr>
+              <tr><td>Should I speak up in a group thread?</td><td><strong>Gemma 3 12B</strong></td><td>A one-word YES/NO: matched Claude Haiku on 30 of 30 test cases at ~0.2 s and a fraction of the cost</td></tr>
               <tr><td>Lay out the Slack reply</td><td><strong>No model</strong></td><td>A second model (Gemma) collapsed long answers; plain code does tables, charts and cards for free</td></tr>
-              <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings</strong></td><td>Cheap and fast (~0.1 s); Nova for images</td></tr>
+              <tr><td>Search by meaning</td><td><strong>Titan / Nova embeddings + Amazon Rerank</strong></td><td>Cheap and fast (~0.1 s); Nova for images; a reranker puts the best website passages first</td></tr>
             </tbody>
           </table>
           </div>
           <div>
-            <p class="uvalib-slide__stat"><strong>~16,000 → ~220</strong> tokens in → out, per agent call (last 7 days)</p>
-            <p>About 98% of what we pay for is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Short answers barely matter.</p>
+            <p class="uvalib-slide__stat"><strong>~27,000 → ~500</strong> tokens in → out, per question (Dec 1 tests)</p>
+            <p>Nearly all of it is <em>reading</em>: every call re-sends the instructions and the whole toolbox menu. Most of that is now cached, so a question costs about 3 cents.</p>
             <ul class="uvalib-slide__rules" role="list">
               <li><strong class="uvalib-slide__label">Lever</strong> Tighter tool descriptions and a smaller menu per question</li>
               <li><strong class="uvalib-slide__label">Lever</strong> Trim long tool results before the model reads them</li>
-              <li><strong class="uvalib-slide__label">Next</strong> Run our 49 test questions on each candidate model and compare quality per dollar</li>
+              <li><strong class="uvalib-slide__label">Done</strong> Ran our live tests on Sonnet 5.5, MiniMax M2.5 and Amazon Ergo: quality decides, since each costs under $5 a month at our volume</li>
             </ul>
           </div>
           <aside class="notes">
             <p>1:30</p>
             <ul>
               <li>No single model does everything. Each job gets the smallest one that does it well.</li>
-              <li>The agent: MiniMax M2.5. We started on Claude Sonnet; MiniMax does tool use and reasoning well at a far lower per-token price.</li>
-              <li>The "should I speak up?" check: Claude Haiku. One word, about a second, "thinking" switched off.</li>
+              <li>The agent: Claude Sonnet 5.5. We moved to MiniMax M2.5 for its price, then tested both on 26 live questions: Sonnet passed all 26 and was faster, so it's back since December 1.</li>
+              <li>The "should I speak up?" check: Gemma 3, a small open model. One word; it matched Claude Haiku on 30 of 30 test cases in about a fifth of a second.</li>
               <li>Formatting: no model at all. A second model kept collapsing long answers; code does it better and for free.</li>
-              <li>The surprising number: each agent call reads about 16,000 tokens and writes about 220. Nearly all the cost is reading the instructions and tool menu, so the savings are in sending less, not in shorter answers.</li>
-              <li>Next: run the 49 test questions on each candidate model and compare quality per dollar.</li>
+              <li>The surprising number: each question reads about 27,000 tokens and writes about 500. Nearly all of it is reading the instructions and tool menu; most of that is now cached, so a question costs about 3 cents.</li>
+              <li>Done: we ran the live tests on Sonnet 5.5, MiniMax M2.5 and Amazon Ergo. At our volume every option costs under $5 a month, so quality decides.</li>
             </ul>
           </aside>
         </section>
@@ -808,7 +811,7 @@
               <h3>More assistants, same toolbox</h3>
               <ul>
                 <li>Claude, ChatGPT, Copilot and others can connect to the same MCP servers.</li>
-                <li>More sources: Confluence and Jira (designed; waiting on access).</li>
+                <li>Also as plain web pages, for agents that can't use MCP.</li>
               </ul>
             </li>
             <li class="uvalib-slide__card">
@@ -834,7 +837,7 @@
             <p>1:30</p>
             <ul>
               <li>Other assistants (Claude, ChatGPT, Copilot) can use the same servers.</li>
-              <li>Confluence and Jira: designed, waiting on access.</li>
+              <li>The same tools are also plain web pages for agents that can't use MCP. (Confluence and Jira are connected now.)</li>
               <li>MCP Apps.</li>
               <li>Acting on someone's behalf with NetBadge sign-in, which needs policy work first.</li>
               <li>Invite answers to the two questions in the box.</li>
