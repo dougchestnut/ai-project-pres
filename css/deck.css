@@ -265,6 +265,19 @@ uvalib-slides > section .deck-query__followup {
   font-size: 1.1em;
 }
 
+/* ---------- slide 21: the QR code beside its heading and link ----------
+   A callout stacks its children; this one puts the code on the left so it
+   fits under the two other callouts. */
+uvalib-slides > section .deck-get-slides {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+}
+.deck-get-slides a {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- reader view on a narrow screen: the demos' own grids reflow ---------- */
 @media (max-width: 48rem) {
   uvalib-slides[data-view='read'] :is(.deck-toolbox, .deck-ask) {

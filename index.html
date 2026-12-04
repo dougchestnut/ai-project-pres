@@ -13,7 +13,7 @@
       if (location.hash.startsWith('#/')) history.replaceState(null, '', '#' + location.hash.slice(2));
     </script>
     <link rel="stylesheet" href="https://use.typekit.net/oym8nvz.css" />
-    <!-- @uvalib/web-components 1.15.1, from `npx @uvalib/web-components@1.15.1 sri 1.15.1 base.css slides.css uvalib-slides` -->
+    <!-- @uvalib/web-components 1.15.1, from `npx @uvalib/web-components@1.15.1 sri 1.15.1 base.css slides.css uvalib-slides uvalib-qr` -->
     <script type="importmap">
     {
       "integrity": {
@@ -27,10 +27,11 @@
     <link rel="stylesheet" href="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/slides.css" integrity="sha384-ZDVgp+tuNiXoxmWo9dZ1ck6JxCvxHFUOG1j6GWCwWXLdg8+xhzJE0+wqizsE0Q39" crossorigin="anonymous">
     <link rel="stylesheet" href="css/deck.css" />
     <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/uvalib-slides.js" integrity="sha384-Br5cOkMCpohSHIV9n+ZE+xTitO+wJJ3QZrwB0TaJxOcBUnOqzYE45q2phqWNgJjA" crossorigin="anonymous"></script>
+    <script type="module" src="https://unpkg.internal.lib.virginia.edu/web-components/v1.15.1/uvalib-qr.js" integrity="sha384-bLTs7HSx6w181WhFDtcpNNw7SWvJvkABIcXlVFEMaD6OyxFhlg9TcBIgMmMds2vV" crossorigin="anonymous"></script>
   </head>
   <body>
     <main>
-      <uvalib-slides theme="navy" effects="stage" pacer="30m">
+      <uvalib-slides theme="navy" effects="stage" pacer="30m" hosted-url="https://dougchestnut.github.io/ai-project-pres/">
 
         <!-- 1. Title -->
         <section id="title" class="uvalib-slide--title">
@@ -886,8 +887,15 @@
                 <li>Which systems or data should join the toolbox next?</li>
               </ul>
             </div>
+            <!-- The link is the slide's own, not <uvalib-qr show-link>: on a navy slide that link is drawn dark on navy. -->
+            <div class="uvalib-slide__callout deck-get-slides">
+              <uvalib-qr value="https://dougchestnut.github.io/ai-project-pres/" label="QR code for these slides at dougchestnut.github.io/ai-project-pres" size="5.5em"></uvalib-qr>
+              <div class="uvalib-slide__stack">
+                <h3>Get these slides</h3>
+                <p><a href="https://dougchestnut.github.io/ai-project-pres/">dougchestnut.github.io/ai-project-pres</a></p>
+              </div>
+            </div>
           </div>
-          <p class="uvalib-slide__footer">Jump back to: <a href="#title">Title</a> · <a href="#ask-sandbox">Live sandbox</a> · <a href="#how-it-works">How it works</a></p>
           <aside class="notes">
             <p>3:00+</p>
             <ul>
