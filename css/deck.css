@@ -265,7 +265,7 @@ uvalib-slides > section .deck-query__followup {
   font-size: 1.1em;
 }
 
-/* ---------- slide 21: the QR code beside its heading and link ----------
+/* ---------- slide 21: the QR code beside its heading and link (uvalib/reusable-web-library#63) ----------
    A callout stacks its children; this one puts the code on the left so it
    fits under the two other callouts. */
 uvalib-slides > section .deck-get-slides {
