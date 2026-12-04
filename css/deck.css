@@ -5,7 +5,7 @@
    colours come only from the --uvalib-slide-* variables, so the navy theme and
    the reader view both work. */
 
-/* ---------- title slide: the four topics as labels in a row ---------- */
+/* ---------- title slide: the four topics as labels in a row (uvalib/reusable-web-library#60) ---------- */
 uvalib-slides > section ul.deck-topics {
   flex-direction: row;
   flex-wrap: wrap;
@@ -17,7 +17,7 @@ uvalib-slides > section .deck-topics > li {
   font-size: 0.95em;
 }
 
-/* ---------- numbers: a count after a card heading, a big stat (slides 6, 7, 8, 19) ---------- */
+/* ---------- numbers: a count after a card heading, a big stat (slides 6, 7, 8, 19; uvalib/reusable-web-library#59) ---------- */
 .deck-count {
   margin-inline-start: 0.3em;
   padding: 0 0.35em;
@@ -44,7 +44,7 @@ uvalib-slides > section p > .deck-stat {
   font-size: 1.6em;
 }
 
-/* ---------- slide 5: an exchange, not a sequence ----------
+/* ---------- slide 5: an exchange, not a sequence (uvalib/reusable-web-library#58) ----------
    uvalib-slide__steps markup without the numbers, with two-way arrows,
    centred, the middle box (MCP) outlined. */
 uvalib-slides > section .deck-pipeline > li {
@@ -86,7 +86,7 @@ uvalib-slides > section .deck-flow > li:has([aria-current='step']) {
   }
 }
 
-/* ---------- slide 13: the systems used, and three photos ---------- */
+/* ---------- slide 13: the systems used (uvalib/reusable-web-library#60), and three photos ---------- */
 uvalib-slides > section ul.deck-sources {
   flex-direction: row;
   flex-wrap: wrap;
@@ -266,7 +266,7 @@ uvalib-slides > section .deck-ask__result .deck-md-h {
 .deck-md-gap { block-size: 0.3em; }
 
 
-/* ---------- embedded sites (slides 10, 15) ---------- */
+/* ---------- embedded sites (slides 10, 15; uvalib/reusable-web-library#61) ---------- */
 .deck-embed iframe {
   flex: 1 1 auto;
   inline-size: 100%;
@@ -333,27 +333,25 @@ uvalib-slides > section .deck-query__followup {
   font-size: 1.1em;
 }
 
-/* ---------- pending library fixes (draft issues, not filed yet) ----------
-   A heading inside a chat message keeps the slide's h3 size (1.375em),
-   --dense on a --two-column slide drops the 2em column gap to 0.45em,
-   a table on a dense slide keeps full-size text and row padding, and
-   printing keeps the dark letterbox behind the slides and notes (below).
-   Remove these when slides.css covers them. */
+/* ---------- waiting on library fixes: remove each when slides.css covers it ---------- */
+/* uvalib/reusable-web-library#54: a heading inside a chat message keeps the slide's h3 size (1.375em). */
 uvalib-slides > section .uvalib-slide__chat :is(h3, h4) {
   font-size: 1em;
 }
+/* uvalib/reusable-web-library#53: --dense's gap replaces --two-column's 2em column gap. */
 uvalib-slides > section.uvalib-slide--two-column.uvalib-slide--dense {
-  column-gap: 2em; /* --dense's gap replaces --two-column's 2em column gap */
+  column-gap: 2em;
 }
+/* uvalib/reusable-web-library#55: a table on a dense slide keeps full-size text and row padding. */
 uvalib-slides > section.uvalib-slide--dense table :is(td, th) {
   padding-block: 0.15em;
   font-size: 0.9em;
 }
 
 @media print {
-  /* The element's print reset (background: none) is in @layer uvalib, so
-     slides.css's unlayered letterbox background wins and the notes print
-     dark on dark. */
+  /* uvalib/reusable-web-library#52: the element's print reset (background: none) is in
+     @layer uvalib, so slides.css's unlayered letterbox background wins and
+     the notes print dark on dark. */
   uvalib-slides {
     background: none;
   }
