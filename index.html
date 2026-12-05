@@ -58,9 +58,9 @@
               <li>Open Slack in a second window, with a DM to Hoo Helper ready.</li>
               <li>Check Wi-Fi.
                 <ul>
-                  <li>The sandbox (slide 9) and the live counts (slides 6 and 7) call the real gateway.</li>
+                  <li>The sandbox (slide 10) and the live counts (slides 6 and 7) call the real gateway.</li>
                   <li>Without a connection they fall back to responses recorded on 2026-12-04, and the badge says "recorded".</li>
-                  <li>The two embedded websites (slides 10 and 15) need a connection.</li>
+                  <li>The two embedded websites (slides 11 and 16) need a connection.</li>
                 </ul>
               </li>
               <li>Pacer: press <strong>P</strong> to start it (30 minutes). The presenter view (<strong>S</strong>) shows "On track", "Move along" or "Speed up".</li>
@@ -308,6 +308,28 @@
               <p>Historic photos searched by what's <em>in</em> the picture, not just the caption (a multimodal model "looks" at each image).</p>
             </li>
             <li class="uvalib-slide__card">
+              <h3 class="uvalib-slide__stat"><strong>154 K</strong> Archival records</h3>
+              <p>Finding aids from Special Collections, Law, Health Sciences and Nursing history, for questions like "letters describing an epidemic". Every hit is re-checked live.</p>
+            </li>
+          </ul>
+          <aside class="notes">
+            <p>1:00 (with the next slide, 1:30)</p>
+            <ul>
+              <li>Some tools search an index we built instead of asking a live system. About 3.4 million documents in six knowledge bases.</li>
+              <li>"By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.</li>
+              <li>Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.</li>
+              <li>Images: 45,231 photos, searched by what's in the picture.</li>
+              <li>Archives: 154 K finding-aid records from four repositories; every hit is re-checked against the live, published record.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- 9. Knowledge bases, continued -->
+        <section id="knowledge-bases-catalog" class="uvalib-slide--dense" data-x="3476" data-y="2138">
+          <p class="uvalib-slide__kicker">Knowledge bases, continued</p>
+          <h2>Knowledge Bases: The Catalog and Courses</h2>
+          <ul class="uvalib-slide__grid uvalib-slide__grid--3" role="list">
+            <li class="uvalib-slide__card">
               <h3 class="uvalib-slide__stat"><strong>2.95 M</strong> Catalog item suggestions</h3>
               <p>Virgo records, for "books like…" and fuzzy topic questions the keyword catalog search misses.</p>
             </li>
@@ -319,22 +341,13 @@
               <h3 class="uvalib-slide__stat"><strong>5,656</strong> UVA course descriptions</h3>
               <p>The course catalog, re-indexed nightly, so "a class about climate policy" finds courses by topic.</p>
             </li>
-            <li class="uvalib-slide__card">
-              <h3 class="uvalib-slide__stat"><strong>154 K</strong> Archival records</h3>
-              <p>Finding aids from Special Collections, Law, Health Sciences and Nursing history, for questions like "letters describing an epidemic". Every hit is re-checked live.</p>
-            </li>
           </ul>
           <p class="uvalib-slide__footer">Built on Amazon Bedrock Knowledge Bases with S3 Vectors storage (cheap at this size); website results are reordered by Amazon Rerank.</p>
           <aside class="notes">
-            <p>1:30</p>
+            <p>0:30</p>
             <ul>
-              <li>Some tools search an index we built instead of asking a live system. About 3.4 million documents in six knowledge bases.</li>
-              <li>"By meaning": each page, photo or record is turned into numbers that capture what it's about, so a question matches even without the same words. The dogs example lands well.</li>
-              <li>Website: 8,515 pages across 9 Library sites, re-crawled regularly. Search can stay on one site, e.g. only the Law guides.</li>
-              <li>Images: 45,231 photos, searched by what's in the picture.</li>
               <li>Catalog suggestions (2.95 M records) and author names (207 K) help with fuzzy "books like…" questions.</li>
               <li>Courses: 5,656 course descriptions, re-indexed nightly, so a topic finds the right classes.</li>
-              <li>Archives: 154 K finding-aid records from four repositories; every hit is re-checked against the live, published record.</li>
               <li>Stored cheaply in S3 Vectors; Amazon Bedrock does the search.</li>
             </ul>
           </aside>
@@ -405,6 +418,7 @@
                 <li><strong>@Hoo Helper</strong> in any channel it's in, or send it a direct message.</li>
                 <li>Keep going in the thread; no need to @mention again.</li>
                 <li>Ask like you'd ask a colleague: "how busy was Clemons last Tuesday?"</li>
+                <li>It knows who's asking.</li>
               </ul>
             </div>
           </div>
@@ -423,7 +437,6 @@
               <li class="uvalib-slide__callout">Special collections finding aids</li>
               <li class="uvalib-slide__callout">Staff contacts, Confluence &amp; Jira</li>
               <li class="uvalib-slide__callout">Our Slack history (public channels)</li>
-              <li class="uvalib-slide__callout">Knows who's asking</li>
             </ul>
           </div>
           <aside class="notes">
