@@ -120,7 +120,8 @@
               .join('') +
             '</tr>';
         });
-        html.push(t + '</table>');
+        // A region that scrolls sideways by itself, so the reader view reflows at 320px.
+        html.push('<div class="uvalib-table-scroll" role="region" tabindex="0" aria-labelledby="ask-sandbox-title">' + t + '</table></div>');
         continue;
       }
       var h = line.match(/^(#{1,4})\s+(.*)/);

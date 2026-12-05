@@ -55,7 +55,8 @@ uvalib-slides > section .deck-flow > li.is-lit {
 /* ---------- toolbox (slide 7 demo, filled by js/deck.js) ---------- */
 uvalib-slides > section .deck-toolbox {
   grid-auto-flow: row;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  /* Six servers, three to a row; the first (10 tools) gets the most room. */
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
 }
 uvalib-slides > section ul.deck-toolbox__tools {
   flex-direction: row;
@@ -263,19 +264,6 @@ uvalib-slides > section .deck-query__followup {
 }
 #try-it-qa h3 {
   font-size: 1.1em;
-}
-
-/* ---------- slide 21: the QR code beside its heading and link (uvalib/reusable-web-library#63) ----------
-   A callout stacks its children; this one puts the code on the left so it
-   fits under the two other callouts. */
-uvalib-slides > section .deck-get-slides {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1em;
-}
-.deck-get-slides a {
-  overflow-wrap: anywhere;
 }
 
 /* ---------- reader view on a narrow screen: the demos' own grids reflow ---------- */
